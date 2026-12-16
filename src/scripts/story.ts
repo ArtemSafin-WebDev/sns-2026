@@ -10,7 +10,8 @@ type Frame = {
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
-const desktopReveal = .46;
+const smoothstep = (t: number) => t * t * (3 - 2 * t);
+const aboutStart = .38;
 
 // Размеры фотографии и границы маски в координатах закреплённого экрана.
 function getFrames(width: number, height: number, introWidth: number, rem: number, mobile: boolean): Frame[] {
@@ -27,38 +28,25 @@ function getFrames(width: number, height: number, introWidth: number, rem: numbe
     return [
       windowFrame(0, .94),
       windowFrame(.18, 58.94),
-      { at: .38, top: height * .35, height: height * .63, inset: .6 * rem,
+      { at: aboutStart, top: height * .35, height: height * .63, inset: .6 * rem,
         start: height * .35, end: height * .98, radius: 2.4 * rem },
       { at: .5, top: height * .371, height: height * .68, inset: 0,
         start: height * .371, end: height, radius: 0 },
     ];
   }
 
-  // Стартовое окно привязано к сетке, раскрытая маска занимает всю ширину сцены.
+  // На десктопе скролл раскрывает только маску. Фотография остаётся на месте
+  // до выхода закреплённой секции из экрана.
   const scale = Math.min(introWidth / 1366, height / 768);
-  const windowFrame = (at: number, offset: number, halfWidth: number, halfHeight: number) => {
-    const centre = height / 2 + offset * scale;
-    return {
-      at, top: centre - 324 * scale, height: 768 * scale,
-      inset: width / 2 - halfWidth * scale, start: centre - halfHeight * scale,
-      end: centre + halfHeight * scale, radius: 50 * scale,
-    };
-  };
-  const full = (at: number, y: number): Frame => {
-    const photoHeight = Math.min(height, width * .7);
-    const top = Math.max(y * height / 768, height - photoHeight);
-    return { at, top, height: photoHeight, inset: 0, start: top, end: height, radius: 0 };
-  };
+  const photoHeight = Math.min(height, width * .7);
+  const top = Math.max(8.9 * rem, 89 * height / 768, height - photoHeight);
   return [
-    windowFrame(0, 0, 276, 157),
-    windowFrame(.08, 0, 276, 157),
-    windowFrame(.18, 70, 276, 157),
-    windowFrame(.33, 51, 442, 251),
-    full(desktopReveal, 385),
-    full(.49, 385),
-    full(.65, 125),
-    full(.76, 125),
-    full(.93, 89),
+    {
+      at: .08, top, height: photoHeight,
+      inset: width / 2 - 276 * scale, start: height / 2 - 157 * scale,
+      end: height / 2 + 157 * scale, radius: 50 * scale,
+    },
+    { at: aboutStart, top, height: photoHeight, inset: 0, start: top, end: height, radius: 0 },
   ];
 }
 
@@ -107,22 +95,24 @@ export function initStory(story: HTMLElement, header: HTMLElement, reduced: Medi
     length('--window-bottom', height - value('end'));
     length('--window-side', value('inset'));
     length('--window-radius', value('radius'));
-    const photoWidth = Math.max(width - value('inset') * 2, value('height') * 1366 / 768);
+    const photoWidth = Math.max(width, value('height') * 1366 / 768);
     length('--photo-width', photoWidth);
     length('--sky-side', value('inset') + (photoWidth - width) / 2);
     if (staticMode) return;
 
     const fade = progress(0, .16);
-    const enter = mobile ? progress(.38, .52) : progress(desktopReveal, .52);
-    const leave = progress(.76, .86);
-    const stats = progress(.84, .93);
+    const enter = smoothstep(progress(aboutStart, .52));
+    // Текст и цифры сменяют друг друга без рывка. В конце оставляем
+    // запас прокрутки, чтобы цифры появились до открепления сцены.
+    const leave = smoothstep(progress(mobile ? .68 : .62, .8));
+    const stats = smoothstep(progress(.76, .94));
     opacity('--intro', 1 - fade);
     opacity('--about', enter * (1 - leave));
     opacity('--stats', stats);
     length('--intro-shift', fade * (mobile ? -6 : 3) * rem);
-    length('--about-shift', (1 - enter - leave) * 4 * rem);
-    length('--stats-shift', (1 - stats) * 5 * rem);
-    length('--brands-shift', -listTravel * progress(.54, .71));
+    length('--about-shift', (1 - enter) * 4 * rem);
+    length('--stats-shift', (1 - stats) * 1.2 * rem);
+    length('--brands-shift', -listTravel * smoothstep(progress(.54, .71)));
 
     actions.inert = !mobile && fade > .6;
     about.inert = enter < .5 || leave > .5;
