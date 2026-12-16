@@ -1,0 +1,35 @@
+{% set navigation = [
+  { title: "О компании", items: [
+    ["География", "#geography"],
+    ["История", "#history"],
+    ["Спонсорство и благотворительность", "#sponsorship"],
+    ["Новости", "https://sns.ru/about/news/"]
+  ] },
+  { title: "Направления бизнеса", items: [
+    ["Табачная и никотинсодержащая продукция ITMS", "https://sns.ru/business-lines/BFT/"],
+    ["Электронные системы доставки никотина", "https://sns.ru/business-lines/cnpt-shift-cnpt-blade-i-force-2803/"],
+    ["Кальянный табак MORPHEUS", "https://sns.ru/business-lines/kalyannyy-tabak-morpheus/"],
+    ["Функциональные и газированные напитки GFD", "https://sns.ru/business-lines/global-functional-drinks-ag/"],
+    ["Сигариллы Marco Polo", "https://sns.ru/business-lines/marco-polo/"],
+    ["Зажигалки Delta, Just, FOXlite", "https://sns.ru/business-lines/delta-just-foxlite/"],
+    ["Логистическое подразделение BLC", "https://sns.ru/business-lines/best-logistic-sompany/"],
+    ["Автотранспортное предприятие SN Logistic", "https://sns.ru/business-lines/snlogistic/"],
+    ["SN Development", "https://sns.ru/business-lines/sndevelopment/"]
+  ] },
+  { title: "Команда и карьера", items: [
+    ["Преимущества работы в компании", "#growth"],
+    ["Вакансии", "https://sns.ru/team/vacancy/"]
+  ] }
+] %}
+<nav class="site-nav" aria-label="Основная навигация">
+  {% for group in navigation %}
+    <details class="site-nav__group" name="navigation">
+      <summary class="site-nav__summary">{{ group.title }}{{ icon("chevron") }}</summary>
+      <ul class="site-nav__list">
+        {% for label, href in group.items %}
+          <li><a href="{{ href }}">{{ label }}</a></li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+</nav>

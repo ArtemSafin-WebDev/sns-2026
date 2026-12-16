@@ -1,0 +1,102 @@
+@use 'tokens' as *;
+
+.footer {
+  background: var(--footer);
+  color: var(--secondary);
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-size: clamp(1.2rem, 1.03vw, 1.4rem);
+
+  &__top, &__middle, &__bottom {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 1rem;
+    gap: var(--gap);
+  }
+  &__top, &__middle {
+    border-bottom: .1rem solid #ffffff4d;
+  }
+  &__lead {
+    display: block;
+    margin-top: 1.2rem;
+    font-weight: 600;
+    font-size: var(--lead);
+    letter-spacing: -.04em;
+    line-height: 1.067;
+    color: var(--white);
+  }
+  &__hotline { text-align: right; }
+  .round-link {
+    margin: 1.2rem 0 0 auto;
+    border-radius: .8rem;
+  }
+  &__middle { align-items: flex-start; }
+  &__emails {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 24.5%;
+    row-gap: 3.2rem;
+    dd { margin-top: .6rem; font-weight: 500; color: var(--white); }
+  }
+  &__bottom { align-items: center; padding-inline: 0; }
+  &__links { display: flex; gap: fluid(2.4); }
+  &__studio {
+    color: var(--white);
+    text-align: right;
+    font: 500 1rem/1.4 var(--font-credit);
+    letter-spacing: -.02em;
+    .icon { width: 12.05rem; height: 1.4rem; }
+  }
+  &__links a:hover, &__emails a:hover { text-decoration: underline; }
+
+  @include mobile {
+    font-size: 1.2rem;
+    letter-spacing: -.02em;
+    line-height: 1.6rem;
+
+    &__inner { padding-inline: 1.6rem; }
+    &__top, &__middle, &__bottom {
+      padding: 2.4rem 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 2.4rem;
+    }
+    &__lead { line-height: 1.2; letter-spacing: -.02em; }
+    &__hotline {
+      position: relative;
+      text-align: left;
+      .round-link { position: absolute; right: 0; bottom: 0; border-radius: 1rem; }
+    }
+    &__emails {
+      width: 100%;
+      gap: 1.6rem .8rem;
+      dd { font-size: 1.4rem; letter-spacing: -.04em; line-height: 1.8rem; text-decoration: underline; }
+    }
+    &__bottom {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 1.6rem;
+      padding-bottom: 2rem;
+    }
+    &__links { grid-area: 1 / 1 / auto / -1; flex-direction: column; gap: 1rem; }
+  }
+}
+
+.subscription {
+  width: 25%;
+  &__fields { display: flex; gap: .6rem; margin-top: .6rem; }
+  &__input {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 1.2rem;
+    border: .1rem solid var(--line);
+    border-radius: 10rem;
+    background: var(--muted);
+    color: var(--white);
+    &::placeholder { color: #dddcde; }
+  }
+
+  .icon { width: 3.6rem; height: 3.6rem; }
+  &__status:not(:empty) { margin-top: 1rem; }
+  @include mobile { width: 100%; }
+}

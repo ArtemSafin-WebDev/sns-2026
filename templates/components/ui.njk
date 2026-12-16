@@ -1,0 +1,39 @@
+{% macro icon(name, classes = "") %}
+  <svg class="icon {{ classes }}" aria-hidden="true" focusable="false"><use href="#icon-{{ name }}"/></svg>
+{% endmacro %}
+
+{% macro pill(text, href, modifier = "dark") %}
+  <a class="pill pill--{{ modifier }}" href="{{ href }}">
+    {{ text }}
+    {% if modifier == "green" %}
+      <span class="pill__arrow">{{ icon("arrow-plain") }}</span>
+    {% else %}
+      {{ icon("arrow", "pill__arrow") }}
+    {% endif %}
+  </a>
+{% endmacro %}
+
+{% macro actions(classes) %}
+  <div class="actions {{ classes }}">
+    {{ pill("Стать клиентом", "https://sns.ru/clients/") }}
+    {{ pill("Хочу в команду", "#career", "white") }}
+  </div>
+{% endmacro %}
+
+{% macro logo() %}
+  <a class="brand" href="#top" aria-label="Группа компаний СНС — на главную">
+    {{ icon("logo", "brand__logo brand__logo--dark") }}
+    {{ icon("logo-light", "brand__logo brand__logo--light") }}
+    <span class="brand__years">
+      {{ icon("year-chevron", "brand__chevron") }}
+      {{ icon("year-number", "brand__number") }}
+      {{ icon("year-label", "brand__label") }}
+    </span>
+  </a>
+{% endmacro %}
+
+{% macro social(theme = "") %}
+  <a class="round-link round-link--vk" href="https://vk.com/search?c[section]=communities&c[q]=Группа%20компаний%20СНС" aria-label="Найти СНС во ВКонтакте">
+    {{ icon("vk" + theme) }}
+  </a>
+{% endmacro %}

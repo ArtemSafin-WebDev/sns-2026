@@ -1,0 +1,54 @@
+<div class="story">
+  <div class="story__stage">
+    <section class="intro container">
+      <div class="intro__panels" aria-hidden="true">
+        {{ icon("watermark", "intro__watermark") }}
+        {% for panel in ["top", "bottom"] %}
+          <div class="intro__panel intro__panel--{{ panel }}">{{ icon("letters") }}</div>
+        {% endfor %}
+      </div>
+      <h1 class="intro__title">Работа на<br>результат</h1>
+      <p class="intro__lead">Один из крупнейших российских дистрибьюторов товаров повседневного спроса</p>
+    </section>
+    <div class="city" aria-hidden="true">
+      <div class="city__photo">
+        <div class="city__sky"></div>
+        <img class="city__tower" src="/assets/images/tower.webp" alt="" fetchpriority="high">
+      </div>
+    </div>
+    {{ actions("story__actions") }}
+    <section class="about container" aria-label="О компании">
+      <div class="about__overview">
+        <h2 class="about__title">Группа компаний «СНС» основана <br>в 1992 году и на сегодняшний день является ведущим игроком российского FMCG-рынка</h2>
+        {{ pill("Подробнее о компании", "https://sns.ru/about/", "outline") }}
+      </div>
+      <ul class="about__brands">
+        <li>Табачная и никотинсодержащая продукция BFT</li>
+        <li>Электронные системы доставки никотина</li>
+        <li>Кальянный табак MORPHEUS</li>
+        <li>Функциональные и газированные напитки GFD</li>
+        <li>Золотодобывающая компания SN GM</li>
+        <li>Сигариллы Marco Polo</li>
+        <li>Зажигалки FOXlite</li>
+        <li>Автотранспортное предприятие SN Logistic и BLC</li>
+        <li>SN Development</li>
+        <li>Производитель вендинговых автоматов SN VM</li>
+      </ul>
+    </section>
+    <section class="stats container" aria-label="СНС в цифрах">
+      {% for column in [
+        [["165,79", "млрд рублей — выручка", "по итогам 2023 года"], ["34+", "года на российском", "FMCG-рынке"], ["100+", "Филиалов от Калининграда", "до Камчатки"]],
+        [["6 700+", "сотрудников", "по всей России"], ["62", "место в рейтинге", "Forbes 2021"], ["8 лет", "Средний стаж", "работы в компании"]]
+      ] %}
+        <dl class="stats__column">
+          {% for number, line, end in column %}
+            <div class="metric">
+              <dt class="metric__label">{{ line }}<br>{{ end }}</dt>
+              <dd class="metric__value">{{ number }}</dd>
+            </div>
+          {% endfor %}
+        </dl>
+      {% endfor %}
+    </section>
+  </div>
+</div>

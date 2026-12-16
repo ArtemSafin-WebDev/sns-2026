@@ -1,4 +1,45 @@
-$text-color: #202632;
-$accent-color: #1754a5;
-$border-color: #d8dfe8;
-$container-width: 64rem;
+@use 'sass:math';
+
+$mobile: 959px;
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}
+
+// Масштаб сетки относительно десктопного макета шириной 1366.
+@function fluid($rem) {
+  @return min(#{$rem}rem, #{math.div($rem * 100, 136.6)}vw);
+}
+
+:root {
+  --white: #fff;
+  --green: #00a478;
+  --ink: #565259;
+  --footer: #78747a;
+  --muted: #9a979b;
+  --line: #bbb9bc;
+  --secondary: #d6d6d6;
+  --surface: #eeeeef;
+  --paper: #f4f4f5;
+  --font-body: 'Onest Variable', sans-serif;
+  --font-display: 'SNS Medium', 'Unbounded Variable', sans-serif;
+  --font-credit: 'TT Hoves', var(--font-body);
+  --container: 136.6rem;
+  --gutter: 1rem;
+  --gap: 1rem;
+  --radius: 3rem;
+  --lead: #{fluid(3)};
+  --button: 1.2rem;
+  --ease: 220ms ease;
+  --mobile: 0;
+
+  @include mobile {
+    --mobile: 1;
+    --gutter: .6rem;
+    --gap: .6rem;
+    --radius: 2.4rem;
+    --lead: min(2rem, 5.56vw);
+  }
+}

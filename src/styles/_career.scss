@@ -1,0 +1,124 @@
+@use 'tokens' as *;
+
+.display-title {
+  font: 500 #{fluid(11)}/.8182 var(--font-display);
+  letter-spacing: -.06em;
+  color: var(--green);
+
+  &__line {
+    display: block;
+    text-align: right;
+    color: var(--white);
+  }
+
+  @include mobile {
+    font-size: min(3.6rem, 10vw);
+    line-height: .945;
+    margin-inline: 1rem;
+    &__line span {
+      display: block;
+      text-align: left;
+      margin-left: 9%;
+    }
+  }
+}
+
+.career {
+  position: relative;
+  margin-top: fluid(20.4);
+  overflow: clip;
+
+  &__title { margin-inline: fluid(3); }
+  .pill {
+    display: flex;
+    width: max-content;
+    margin: fluid(5) auto 0;
+    position: relative;
+    z-index: 1;
+  }
+  &__team {
+    width: calc(100% + var(--gutter) * 2);
+    height: auto;
+    margin: max(-2.3rem, -1.68vw) calc(-1 * var(--gutter)) 0;
+  }
+
+  @include mobile {
+    margin-top: 7.2rem;
+    &__title { margin-inline: 1rem; }
+    .display-title__line { padding-right: 20%; }
+    .display-title__line span { margin-left: 15%; }
+    .pill { margin-top: 3.1rem; }
+    &__team { margin-top: 1.8rem; margin-bottom: -6.4%; }
+  }
+}
+
+.growth {
+  margin-block: fluid(8.5) fluid(9.4);
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: fluid(7);
+    gap: var(--gap);
+  }
+
+  @include mobile {
+    margin-block: 6.6rem 4.8rem;
+    &__cards {
+      grid-template-columns: 1fr;
+      margin-top: 3rem;
+    }
+  }
+}
+
+.benefit {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: fluid(2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--ink);
+
+  &__title {
+    color: var(--muted);
+    font: 500 #{fluid(3.2)}/1 var(--font-display);
+    letter-spacing: -.06em;
+  }
+
+  &__image {
+    position: absolute;
+    width: 73%;
+    top: 31%;
+    left: 12.2%;
+    mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent), linear-gradient(transparent, black 12% 88%, transparent);
+    mask-composite: intersect;
+    transition: transform .4s ease;
+  }
+  &__description {
+    max-width: 80%;
+    font-size: fluid(1.4);
+    letter-spacing: -.04em;
+    line-height: 1.286;
+  }
+  &__arrow {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: fluid(5);
+    height: fluid(5);
+    transition: transform var(--ease);
+  }
+  &:hover &__arrow { transform: rotate(45deg); }
+  &:hover &__image { transform: scale(1.05); }
+
+  @include mobile {
+    padding: 2rem;
+    &__title { font-size: 2.4rem; }
+    &__image { top: 27.2%; left: 12.65%; width: 74.7%; }
+    &__description { max-width: min(81%, 25rem); font-size: 1.4rem; }
+    &__arrow { bottom: 2rem; right: 2rem; width: 4rem; height: 4rem; }
+  }
+}

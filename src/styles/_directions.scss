@@ -1,0 +1,101 @@
+@use 'tokens' as *;
+
+.directions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-top: fluid(7.4);
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: var(--gap);
+  }
+}
+
+.direction {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 668 / 384;
+  min-height: 23rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: fluid(3);
+  border-radius: var(--radius);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--white);
+  color: var(--white);
+
+  &--business { color: var(--ink); }
+  &--business &__title { color: var(--muted); }
+
+  &__title {
+    font: 500 #{fluid(3.6)}/1 var(--font-display);
+    letter-spacing: -.06em;
+  }
+  &__description {
+    font-size: fluid(1.6);
+    line-height: 1.25;
+    letter-spacing: -.04em;
+  }
+
+  &__arrow {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: fluid(7);
+    height: fluid(7);
+    transition: transform var(--ease);
+  }
+  &__media, &__media::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  &__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+  }
+  &__media::after {
+    content: '';
+    z-index: 0;
+    background: linear-gradient(#0007, transparent 35% 60%, #000a);
+  }
+  &--geography &__media::after { background: linear-gradient(transparent 65%, #0003); }
+  &--history, &--sponsorship { padding-top: fluid(2); }
+
+  &:hover &__arrow { transform: rotate(45deg); }
+  &:hover &__photo { transform: scale(1.04); }
+
+  @include mobile {
+    padding: 1.8rem 2rem;
+    min-height: 18.5rem;
+    &__title { font-size: 2.4rem; }
+    &__description {
+      font-size: min(1.4rem, 3.9vw);
+      line-height: 1.8rem;
+      max-width: calc(100% - 3.4rem);
+    }
+    &__arrow { right: 1.4rem; bottom: 1.4rem; width: 3rem; height: 3rem; }
+    &--geography br:first-child { display: none; }
+  }
+}
+
+.brands.swiper {
+  width: 46.86%;
+  height: 31.25%;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+
+  .brands__logo { height: 100%; object-fit: contain; }
+  @include mobile {
+    width: 54.6%;
+    height: 38%;
+    top: 42%;
+  }
+}

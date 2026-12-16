@@ -1,11 +1,42 @@
-{% set navigation = [
-  { path: "index.html", label: "Главная" }
-] %}
-
 <header class="site-header">
-  <nav class="site-nav container" aria-label="Основная навигация">
-    {% for item in navigation %}
-      <a href="{{ pageUrl(item.path) }}"{% if pagePath == item.path %} aria-current="page"{% endif %}>{{ item.label }}</a>
-    {% endfor %}
-  </nav>
+  <div class="container site-header__inner">
+    {{ logo() }}
+    <div class="site-header__menu" id="menu" data-lenis-prevent>
+      {% include "partials/navigation.njk" %}
+      <div class="site-header__contacts">
+        <a href="#contacts">Контакты</a>
+        <a href="mailto:feedback@sns.ru">Обратная связь</a>
+        <a href="tel:88007071992">8 800 707 1992</a>
+      </div>
+      <div class="site-header__languages">
+        <span class="round-link" aria-current="true">ru</span>
+        <a class="round-link" href="https://en.sns.ru/" lang="en">en</a>
+        {{ social("-dark") }}
+      </div>
+      {{ actions("site-header__actions") }}
+    </div>
+    <div class="site-header__tools">
+      <a class="round-link" href="https://sns.ru/contacts/" aria-label="Филиалы">
+        {{ icon("pin", "round-link__default") }}{{ icon("pin-dark", "round-link__inverse") }}
+      </a>
+      <button class="round-link" type="button" aria-label="Поиск" aria-controls="search" aria-haspopup="dialog">
+        {{ icon("search", "round-link__default") }}{{ icon("search-dark", "round-link__inverse") }}
+      </button>
+      <details class="language">
+        <summary class="round-link" aria-label="Выбрать язык">ru</summary>
+        <a class="round-link" href="https://en.sns.ru/" lang="en">en</a>
+      </details>
+      {{ social() }}
+      <button class="round-link menu-toggle" type="button" aria-label="Меню" aria-controls="menu" aria-expanded="false">
+        <span class="menu-toggle__lines"></span>
+      </button>
+    </div>
+  </div>
 </header>
+<dialog class="search" id="search" aria-label="Поиск по разделам" data-lenis-prevent>
+  <form method="dialog" class="search__form">
+    <input class="search__input" type="search" placeholder="Поиск по разделам" aria-label="Поиск по разделам" autofocus>
+    <button class="round-link" aria-label="Закрыть поиск">×</button>
+  </form>
+  <div class="search__results" aria-live="polite"></div>
+</dialog>

@@ -1,6 +1,8 @@
 {% extends "layouts/base.njk" %}
-{% set title = "Главная" %}
+{% set title = "Группа компаний «СНС» — Работа на результат" %}
 
 {% block content %}
-  <h1>Главная</h1>
+  {% include "home/story.njk" %}
+  {% include "home/directions.njk" %}
+  {% include "home/career.njk" %}
 {% endblock %}

@@ -1,0 +1,44 @@
+<footer class="footer" id="contacts">
+  <div class="footer__inner container">
+    <div class="footer__top">
+      <div>
+        <h2>Головной офис</h2>
+        <address class="footer__lead">Россия, 123112, г. Москва,<br>Пресненская набережная, 6с2,<br>БЦ «Империя», 33 этаж</address>
+      </div>
+      <div class="footer__hotline">
+        <h2>Горячая линия</h2>
+        <a class="footer__lead" href="tel:88007071992">8 800 707 1992</a>
+        {{ social() }}
+      </div>
+    </div>
+    <div class="footer__middle">
+      <dl class="footer__emails">
+        {% for title, email in [["Сотрудничество", "partner"], ["Отзывы", "feedback"], ["Поставщикам", "offer"], ["Пресс-служба", "pr"]] %}
+          <div>
+            <dt>{{ title }}</dt>
+            <dd><a href="mailto:{{ email }}@sns.ru">{{ email }}@sns.ru</a></dd>
+          </div>
+        {% endfor %}
+      </dl>
+      {{ actions("footer__actions") }}
+      <form class="subscription">
+        <label for="email">Подписаться на вакансии</label>
+        <div class="subscription__fields">
+          <input class="subscription__input" type="email" placeholder="Ваш email" id="email" autocomplete="email" required>
+          <button type="submit" aria-label="Подготовить письмо для подписки">{{ icon("send") }}</button>
+        </div>
+        <p class="subscription__status" role="status"></p>
+      </form>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 SNS</span>
+      <nav class="footer__links" aria-label="Документы">
+        <a href="https://sns.ru/about/politika-konfidentsialnosti/">Политика конфиденциальности</a>
+        <a href="https://sns.ru/agreement/">Пользовательское соглашение</a>
+        <a href="https://sns.ru/cert/">Декларация о соответствии на продукцию</a>
+        <a href="https://sns.ru/cooperation/">Сотрудничество</a>
+      </nav>
+      <div class="footer__studio">{{ icon("studio") }}создание сайтов</div>
+    </div>
+  </div>
+</footer>

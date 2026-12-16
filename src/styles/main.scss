@@ -1,36 +1,7 @@
 @use 'tokens';
-
-body {
-  margin: 0;
-  color: tokens.$text-color;
-  font: 1rem/1.6 system-ui, sans-serif;
-}
-
-a {
-  color: tokens.$accent-color;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.container {
-  width: min(100% - 2rem, tokens.$container-width);
-  margin-inline: auto;
-}
-
-.site-header {
-  border-bottom: 1px solid tokens.$border-color;
-}
-
-.site-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding-block: 0.75rem;
-
-  [aria-current='page'] {
-    font-weight: 700;
-  }
-}
+@use 'base';
+@use 'header';
+@use 'story';
+@use 'directions';
+@use 'career';
+@use 'footer';

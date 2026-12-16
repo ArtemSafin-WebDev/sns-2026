@@ -1,0 +1,301 @@
+@use 'tokens' as *;
+
+.story {
+  --min-height: 56rem;
+  --stage: max(var(--min-height), 100svh);
+  --photo-height: var(--stage);
+  --photo-top: 7.8125%;
+  --window-top: 29.56%;
+  --window-bottom: 29.56%;
+  --window-side: 29.8%;
+  --window-radius: 5rem;
+  --intro: 1;
+  --about: 0;
+  --stats: 0;
+
+  &--animated { height: calc(var(--stage) + 250svh); }
+  &__stage {
+    position: sticky;
+    top: 0;
+    height: var(--stage);
+    isolation: isolate;
+    overflow: clip;
+  }
+  &__actions {
+    position: absolute;
+    inset: auto 0 1.3rem;
+    z-index: 1;
+    opacity: var(--intro);
+  }
+
+  @include mobile {
+    --photo-height: 58.5%;
+    --photo-top: 25.44%;
+    --window-top: 38.16%;
+    --window-bottom: 37.92%;
+    --window-side: 1.6rem;
+    --window-radius: 3rem;
+    &__actions {
+      inset: auto 1.6rem 1.6rem;
+      opacity: 1;
+    }
+  }
+}
+
+.intro {
+  position: absolute;
+  inset: 0;
+  opacity: var(--intro);
+  color: var(--ink);
+
+  &__panels {
+    position: absolute;
+    inset: var(--gutter);
+    display: flex;
+    gap: .4rem;
+  }
+  &__panel {
+    flex: 1;
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    .icon { display: none; }
+  }
+  &__watermark {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    height: 100%;
+  }
+  &__title, &__lead {
+    position: absolute;
+    bottom: 3.2rem;
+    transform: translateY(var(--intro-shift, 0));
+  }
+  &__title {
+    left: 3rem;
+    font: 500 #{fluid(6.4)}/.9375 var(--font-display);
+    color: var(--green);
+    letter-spacing: -.06em;
+    bottom: 4.7rem;
+  }
+  &__lead {
+    right: 3rem;
+    width: fluid(37.6);
+    font-size: fluid(2);
+    font-weight: 500;
+    text-align: right;
+    letter-spacing: -.02em;
+    line-height: 1.3;
+  }
+
+  @include mobile {
+    &__panels { flex-direction: column; }
+    &__watermark { display: none; }
+    &__panel {
+      position: relative;
+      .icon {
+        display: block;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: auto;
+        height: min(30rem, 39svh);
+        aspect-ratio: 898.715 / 300;
+      }
+      &--top .icon { top: calc(100% + .2rem - min(15rem, 19.5svh)); }
+      &--bottom .icon { bottom: calc(100% + .2rem - min(15rem, 19.5svh)); }
+    }
+    &__title {
+      left: 1.6rem;
+      bottom: min(9.2rem, 14svh);
+      font-size: min(4.4rem, 12.22vw, 6svh);
+      line-height: .955;
+    }
+    &__lead {
+      top: 8.2rem;
+      right: 1.6rem;
+      bottom: auto;
+      width: 21rem;
+      font-size: 1.4rem;
+      font-weight: 400;
+      line-height: 1.8rem;
+      letter-spacing: -.04em;
+    }
+  }
+}
+
+.city {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  &__photo {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 var(--window-side) var(--window-bottom) round 0 0 var(--window-radius) var(--window-radius));
+  }
+  &__sky, &__tower {
+    position: absolute;
+    left: 50%;
+    top: var(--photo-top);
+    transform: translateX(-50%);
+    height: var(--photo-height);
+    width: var(--photo-width, 100%);
+  }
+
+  &__tower {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  // Область неба расширяется независимо от выступающей над ней башни.
+  &__sky {
+    clip-path: inset(calc(var(--window-top) - var(--photo-top)) var(--sky-side) 0 round var(--window-radius) var(--window-radius) 0 0);
+    background: linear-gradient(
+      var(--ink),
+      #5d5d66 10%,
+      #676a74 20%,
+      #737782 30%,
+      #828791 40%,
+      #9397a0 50%,
+      #a7aaae 60%
+    );
+
+    // Верх неба рисуется в CSS, у горизонта постепенно проявляется фотография.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('/assets/images/sky.webp') center top / cover no-repeat;
+      mask-image: linear-gradient(transparent 38%, black 60%);
+    }
+  }
+
+  @include mobile {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 51% 0 0;
+      background: linear-gradient(transparent, #565259d9 55%, #565259f2);
+      opacity: var(--about);
+    }
+  }
+}
+
+.about, .stats {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  inset-inline: 0;
+  padding-inline: 2rem;
+  opacity: var(--about);
+  transform: translateY(var(--about-shift, 0));
+}
+
+.about {
+  top: max(10rem, 16.67%);
+
+  &__overview, &__brands { width: 39.6%; }
+  &__title {
+    color: var(--surface);
+    font-weight: 600;
+    font-size: var(--lead);
+    line-height: 1.067;
+    letter-spacing: -.04em;
+    margin-bottom: fluid(3);
+  }
+  &__brands {
+    text-align: right;
+    color: var(--paper);
+    font-size: fluid(1.6);
+    line-height: 1.25;
+    display: grid;
+    gap: min(1.9rem, 2.45svh);
+  }
+}
+
+.stats {
+  top: 22%;
+  opacity: var(--stats);
+  transform: translateY(var(--stats-shift, 0));
+
+  &__column {
+    display: grid;
+    gap: 1.7rem;
+    &:last-child { text-align: right; }
+  }
+}
+
+.metric {
+  display: flex;
+  flex-direction: column-reverse;
+  &__label {
+    color: var(--secondary);
+    font-size: fluid(1.6);
+    font-weight: 300;
+    line-height: 1.25;
+    letter-spacing: -.04em;
+  }
+  &__value {
+    font-size: fluid(6.4);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -.06em;
+  }
+}
+
+@include mobile {
+  .about, .stats {
+    top: 7.6rem;
+    padding-inline: 1.6rem;
+  }
+
+  .about {
+    display: block;
+    &__overview, &__brands { width: 100%; }
+    &__title {
+      max-width: 43rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      br { display: none; }
+    }
+    &__brands {
+      position: absolute;
+      inset: max(17rem, 58.72svh - 7.6rem) 1.6rem auto;
+      width: auto;
+      text-align: left;
+      font-size: min(1.3rem, 3.6vw);
+      letter-spacing: 0;
+      line-height: 1.7rem;
+      gap: clamp(.5rem, 2svh - .6rem, .8rem);
+      transform: translateY(var(--brands-shift, 0));
+    }
+  }
+  .stats__column { gap: min(2rem, 2.56svh); max-width: 50%; }
+  .metric {
+    gap: .4rem;
+    &__label { font-size: min(1.1rem, 3.05vw); letter-spacing: 0; line-height: 1.4rem; }
+    &__value { font-size: min(3rem, 8.33vw); letter-spacing: -.04em; }
+  }
+}
+
+// Без прокрутки по кадрам всё содержимое остаётся доступным в потоке.
+.story:not(.story--animated) {
+  --about: 1;
+  --stats: 1;
+  --sky-side: var(--window-side);
+  .story__stage { position: relative; height: auto; padding-top: var(--stage); }
+  .intro, .city { height: var(--stage); }
+  .story__actions { top: calc(var(--stage) - 7rem); bottom: auto; }
+  .city::after { display: none; }
+  .about, .stats { position: relative; top: auto; padding-block: 4rem; }
+  .about { padding-top: 10rem; }
+  .about__brands { position: static; }
+  @include mobile {
+    .about__brands { margin-top: 3rem; }
+    .story__stage { --photo-width: 225%; --sky-side: calc(62.5% + 1.6rem); }
+  }
+}

@@ -1,12 +1,24 @@
+import '@fontsource-variable/onest';
+import '@fontsource-variable/unbounded';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
+import Swiper from 'swiper';
+import { Autoplay } from 'swiper/modules';
+import 'swiper/css';
+import { initStory } from './story';
+import { initHeader } from './header';
 
 const mouseInput = window.matchMedia('(hover: hover) and (pointer: fine)');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 let lenis: Lenis | undefined;
 
 function updateSmoothScroll() {
-  if (mouseInput.matches && navigator.maxTouchPoints === 0) {
-    lenis ??= new Lenis({ autoRaf: true, anchors: true });
+  if (mouseInput.matches && navigator.maxTouchPoints === 0 && !reduced.matches) {
+    lenis ??= new Lenis({
+      autoRaf: true,
+      anchors: true,
+      prevent: element => element.matches('.site-header--open'),
+    });
     return;
   }
 
@@ -15,4 +27,41 @@ function updateSmoothScroll() {
 }
 
 mouseInput.addEventListener('change', updateSmoothScroll);
+reduced.addEventListener('change', updateSmoothScroll);
 updateSmoothScroll();
+
+const header = document.querySelector<HTMLElement>('.site-header')!;
+const story = document.querySelector<HTMLElement>('.story');
+initHeader(header);
+if (story) initStory(story, header, reduced);
+
+const brands = document.querySelector<HTMLElement>('.brands');
+if (brands) {
+  const slider = new Swiper(brands, {
+    modules: [Autoplay],
+    loop: true,
+    speed: 600,
+    allowTouchMove: false,
+    autoplay: { enabled: false, delay: 3200 },
+  });
+  let visible = false;
+  function updateAutoplay() {
+    if (visible && !reduced.matches) slider.autoplay.start();
+    else slider.autoplay.stop();
+  }
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updateAutoplay();
+  }).observe(brands);
+  reduced.addEventListener('change', updateAutoplay);
+}
+
+// До подключения сервиса подписки пользователь сам подтверждает отправку в почтовом клиенте.
+document.querySelector<HTMLFormElement>('.subscription')?.addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.currentTarget as HTMLFormElement;
+  const email = form.querySelector('input')!.value;
+  const body = encodeURIComponent('Прошу подписать меня на рассылку вакансий по адресу ' + email);
+  form.querySelector('.subscription__status')!.textContent = 'Чтобы запросить подписку, отправьте письмо в почтовом приложении на feedback@sns.ru.';
+  window.location.href = 'mailto:feedback@sns.ru?subject=Вакансии&body=' + body;
+});
