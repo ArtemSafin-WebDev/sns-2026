@@ -1,0 +1,11 @@
+{% set navigation = [
+  { path: "index.html", label: "Главная" }
+] %}
+
+<header class="site-header">
+  <nav class="site-nav container" aria-label="Основная навигация">
+    {% for item in navigation %}
+      <a href="{{ pageUrl(item.path) }}"{% if pagePath == item.path %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+</header>
