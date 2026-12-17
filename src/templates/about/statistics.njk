@@ -1,0 +1,23 @@
+<section class="company-stats container">
+  <div>
+    <h2 class="company-heading">С момента основания</h2>
+    <p class="company-stats__summary">Результаты группы компаний «СНС» с 1992 года</p>
+    <p class="company-stats__value">3,1 трлн ₽</p>
+    <p class="company-stats__caption">Выручка с 1992 года — 3 116 694 794 000+ рублей</p>
+  </div>
+  <div class="sales">
+    <h3 class="sales__title">Продано, шт.</h3>
+    <dl>
+      {% for amount, label in [
+        ["1,59 трлн+", "сигарет"], ["25,9 млрд+", "стиков для glo™"],
+        ["3,82 млрд+", "бутылок напитков GFD"], ["972 млн+", "зажигалок"],
+        ["648 млн+", "сигарилл"], ["10 млн+", "устройств glo™"]
+      ] %}
+        <div class="sales__row">
+          <dt>{{ label }}{% if loop.first %}<span class="sales__detail">в том числе 1,43 трлн+ <span>сигарет </span>BFT ex-ITMS</span>{% endif %}</dt>
+          <dd>{{ amount }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>

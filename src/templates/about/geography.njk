@@ -1,0 +1,15 @@
+<section class="geography container" id="geography">
+  <div class="company-heading">
+    <h2>География</h2>
+    <p>Более 100 филиалов от Калининграда до Камчатки</p>
+  </div>
+  <div class="geography__grid">
+    <a class="geography__map" href="https://sns.ru/contacts/">
+      <video poster="{{ sourceUrl('assets/images/about/map.webp') }}" preload="none" muted playsinline loop aria-hidden="true"></video>
+      Карта филиалов
+    </a>
+    {% for number, label in [["8", "федеральных округов присутствия"], ["100+", "филиалов по всей России"]] %}
+      <p class="geography__stat"><span>{{ number }}</span>{{ label }}</p>
+    {% endfor %}
+  </div>
+</section>

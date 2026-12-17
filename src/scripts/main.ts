@@ -6,8 +6,10 @@ import { Autoplay, EffectFade } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/effect-fade';
 import { initStory } from './story';
+import { initAbout } from './about';
 import { initHeader } from './header';
 import geographyVideoUrl from '../assets/videos/geography.mp4';
+import geographyFullVideoUrl from '../assets/videos/geography-full.mp4';
 import historyVideoUrl from '../assets/videos/history.mp4';
 import sponsorshipVideoUrl from '../assets/videos/sponsorship.mp4';
 
@@ -36,6 +38,8 @@ updateSmoothScroll();
 const header = document.querySelector<HTMLElement>('.site-header')!;
 const story = document.querySelector<HTMLElement>('.story');
 initHeader(header);
+const companyNav = document.querySelector<HTMLElement>('.company-nav');
+if (companyNav) initAbout(companyNav, reduced);
 if (story) initStory(story, header, reduced);
 
 const fixedActions = document.querySelector<HTMLElement>('.actions--fixed');
@@ -46,13 +50,14 @@ if (fixedActions && footerActions) {
   }).observe(footerActions);
 }
 
-const directionVideos = {
-  geography: geographyVideoUrl,
-  history: historyVideoUrl,
-  sponsorship: sponsorshipVideoUrl,
+const sectionVideos = {
+  '.geography__map video': geographyFullVideoUrl,
+  '.direction--geography video': geographyVideoUrl,
+  '.direction--history video': historyVideoUrl,
+  '.direction--sponsorship video': sponsorshipVideoUrl,
 };
-for (const [name, url] of Object.entries(directionVideos)) {
-  const video = document.querySelector<HTMLVideoElement>(`#${name} .direction__video`);
+for (const [selector, url] of Object.entries(sectionVideos)) {
+  const video = document.querySelector<HTMLVideoElement>(selector);
   if (!video) continue;
 
   let visible = false;

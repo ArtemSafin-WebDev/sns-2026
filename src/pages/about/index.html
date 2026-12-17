@@ -1,0 +1,13 @@
+{% extends "layouts/base.njk" %}
+{% set title = "О компании — Группа компаний «СНС»" %}
+
+{% block content %}
+  {% from "components/slider.njk" import sliderNav %}
+  {{ actions("actions--fixed actions--raised") }}
+  {% include "about/intro.njk" %}
+  {% include "about/statistics.njk" %}
+  {% include "about/geography.njk" %}
+  {% include "about/history.njk" %}
+  {% include "about/sponsorship.njk" %}
+  {% include "about/join.njk" %}
+{% endblock %}

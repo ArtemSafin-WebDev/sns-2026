@@ -1,4 +1,4 @@
-<footer class="footer" id="contacts">
+<footer class="footer{% if isAbout %} footer--company{% endif %}" id="contacts">
   <div class="footer__inner container">
     <div class="footer__top">
       <div>
@@ -6,9 +6,11 @@
         <address class="footer__lead">Россия, 123112, г. Москва,<br>Пресненская набережная, 6с2,<br>БЦ «Империя», 33 этаж</address>
       </div>
       <div class="footer__hotline">
-        <h2>Горячая линия</h2>
-        <a class="footer__lead" href="tel:88007071992">8 800 707 1992</a>
-        {{ social() }}
+        <div>
+          <h2>Горячая линия</h2>
+          <a class="footer__lead" href="tel:88007071992">8 800 707 1992</a>
+        </div>
+        {{ socialLinks([vk], "footer__socials") }}
       </div>
     </div>
     <div class="footer__middle">

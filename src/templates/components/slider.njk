@@ -1,0 +1,12 @@
+{% from "components/ui.njk" import icon %}
+
+{% macro sliderNav(gallery = false) %}
+  <div class="slider-nav{% if gallery %} slider-nav--gallery{% endif %}">
+    {% if not gallery %}<div class="slider-nav__track"></div>{% endif %}
+    <span class="slider-nav__counter" aria-live="polite" aria-atomic="true"></span>
+    <div class="slider-nav__buttons">
+      <button class="slider-nav__prev" type="button" aria-label="Предыдущий слайд">{{ icon("slider-left") }}</button>
+      <button class="slider-nav__next" type="button" aria-label="Следующий слайд">{{ icon("slider-right") }}</button>
+    </div>
+  </div>
+{% endmacro %}

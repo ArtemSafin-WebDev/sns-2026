@@ -16,12 +16,12 @@
 {% macro actions(classes) %}
   <div class="actions {{ classes }}">
     {{ pill("Стать клиентом", "https://sns.ru/clients/") }}
-    {{ pill("Хочу в команду", "#career", "white") }}
+    {{ pill("Хочу в команду", homeUrl + "#career", "white") }}
   </div>
 {% endmacro %}
 
 {% macro logo() %}
-  <a class="brand" href="#top" aria-label="Группа компаний СНС — на главную">
+  <a class="brand" href="{{ homeUrl or '#top' }}" aria-label="Группа компаний СНС — на главную">
     {{ icon("logo", "brand__logo brand__logo--dark") }}
     {{ icon("logo-light", "brand__logo brand__logo--light") }}
     <span class="brand__years">
@@ -32,8 +32,22 @@
   </a>
 {% endmacro %}
 
-{% macro social(theme = "") %}
-  <a class="round-link round-link--vk" href="https://vk.com/search?c[section]=communities&c[q]=Группа%20компаний%20СНС" aria-label="Найти СНС во ВКонтакте">
-    {{ icon("vk" + theme) }}
+{% set vk = {
+  icon: "vk",
+  href: "https://vk.com/search?c[section]=communities&c[q]=Группа%20компаний%20СНС",
+  label: "Найти СНС во ВКонтакте"
+} %}
+
+{% macro socialLink(network, theme = "") %}
+  <a class="round-link round-link--{{ network.icon }}" href="{{ network.href }}" aria-label="{{ network.label }}">
+    {{ icon(network.icon + theme) }}
   </a>
+{% endmacro %}
+
+{% macro socialLinks(networks, classes) %}
+  <ul class="social-links {{ classes }}" role="list" aria-label="Социальные сети">
+    {% for network in networks %}
+      <li>{{ socialLink(network) }}</li>
+    {% endfor %}
+  </ul>
 {% endmacro %}

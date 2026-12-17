@@ -4,13 +4,13 @@
       <div class="brands swiper" aria-hidden="true">
         <div class="swiper-wrapper">
           {% for brand in ["bft", "cnpt", "iforce", "gfd", "sngm", "marcopolo", "foxlite", "snlogistic", "blc", "snd", "snvm"] %}
-            <img class="brands__logo swiper-slide" src="/assets/brands/{{ brand }}.webp" loading="{{ 'eager' if loop.first else 'lazy' }}" alt="">
+            <img class="brands__logo swiper-slide" src="{{ sourceUrl('assets/images/brands/' + brand + '.webp') }}" loading="{{ 'eager' if loop.first else 'lazy' }}" alt="">
           {% endfor %}
         </div>
       </div>
     {% else %}
       <div class="direction__media" aria-hidden="true">
-        <video class="direction__video" poster="/assets/images/{{ poster }}.webp" preload="none" muted playsinline loop></video>
+        <video class="direction__video" poster="{{ sourceUrl('assets/images/' + poster + '.webp') }}" preload="none" muted playsinline loop></video>
       </div>
     {% endif %}
     <h2 class="direction__title">{{ title }}</h2>
@@ -21,7 +21,7 @@
 
 <section class="directions container" aria-label="Группа компаний СНС">
   {{ direction("business", "Бизнес", "Дистрибуция товаров FMCG<br>Логистика<br>Управление недвижимостью", "https://sns.ru/business-lines/") }}
-  {{ direction("geography", "География", "Более 100 филиалов <br>от Калининграда <br>до Камчатки", "https://sns.ru/contacts/", "map-static") }}
-  {{ direction("history", "История", "История успеха<br>длиной 34+ года", "https://sns.ru/about/", "history") }}
-  {{ direction("sponsorship", "Спонсорство", "Поддержка культурного и духовного<br>возрождения России", "https://sns.ru/about/", "sponsor") }}
+  {{ direction("geography", "География", "Более 100 филиалов <br>от Калининграда <br>до Камчатки", aboutUrl + "#geography", "map-static") }}
+  {{ direction("history", "История", "История успеха<br>длиной 34+ года", aboutUrl + "#history", "history") }}
+  {{ direction("sponsorship", "Спонсорство", "Поддержка культурного и духовного<br>возрождения России", aboutUrl + "#sponsorship", "sponsor") }}
 </section>

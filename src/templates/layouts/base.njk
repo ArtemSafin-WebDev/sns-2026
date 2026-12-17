@@ -1,0 +1,23 @@
+{% set homeUrl = "" if pagePath == "index.html" else pageUrl("index.html") %}
+{% set isAbout = pagePath == "about/index.html" %}
+{% set aboutUrl = "" if isAbout else pageUrl("about/index.html") %}
+{% from "components/ui.njk" import icon, pill, actions, logo, vk, socialLink, socialLinks with context %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="{{ sourceUrl('styles/main.scss') }}">
+    <script type="module" src="{{ sourceUrl('scripts/main.ts') }}"></script>
+  </head>
+  <body id="top">
+    {% include "components/sprite.njk" %}
+    {% include "partials/header.njk" %}
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    {% include "partials/footer.njk" %}
+  </body>
+</html>

@@ -167,7 +167,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: url('/assets/images/sky.webp') center top / cover no-repeat;
+      background: url('../assets/images/sky.webp') center top / cover no-repeat;
       mask-image: linear-gradient(transparent 38%, black 60%);
     }
   }

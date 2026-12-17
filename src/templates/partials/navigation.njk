@@ -1,8 +1,9 @@
 {% set navigation = [
   { title: "О компании", items: [
-    ["География", "#geography"],
-    ["История", "#history"],
-    ["Спонсорство и благотворительность", "#sponsorship"],
+    ["О компании", aboutUrl or "#top"],
+    ["География", aboutUrl + "#geography"],
+    ["История", aboutUrl + "#history"],
+    ["Спонсорство и благотворительность", aboutUrl + "#sponsorship"],
     ["Новости", "https://sns.ru/about/news/"]
   ] },
   { title: "Направления бизнеса", items: [
@@ -17,7 +18,7 @@
     ["SN Development", "https://sns.ru/business-lines/sndevelopment/"]
   ] },
   { title: "Команда и карьера", items: [
-    ["Преимущества работы в компании", "#growth"],
+    ["Преимущества работы в компании", homeUrl + "#growth"],
     ["Вакансии", "https://sns.ru/team/vacancy/"]
   ] }
 ] %}

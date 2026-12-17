@@ -1,11 +1,12 @@
 import { globSync } from 'node:fs';
-import { posix, relative, resolve } from 'node:path';
+import { dirname, posix, relative, resolve } from 'node:path';
 import nunjucks from 'nunjucks';
 import { defineConfig, normalizePath, type Plugin } from 'vite';
 
 const projectDir = import.meta.dirname;
 const sourceDir = resolve(projectDir, 'src');
-const templateDir = resolve(projectDir, 'templates');
+const pagesDir = resolve(sourceDir, 'pages');
+const templateDir = resolve(sourceDir, 'templates');
 
 function renderTemplates(): Plugin {
   const loader = new nunjucks.FileSystemLoader(templateDir, { noCache: true });
@@ -15,12 +16,19 @@ function renderTemplates(): Plugin {
     name: 'nunjucks-html',
     transformIndexHtml: {
       order: 'pre',
-      handler(html, { filename }) {
-        const pagePath = normalizePath(relative(sourceDir, filename));
+      handler(html, { filename, server }) {
+        const pagePath = normalizePath(relative(pagesDir, filename));
 
         return templates.renderString(html, {
           pagePath,
           pageUrl: (target: string) => posix.relative(posix.dirname(pagePath), target),
+          sourceUrl: (target: string) => {
+            const file = resolve(sourceDir, target);
+
+            return server
+              ? encodeURI(posix.join('/@fs/', normalizePath(file)))
+              : normalizePath(relative(dirname(filename), file));
+          },
         });
       },
     },
@@ -38,12 +46,12 @@ function renderTemplates(): Plugin {
 }
 
 export default defineConfig({
-  root: sourceDir,
+  root: pagesDir,
   publicDir: resolve(projectDir, 'public'),
   base: './',
   appType: 'mpa',
   plugins: [renderTemplates()],
-  input: globSync('**/*.html', { cwd: sourceDir }).sort().map((page) => resolve(sourceDir, page)),
+  input: globSync('**/*.html', { cwd: pagesDir }).sort().map((page) => resolve(pagesDir, page)),
   build: {
     outDir: resolve(projectDir, 'dist'),
     emptyOutDir: true,

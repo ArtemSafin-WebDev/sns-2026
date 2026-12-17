@@ -13,13 +13,13 @@
     <div class="city" aria-hidden="true">
       <div class="city__photo">
         <div class="city__sky"></div>
-        <img class="city__tower" src="/assets/images/tower.webp" alt="" fetchpriority="high">
+        <img class="city__tower" src="{{ sourceUrl('assets/images/tower.webp') }}" alt="" fetchpriority="high">
       </div>
     </div>
     <section class="about container" aria-label="О компании">
       <div class="about__overview">
         <h2 class="about__title">Группа компаний «СНС» основана <br>в 1992 году и на сегодняшний день является ведущим игроком российского FMCG-рынка</h2>
-        {{ pill("Подробнее о компании", "https://sns.ru/about/", "outline") }}
+        {{ pill("Подробнее о компании", aboutUrl, "outline") }}
       </div>
       <ul class="about__brands">
         <li>Табачная и никотинсодержащая продукция BFT</li>

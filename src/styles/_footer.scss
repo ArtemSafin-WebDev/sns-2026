@@ -25,9 +25,9 @@
     color: var(--white);
   }
   &__hotline { text-align: right; }
-  .round-link {
-    margin: 1.2rem 0 0 auto;
-    border-radius: .8rem;
+  &__socials {
+    margin-top: 1.2rem;
+    .round-link { border-radius: .8rem; }
   }
   &__middle { align-items: flex-start; }
   &__emails {
@@ -62,9 +62,16 @@
     }
     &__lead { line-height: 1.2; letter-spacing: -.02em; }
     &__hotline {
-      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: var(--gap) 1.2rem;
       text-align: left;
-      .round-link { position: absolute; right: 0; bottom: 0; border-radius: 1rem; }
+    }
+    &__socials {
+      max-width: 100%;
+      margin: 0 0 0 auto;
+      .round-link { border-radius: 1rem; }
     }
     &__emails {
       width: 100%;

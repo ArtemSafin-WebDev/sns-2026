@@ -1,0 +1,13 @@
+<section class="company-join container">
+  <h2 class="company-join__title"><span>Станьте <br>частью</span>нашей <br>истории</h2>
+  {% for heading, description, href in [
+    ["Стать клиентом", "Оптовые поставки продукции ведущих производителей с доставкой по всей России", "https://sns.ru/clients/"],
+    ["Хочу в команду", "Более 6 700 сотрудников, обучение, развитие и достойная оплата труда", homeUrl + "#career"]
+  ] %}
+    <a class="join-card{% if loop.last %} join-card--green{% endif %}" href="{{ href }}">
+      <h3 class="join-card__title">{{ heading }}</h3>
+      <p>{{ description }}</p>
+      {{ icon("join-arrow" if loop.first else "arrow-plain", "join-card__arrow") }}
+    </a>
+  {% endfor %}
+</section>

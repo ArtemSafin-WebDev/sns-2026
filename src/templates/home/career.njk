@@ -1,7 +1,7 @@
 <section class="career container" id="career">
   <h2 class="display-title career__title">Ваша карьера <span class="display-title__line">в нашей <span>команде</span></span></h2>
   {{ pill("Вакансии", "https://sns.ru/team/vacancy/", "green") }}
-  <img class="career__team" src="/assets/images/career.webp" loading="lazy" width="1366" height="722" alt="">
+  <img class="career__team" src="{{ sourceUrl('assets/images/career.webp') }}" loading="lazy" width="1366" height="722" alt="">
 </section>
 
 <section class="growth container" id="growth">
@@ -14,7 +14,7 @@
     ] %}
       <a class="benefit" href="https://sns.ru/team/conditions/">
         <h3 class="benefit__title">{{ name | safe }}</h3>
-        <img class="benefit__image" loading="lazy" src="/assets/images/{{ image }}.webp" alt="">
+        <img class="benefit__image" loading="lazy" src="{{ sourceUrl('assets/images/' + image + '.webp') }}" alt="">
         <p class="benefit__description">{{ description | safe }}</p>
         {{ icon("arrow", "benefit__arrow") }}
       </a>
