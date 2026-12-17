@@ -1,7 +1,10 @@
-{% set homeUrl = "" if pagePath == "index.html" else pageUrl("index.html") %}
-{% set isAbout = pagePath == "about/index.html" %}
-{% set aboutUrl = "" if isAbout else pageUrl("about/index.html") %}
-{% from "components/ui.njk" import icon, pill, actions, logo, vk, socialLink, socialLinks with context %}
+{% set homeUrl = "" if pagePath == "index.html" else "index.html" %}
+{% set isAbout = pagePath == "about.html" %}
+{% set aboutUrl = "" if isAbout else "about.html" %}
+{% set businessUrl = "business-lines.html" %}
+{% set isBusiness = pagePath == businessUrl %}
+{% set isInner = isAbout or isBusiness %}
+{% from "components/ui.njk" import icon, pill, actions, breadcrumbs, logo, vk, socialLink, socialLinks with context %}
 <!doctype html>
 <html lang="ru">
   <head>

@@ -21,7 +21,6 @@ function renderTemplates(): Plugin {
 
         return templates.renderString(html, {
           pagePath,
-          pageUrl: (target: string) => posix.relative(posix.dirname(pagePath), target),
           sourceUrl: (target: string) => {
             const file = resolve(sourceDir, target);
 
@@ -51,7 +50,7 @@ export default defineConfig({
   base: './',
   appType: 'mpa',
   plugins: [renderTemplates()],
-  input: globSync('**/*.html', { cwd: pagesDir }).sort().map((page) => resolve(pagesDir, page)),
+  input: globSync('*.html', { cwd: pagesDir }).sort().map((page) => resolve(pagesDir, page)),
   build: {
     outDir: resolve(projectDir, 'dist'),
     emptyOutDir: true,

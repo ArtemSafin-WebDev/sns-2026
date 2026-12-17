@@ -20,6 +20,14 @@
   </div>
 {% endmacro %}
 
+{% macro breadcrumbs(current) %}
+  <nav class="breadcrumbs" aria-label="Хлебные крошки">
+    <a href="{{ homeUrl }}">Главная</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ current }}</span>
+  </nav>
+{% endmacro %}
+
 {% macro logo() %}
   <a class="brand" href="{{ homeUrl or '#top' }}" aria-label="Группа компаний СНС — на главную">
     {{ icon("logo", "brand__logo brand__logo--dark") }}

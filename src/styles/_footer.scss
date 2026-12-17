@@ -48,6 +48,17 @@
   }
   &__links a:hover, &__emails a:hover { text-decoration: underline; }
 
+  @media (width > $mobile) {
+    &--home &__middle {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+
+      > * { grid-area: 1 / 1; }
+    }
+    &--home &__actions { justify-self: center; }
+    &--home .subscription { justify-self: end; }
+  }
+
   @include mobile {
     font-size: 1.2rem;
     letter-spacing: -.02em;

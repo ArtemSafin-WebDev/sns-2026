@@ -4,11 +4,9 @@ import { Navigation } from 'swiper/modules';
 function initSectionLinks(nav: HTMLElement) {
   const links = Array.from(nav.querySelectorAll('a'));
   const sections = links.map(link => document.querySelector(link.hash)!);
-  const header = document.querySelector('.site-header')!;
   let current = -1;
 
   function update() {
-    header.classList.toggle('site-header--scrolled', window.scrollY > 0);
     const edge = nav.getBoundingClientRect().bottom + nav.offsetHeight;
     let index = sections.length - 1;
     while (index > 0 && sections[index].getBoundingClientRect().top > edge) index--;

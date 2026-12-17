@@ -1,0 +1,18 @@
+{% from "components/ui.njk" import icon %}
+
+{% macro businessCard(business) %}
+  <article class="business-card" id="{{ business.id }}">
+    {% set imagePath = "assets/images/business/" + business.id %}
+    <div class="business-card__media{% if business.logo %} business-card__media--logo{% endif %}">
+      <img class="business-card__image" src="{{ sourceUrl(imagePath + '.webp') }}" alt="" loading="lazy">
+      <img class="business-card__image business-card__image--mobile" src="{{ sourceUrl(imagePath + '-mobile.webp') }}" alt="" loading="lazy">
+    </div>
+    <h2 class="business-card__title" id="{{ business.id }}-title">{{ business.title }}</h2>
+    <div class="business-card__links">
+      {% if business.site %}
+        <a class="business-card__site" href="https://{{ business.site }}/">{{ business.site }}&ensp;<span aria-hidden="true">↗</span></a>
+      {% endif %}
+      <a class="business-card__arrow" href="{{ business.href }}" aria-labelledby="{{ business.id }}-title">{{ icon("arrow-plain") }}</a>
+    </div>
+  </article>
+{% endmacro %}

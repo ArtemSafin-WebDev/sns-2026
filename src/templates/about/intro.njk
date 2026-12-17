@@ -1,10 +1,6 @@
 <section class="company-intro container" id="company">
   <div class="company-intro__panel">
-    <nav class="breadcrumbs" aria-label="Хлебные крошки">
-      <a href="{{ homeUrl }}">Главная</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">О компании</span>
-    </nav>
+    {{ breadcrumbs("О компании") }}
     <h1 class="company-intro__title">О компании</h1>
     <p class="company-intro__description">Ведущий игрок российского FMCG-рынка с 1992 года</p>
     <img class="company-intro__photo" src="{{ sourceUrl('assets/images/about/office.webp') }}" alt="Приёмная головного офиса СНС">

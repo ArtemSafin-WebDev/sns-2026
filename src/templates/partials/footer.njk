@@ -1,4 +1,5 @@
-<footer class="footer{% if isAbout %} footer--company{% endif %}" id="contacts">
+{% set isHome = pagePath == "index.html" %}
+<footer class="footer{% if isHome %} footer--home{% elif isInner %} footer--company{% endif %}" id="contacts">
   <div class="footer__inner container">
     <div class="footer__top">
       <div>
@@ -22,7 +23,7 @@
           </div>
         {% endfor %}
       </dl>
-      {{ actions("footer__actions") }}
+      {{ actions("footer__actions actions--centered" if isHome else "footer__actions") }}
       <form class="subscription">
         <label for="email">Подписаться на вакансии</label>
         <div class="subscription__fields">

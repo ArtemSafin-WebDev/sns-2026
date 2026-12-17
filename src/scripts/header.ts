@@ -8,6 +8,12 @@ export function initHeader(header: HTMLElement) {
   const results = dialog.querySelector('.search__results')!;
   const links = header.querySelectorAll<HTMLAnchorElement>('.site-nav a, .site-header__contacts a');
 
+  if (header.classList.contains('site-header--inner')) {
+    const updateScrolledState = () => header.classList.toggle('site-header--scrolled', window.scrollY > 0);
+    window.addEventListener('scroll', updateScrolledState, { passive: true });
+    updateScrolledState();
+  }
+
   function closeMenu() {
     header.classList.remove('site-header--open');
     toggle.setAttribute('aria-expanded', 'false');

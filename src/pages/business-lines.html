@@ -1,0 +1,8 @@
+{% extends "layouts/base.njk" %}
+{% set title = "Направления бизнеса — Группа компаний «СНС»" %}
+
+{% block content %}
+  {{ actions("actions--fixed actions--raised actions--business") }}
+  {% include "business/intro.njk" %}
+  {% include "business/catalog.njk" %}
+{% endblock %}

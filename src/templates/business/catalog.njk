@@ -1,0 +1,24 @@
+{% from "components/business-card.njk" import businessCard with context %}
+{% set businesses = [
+  { id: "bft", title: "Табачная и никотинсодержащая продукция BFT", href: "https://sns.ru/business-lines/BFT/", site: "bft-group.ru" },
+  { id: "cnpt", title: "Электронные системы доставки никотина CNPT, i:FORCE, VUSE", href: "https://sns.ru/business-lines/cnpt-shift-cnpt-blade-i-force-2803/", site: "mycnpt.ru" },
+  { id: "morpheus", title: "Кальянный табак MORPHEUS", href: "https://sns.ru/business-lines/kalyannyy-tabak-morpheus/", site: "mymorpheus.ru" },
+  { id: "gfd", title: "Функциональные и газированные напитки GFD", href: "https://sns.ru/business-lines/global-functional-drinks-ag/", site: "gfdrinks.ch" },
+  { id: "sngm", title: "Золотодобывающая компания SN GM", href: "https://sngoldmining.com/", logo: true },
+  { id: "marco-polo", title: "Премиальные сигариллы Marco Polo", href: "https://sns.ru/business-lines/marco-polo/" },
+  { id: "foxlite", title: "Зажигалки FOXlite", href: "https://sns.ru/business-lines/delta-just-foxlite/", logo: true },
+  { id: "sn-logistic", title: "Автотранспортное предприятие SN Logistic и BLC", href: "https://sns.ru/business-lines/snlogistic/", site: "snlogistic.ru" },
+  { id: "sn-development", title: "Девелопмент полного цикла — коммерческая недвижимость", href: "https://sns.ru/business-lines/sndevelopment/", site: "sn-d.ru" },
+  { id: "snvm", title: "Производитель вендинговых автоматов SN VM", href: "https://snvm.global/", logo: true }
+] %}
+
+<section class="business-catalog container" aria-label="Каталог направлений бизнеса">
+  {% for business in businesses %}
+    {{ businessCard(business) }}
+  {% endfor %}
+  <a class="business-card business-card--career" href="{{ homeUrl }}#career" aria-labelledby="business-career-title">
+    <h2 class="business-card__title" id="business-career-title">Хочу в команду</h2>
+    <p class="business-card__description">Более 6 700 сотрудников, обучение, развитие и достойная оплата труда</p>
+    <span class="business-card__arrow">{{ icon("arrow-plain") }}</span>
+  </a>
+</section>
