@@ -3,7 +3,9 @@
 {% set aboutUrl = "" if isAbout else "about.html" %}
 {% set businessUrl = "business-lines.html" %}
 {% set isBusiness = pagePath == businessUrl %}
-{% set isInner = isAbout or isBusiness %}
+{% set gfdUrl = "gfd.html" %}
+{% set isGfd = pagePath == gfdUrl %}
+{% set isInner = isAbout or isBusiness or isGfd %}
 {% from "components/ui.njk" import icon, pill, actions, breadcrumbs, logo, vk, socialLink, socialLinks with context %}
 <!doctype html>
 <html lang="ru">

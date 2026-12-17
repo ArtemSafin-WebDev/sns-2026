@@ -1,7 +1,7 @@
 {% from "components/ui.njk" import icon %}
 
-{% macro sliderNav(gallery = false) %}
-  <div class="slider-nav{% if gallery %} slider-nav--gallery{% endif %}">
+{% macro sliderNav(gallery = false, hidden = false) %}
+  <div class="slider-nav{% if gallery %} slider-nav--gallery{% endif %}"{% if hidden %} hidden{% endif %}>
     {% if not gallery %}<div class="slider-nav__track"></div>{% endif %}
     <span class="slider-nav__counter" aria-live="polite" aria-atomic="true"></span>
     <div class="slider-nav__buttons">

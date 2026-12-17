@@ -1,0 +1,17 @@
+<section class="related-directions container" aria-labelledby="related-directions-title">
+  <h2 class="related-directions__title" id="related-directions-title">Другие направления</h2>
+  <div class="related-directions__all">{{ pill("Все направления", businessUrl, "white-accent") }}</div>
+  <div class="related-directions__cards">
+    {% for name, description, href in [
+      ["BFT", "Табачная и никотинсодержащая продукция", "https://sns.ru/business-lines/BFT/"],
+      ["MORPHEUS", "Кальянный табак", "https://sns.ru/business-lines/kalyannyy-tabak-morpheus/"],
+      ["Marco Polo", "Премиальные сигариллы", "https://sns.ru/business-lines/marco-polo/"]
+    ] %}
+      <a class="direction-link" href="{{ href }}">
+        <h3 class="direction-link__title">{{ name }}</h3>
+        <p>{{ description }}</p>
+        <span class="direction-link__arrow">{{ icon("arrow-plain") }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

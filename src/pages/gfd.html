@@ -1,0 +1,12 @@
+{% extends "layouts/base.njk" %}
+{% set title = "Global Functional Drinks — Группа компаний «СНС»" %}
+
+{% block content %}
+  {{ actions("actions--fixed actions--raised actions--business") }}
+  {% include "gfd/hero.njk" %}
+  {% include "gfd/intro.njk" %}
+  {% include "gfd/assortment.njk" %}
+  {% include "gfd/related.njk" %}
+  {% set joinVariant = "partner" %}
+  {% include "partials/join.njk" %}
+{% endblock %}

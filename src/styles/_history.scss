@@ -5,6 +5,7 @@
   align-items: center;
   gap: 2rem;
   margin-inline: 1rem;
+  &[hidden] { display: none; }
 
   &__counter { color: #dddcde; font: 500 1.2rem/1.5rem var(--font-body); letter-spacing: -.02em; }
   &__track {

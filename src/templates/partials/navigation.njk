@@ -11,7 +11,7 @@
     ["Табачная и никотинсодержащая продукция ITMS", "https://sns.ru/business-lines/BFT/"],
     ["Электронные системы доставки никотина", "https://sns.ru/business-lines/cnpt-shift-cnpt-blade-i-force-2803/"],
     ["Кальянный табак MORPHEUS", "https://sns.ru/business-lines/kalyannyy-tabak-morpheus/"],
-    ["Функциональные и газированные напитки GFD", "https://sns.ru/business-lines/global-functional-drinks-ag/"],
+    ["Функциональные и газированные напитки GFD", gfdUrl],
     ["Сигариллы Marco Polo", "https://sns.ru/business-lines/marco-polo/"],
     ["Зажигалки Delta, Just, FOXlite", "https://sns.ru/business-lines/delta-just-foxlite/"],
     ["Логистическое подразделение BLC", "https://sns.ru/business-lines/best-logistic-sompany/"],
@@ -29,7 +29,7 @@
       <summary class="site-nav__summary">{{ group.title }}{{ icon("chevron") }}</summary>
       <ul class="site-nav__list">
         {% for label, href in group.items %}
-          <li><a href="{{ href }}"{% if isBusiness and href == businessUrl %} aria-current="page"{% endif %}>{{ label }}</a></li>
+          <li><a href="{{ href }}"{% if (isBusiness and href == businessUrl) or (isGfd and href == gfdUrl) %} aria-current="page"{% endif %}>{{ label }}</a></li>
         {% endfor %}
       </ul>
     </details>

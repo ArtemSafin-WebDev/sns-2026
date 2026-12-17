@@ -7,6 +7,7 @@ import 'swiper/css';
 import 'swiper/css/effect-fade';
 import { initStory } from './story';
 import { initAbout } from './about';
+import { initAssortment } from './assortment';
 import { initHeader } from './header';
 import geographyVideoUrl from '../assets/videos/geography.mp4';
 import geographyFullVideoUrl from '../assets/videos/geography-full.mp4';
@@ -41,6 +42,9 @@ initHeader(header);
 const companyNav = document.querySelector<HTMLElement>('.company-nav');
 if (companyNav) initAbout(companyNav, reduced);
 if (story) initStory(story, header, reduced);
+
+const assortment = document.querySelector<HTMLElement>('.assortment');
+if (assortment) initAssortment(assortment, reduced);
 
 const fixedActions = document.querySelector<HTMLElement>('.actions--fixed');
 const footerActions = document.querySelector<HTMLElement>('.footer__actions');

@@ -1,4 +1,4 @@
-<header class="site-header{% if isInner %} site-header--inner{% endif %}">
+<header class="site-header{% if isInner %} site-header--inner{% endif %}{% if isGfd %} site-header--gfd{% endif %}">
   <div class="container site-header__inner">
     {{ logo() }}
     <div class="site-header__menu" id="menu" data-lenis-prevent>
@@ -26,7 +26,7 @@
         <summary class="round-link" aria-label="Выбрать язык">ru</summary>
         <a class="round-link" href="https://en.sns.ru/" lang="en">en</a>
       </details>
-      {{ socialLink(vk) }}
+      {{ socialLink(vk, "-dark" if isGfd else "") }}
       <button class="round-link menu-toggle" type="button" aria-label="Меню" aria-controls="menu" aria-expanded="false">
         <span class="menu-toggle__lines"></span>
       </button>

@@ -1,0 +1,32 @@
+{% from "components/ui.njk" import icon %}
+
+{% macro drinkCard(drink, brand = false) %}
+  <article class="drink-card{% if brand %} drink-card--brand{% endif %}">
+    {% set glowPath = "assets/images/gfd/glow-" + drink.glow %}
+    <div class="drink-card__media">
+      <img class="drink-card__glow" src="{{ sourceUrl(glowPath + '.webp') }}" alt="" loading="lazy">
+      <img class="drink-card__glow drink-card__glow--mobile" src="{{ sourceUrl(glowPath + '-mobile.webp') }}" alt="" loading="lazy">
+      {% if drink.image %}
+        <img class="drink-card__image" src="{{ sourceUrl('assets/images/gfd/' + drink.image + '.webp') }}" alt="" loading="lazy">
+      {% else %}
+        <div class="drink-card__placeholder">
+          Пэкшот SENSIA<br>{{ "(PNG без фона — запросить у клиента)" if brand else "(PNG от клиента)" }}
+        </div>
+      {% endif %}
+    </div>
+    {% if brand %}
+      <h3 class="drink-card__title">{{ drink.title }}</h3>
+    {% else %}
+      <h4 class="drink-card__title">{{ drink.title }}</h4>
+    {% endif %}
+    <p class="drink-card__description">{{ drink.description }}</p>
+    {% if brand %}
+      <button class="drink-card__catalog" type="button" data-assortment-target="{{ drink.id }}" aria-label="Открыть каталог {{ drink.title }}">
+        Открыть каталог
+        <span class="drink-card__arrow">{{ icon("arrow-plain") }}</span>
+      </button>
+    {% else %}
+      <p class="drink-card__volume">{{ drink.volume }}</p>
+    {% endif %}
+  </article>
+{% endmacro %}

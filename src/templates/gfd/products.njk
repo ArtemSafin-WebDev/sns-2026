@@ -1,0 +1,78 @@
+{% set colaProducts = [
+  { title: "COLA DRAGON FRUIT", description: "Эксклюзивный для колы вкус драгонфрукта", volume: "0,48 л", image: "dragon-fruit", glow: "dragon-fruit" },
+  { title: "COLA LEMON", description: "Сочный лимон и классическая кола", volume: "0,48 л", image: "lemon", glow: "lemon" },
+  { title: "COLA ORIGINAL", description: "Безупречный вкус классической колы", volume: "0,45 · 0,48 · 1,5 л", image: "original", glow: "original" },
+  { title: "COLA VANILLA", description: "Кола с нотами сливочной ванили", volume: "0,45 · 0,48 л", image: "vanilla", glow: "vanilla" }
+] %}
+
+{% set freshbarProducts = [
+  { title: "LYCHI PEACHY", description: "Тропический личи и бархатный персик", volume: "0,45 · 0,48 л", image: "lychi-peachy", glow: "lychi-peachy" },
+  { title: "MELONADE MOJITO", description: "Арбуз, спелая дыня и мята", volume: "0,48 · 1,5 л", image: "melonade-mojito", glow: "melonade-mojito" },
+  { title: "JELLY BEARS", description: "Уникальный вкус мармеладных мишек", volume: "0,48 л", image: "jelly-bears", glow: "jelly-bears" },
+  { title: "MERRY BERRY", description: "Малина и лемонграсс с эффектом холодка", volume: "0,48 л", image: "merry-berry", glow: "merry-berry" }
+] %}
+
+{% set tornadoProducts = [
+  { title: "ASIAN MIX", description: "Микс ананаса, лемонграсса и юдзу", volume: "0,45 л", image: "asian-mix", glow: "asian-mix" },
+  { title: "BOOST 2.0", description: "Новинка в коллаборации с PUBG Mobile", volume: "0,45 л", image: "boost", glow: "boost" },
+  { title: "BLACK", description: "Усиленная формула и тропический вкус", volume: "0,33 · 0,45 · 0,473 · 1 л", image: "tornado", glow: "black" },
+  { title: "GREENAPPLE", description: "Хрустящее зелёное яблоко в яркой упаковке", volume: "0,45 л", image: "greenapple", glow: "greenapple" }
+] %}
+
+{% set sensiaProduct = {
+  title: "Вкус",
+  description: "Описание вкуса — пришлёт клиент",
+  volume: "объём, л",
+  glow: "sensia"
+} %}
+
+{# В макете показана первая страница каждой линейки. Повторы временно сохраняют разбивку слайдера. #}
+{% set brands = [
+  {
+    id: "tornado",
+    title: "TORNADO MAX ENERGY",
+    site: "tornadoenergy.me",
+    image: "tornado",
+    glow: "tornado",
+    description: "Линейка безалкогольных газированных энергетических напитков с кофеином, таурином и витаминами группы B",
+    products: tornadoProducts.concat(tornadoProducts, tornadoProducts)
+  },
+  {
+    id: "fresh-bar",
+    title: "FRESH BAR",
+    site: "freshbar.ru",
+    image: "fresh-bar",
+    glow: "fresh-bar",
+    description: "Линейка безалкогольных газированных напитков и лимонадов",
+    benefits: [
+      "широкий ассортимент самых трендовых вкусов",
+      "натуральные ингредиенты в составе",
+      "яркий дизайн упаковки",
+      "привлекательное соотношение цена-качество: премиальное качество по конкурентной цене"
+    ],
+    products: freshbarProducts.concat(freshbarProducts)
+  },
+  {
+    id: "cola",
+    title: "COLA by FRESH BAR",
+    site: "freshbar.ru",
+    image: "cola",
+    glow: "cola",
+    description: "Линейка сильногазированных безалкогольных напитков со вкусом колы",
+    benefits: [
+      "широкая линейка на любой вкус",
+      "высокое качество продукта",
+      "великолепное вкусовое сочетание",
+      "яркий и трендовый дизайн"
+    ],
+    products: colaProducts.concat(colaProducts)
+  },
+  {
+    id: "sensia",
+    title: "SENSIA by FRESH BAR",
+    site: "sensia-drink.ru",
+    glow: "sensia-cover",
+    description: "Линейка лёгких слабогазированных напитков с витаминами, электролитами и мягким функционалом",
+    products: [sensiaProduct, sensiaProduct, sensiaProduct, sensiaProduct]
+  }
+] %}

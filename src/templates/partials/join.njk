@@ -1,5 +1,9 @@
-<section class="company-join container">
-  <h2 class="company-join__title"><span>Станьте <br>частью</span>нашей <br>истории</h2>
+<section class="company-join{% if joinVariant == "partner" %} company-join--partner{% endif %} container">
+  {% if joinVariant == "partner" %}
+    <h2 class="company-join__title"><span>Станьте <br>нашим</span>партнёром</h2>
+  {% else %}
+    <h2 class="company-join__title"><span>Станьте <br>частью</span>нашей <br>истории</h2>
+  {% endif %}
   {% for heading, description, href in [
     ["Стать клиентом", "Оптовые поставки продукции ведущих производителей с доставкой по всей России", "https://sns.ru/clients/"],
     ["Хочу в команду", "Более 6 700 сотрудников, обучение, развитие и достойная оплата труда", homeUrl + "#career"]
