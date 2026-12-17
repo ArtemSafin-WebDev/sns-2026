@@ -90,6 +90,33 @@ img, .icon { display: block; }
   gap: var(--gap);
   justify-content: center;
 
+  &--fixed {
+    --panel-inset: .3rem;
+    position: fixed;
+    z-index: 4;
+    inset: auto 0 calc(var(--gutter) + var(--panel-inset));
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-items: start;
+    gap: calc(#{$intro-panel-gap} + 2 * var(--panel-inset));
+    width: max-content;
+    margin-inline: auto;
+    transition: opacity var(--ease), visibility var(--ease);
+
+    > :first-child { justify-self: end; }
+
+    &[inert] {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @include mobile {
+      inset: auto 1.6rem max(1.6rem, env(safe-area-inset-bottom));
+      display: flex;
+      width: auto;
+    }
+  }
+
   @include mobile {
     gap: .4rem;
     .pill { flex: 1; }

@@ -66,7 +66,7 @@ function getFrames(width: number, height: number, introWidth: number, rem: numbe
       { at: aboutStart, top: height * 272.4 / 780, height: expandedHeight,
         width: Math.max(width, expandedHeight * photoRatio),
         inset: .6 * rem, skyOffset: 0, end: height * 763.92 / 780, radius: 2.4 * rem },
-      { at: 1.25, top: height * 289.65 / 780, height: fullHeight,
+      { at: end, top: height * 289.65 / 780, height: fullHeight,
         width: Math.max(width, fullHeight * photoRatio),
         inset: 0, skyOffset: 0, end: height, radius: 0 },
     ];
@@ -99,16 +99,14 @@ function getFrames(width: number, height: number, introWidth: number, rem: numbe
 export function initStory(story: HTMLElement, header: HTMLElement, reduced: MediaQueryList) {
   const stage = story.querySelector<HTMLElement>('.story__stage')!;
   const intro = stage.querySelector<HTMLElement>('.intro')!;
-  const actions = story.querySelector<HTMLElement>('.story__actions')!;
   const about = story.querySelector<HTMLElement>('.about')!;
-  const brands = story.querySelector<HTMLElement>('.about__brands')!;
   let frames: Frame[];
   let width: number;
   let height: number;
   let rem: number;
   let distance: number;
+  let release: number;
   let mobile: boolean;
-  let listTravel = 0;
   let scheduled = false;
   let previous = -1;
 
@@ -121,6 +119,11 @@ export function initStory(story: HTMLElement, header: HTMLElement, reduced: Medi
     header.classList.toggle('site-header--inverse', inverse);
     header.classList.toggle('site-header--past', staticMode ? inverse : position > distance);
     if (staticMode) header.style.setProperty('--bar', position > 0 ? '1' : '0');
+    if (mobile && !staticMode) {
+      // Когда цифры проходят выше горизонта, возвращаем фотографии исходную яркость.
+      const shade = smoothstep(clamp((release - position) / (.3 * height)));
+      stage.style.setProperty('--shade', String(shade));
+    }
     if (p === previous) return;
     previous = p;
 
@@ -143,24 +146,29 @@ export function initStory(story: HTMLElement, header: HTMLElement, reduced: Medi
     if (staticMode) return;
 
     const fade = progress(0, .4);
-    const enter = smoothstep(progress(aboutStart, 1.3));
+    const enter = smoothstep(progress(aboutStart, mobile ? distance / height : 1.3));
+    opacity('--intro', 1 - fade);
+    length('--intro-shift', fade * (mobile ? -6 : 3) * rem);
+    header.style.setProperty('--bar', String(progress(0, .2)));
+
+    if (mobile) {
+      opacity('--about', enter);
+      about.inert = enter < .5;
+      return;
+    }
+
     // Пока сцена закреплена, цифры проходят ровно один пиксель
     // на пиксель прокрутки. После этого их движение продолжает сама страница.
     const remaining = Math.max(0, distance - position);
     const leave = smoothstep(clamp((.29 - remaining / height) / .16));
     const statsTravel = .17 * height;
     const stats = clamp(1 - remaining / statsTravel);
-    opacity('--intro', 1 - fade);
     opacity('--about', enter * (1 - leave));
     opacity('--stats', stats);
-    length('--intro-shift', fade * (mobile ? -6 : 3) * rem);
     length('--about-shift', (1 - enter) * 4 * rem);
     length('--stats-shift', Math.min(remaining, statsTravel));
-    length('--brands-shift', -listTravel * smoothstep(progress(1.35, 1.775)));
 
-    actions.inert = !mobile && fade > .6;
     about.inert = enter < .5 || leave > .5;
-    header.style.setProperty('--bar', String(progress(0, .2)));
   }
 
   function measure() {
@@ -172,20 +180,21 @@ export function initStory(story: HTMLElement, header: HTMLElement, reduced: Medi
     story.classList.toggle('story--animated', animated);
     if (!animated) {
       stage.removeAttribute('style');
-      actions.inert = about.inert = false;
+      about.inert = false;
     }
     width = stage.clientWidth;
-    height = (animated ? stage : intro).getBoundingClientRect().height;
-    distance = Math.max(1, story.getBoundingClientRect().height - height);
+    height = intro.getBoundingClientRect().height;
+    // На мобильном раскрытие заканчивается там, где начинается обычный поток текста.
+    release = Math.max(1, story.getBoundingClientRect().height - height);
+    distance = animated && mobile ? about.offsetTop : release;
     frames = getFrames(width, height, intro.clientWidth, rem, mobile, distance / height);
-    listTravel = mobile ? Math.max(0, about.offsetTop + brands.offsetTop + brands.offsetHeight + 8.4 * rem - height) : 0;
     previous = -1;
     render();
   }
 
   const observer = new ResizeObserver(measure);
   observer.observe(stage);
-  observer.observe(brands);
+  observer.observe(intro);
   window.addEventListener('resize', measure);
   reduced.addEventListener('change', measure);
   window.addEventListener('scroll', () => {

@@ -1,21 +1,17 @@
-{% macro direction(name, title, description, href, image, hasVideo = false) %}
+{% macro direction(name, title, description, href, poster) %}
   <a id="{{ name }}" class="direction direction--{{ name }}" href="{{ href }}">
     {% if name == "business" %}
       <div class="brands swiper" aria-hidden="true">
         <div class="swiper-wrapper">
           {% for brand in ["bft", "cnpt", "iforce", "gfd", "sngm", "marcopolo", "foxlite", "snlogistic", "blc", "snd", "snvm"] %}
-            <img class="brands__logo swiper-slide" src="/assets/brands/{{ brand }}.webp" loading="lazy" alt="">
+            <img class="brands__logo swiper-slide" src="/assets/brands/{{ brand }}.webp" loading="{{ 'eager' if loop.first else 'lazy' }}" alt="">
           {% endfor %}
         </div>
       </div>
-    {% elif hasVideo %}
-      <div class="direction__media" aria-hidden="true">
-        <video class="direction__video" poster="/assets/images/{{ image }}.webp" preload="none" muted playsinline loop></video>
-      </div>
     {% else %}
-      <picture class="direction__media">
-        <img class="direction__photo" src="/assets/images/{{ image }}.webp" loading="lazy" alt="">
-      </picture>
+      <div class="direction__media" aria-hidden="true">
+        <video class="direction__video" poster="/assets/images/{{ poster }}.webp" preload="none" muted playsinline loop></video>
+      </div>
     {% endif %}
     <h2 class="direction__title">{{ title }}</h2>
     <p class="direction__description">{{ description | safe }}</p>
@@ -25,7 +21,7 @@
 
 <section class="directions container" aria-label="Группа компаний СНС">
   {{ direction("business", "Бизнес", "Дистрибуция товаров FMCG<br>Логистика<br>Управление недвижимостью", "https://sns.ru/business-lines/") }}
-  {{ direction("geography", "География", "Более 100 филиалов <br>от Калининграда <br>до Камчатки", "https://sns.ru/contacts/", "map-static", hasVideo = true) }}
-  {{ direction("history", "История", "История успеха<br>длиной 34+ года", "https://sns.ru/about/", "history", hasVideo = true) }}
+  {{ direction("geography", "География", "Более 100 филиалов <br>от Калининграда <br>до Камчатки", "https://sns.ru/contacts/", "map-static") }}
+  {{ direction("history", "История", "История успеха<br>длиной 34+ года", "https://sns.ru/about/", "history") }}
   {{ direction("sponsorship", "Спонсорство", "Поддержка культурного и духовного<br>возрождения России", "https://sns.ru/about/", "sponsor") }}
 </section>

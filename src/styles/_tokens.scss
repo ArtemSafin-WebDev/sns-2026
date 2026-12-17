@@ -1,5 +1,6 @@
 $mobile: 959px;
 $desktop-width: 136.6;
+$intro-panel-gap: .4rem;
 
 @mixin mobile {
   @media (max-width: $mobile) {

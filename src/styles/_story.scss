@@ -21,12 +21,6 @@
     isolation: isolate;
     overflow: clip;
   }
-  &__actions {
-    position: absolute;
-    inset: auto 0 1.3rem;
-    z-index: 1;
-    opacity: var(--intro);
-  }
 
   @include mobile {
     --photo-height: 58.5%;
@@ -34,10 +28,15 @@
     --window-bottom: 37.92%;
     --window-side: 1.6rem;
     --window-radius: 3rem;
-    &--animated { height: calc(var(--stage) + 200svh); }
-    &__actions {
-      inset: auto 1.6rem 1.6rem;
-      opacity: 1;
+    &--animated {
+      height: auto;
+      .story__stage { position: relative; height: auto; }
+      .intro, .city {
+        position: sticky;
+        top: 0;
+        height: var(--stage);
+      }
+      .city { margin-top: calc(-1 * var(--stage)); }
     }
   }
 }
@@ -52,7 +51,7 @@
     position: absolute;
     inset: var(--gutter);
     display: flex;
-    gap: .4rem;
+    gap: $intro-panel-gap;
   }
   &__panel {
     flex: 1;
@@ -179,7 +178,7 @@
       position: absolute;
       inset: 51% 0 0;
       background: linear-gradient(transparent, #565259d9 55%, #565259f2);
-      opacity: var(--about);
+      opacity: calc(var(--about) * var(--shade, 1));
     }
   }
 }
@@ -248,8 +247,26 @@
 
 @include mobile {
   .about, .stats {
-    top: 7.6rem;
+    position: relative;
+    top: auto;
+    transform: none;
     padding-inline: 1.6rem;
+  }
+
+  .story--animated {
+    .about, .stats { padding-top: 7.6rem; }
+    .about {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(min-content, calc(58.72svh - 7.6rem)) auto;
+      align-content: start;
+      height: var(--stage);
+      min-height: min-content;
+      margin-top: 25svh;
+      padding-bottom: max(8.4rem, 6.8rem + env(safe-area-inset-bottom));
+    }
+    .about__overview { padding-bottom: 2rem; }
+    .stats { min-height: var(--stage); }
   }
 
   .about {
@@ -263,17 +280,14 @@
       br { display: none; }
     }
     &__brands {
-      position: absolute;
-      inset: max(17rem, 58.72svh - 7.6rem) 1.6rem auto;
-      width: auto;
       text-align: left;
       font-size: 1.3rem;
       letter-spacing: 0;
       line-height: 1.7rem;
       gap: clamp(.5rem, 2svh - .6rem, .8rem);
-      transform: translateY(var(--brands-shift, 0));
     }
   }
+  .stats { opacity: 1; align-items: flex-start; }
   .stats__column { gap: min(2rem, 2.56svh); max-width: 50%; }
   .metric {
     gap: .4rem;
@@ -289,11 +303,9 @@
   --sky-side: var(--window-side);
   .story__stage { position: relative; height: auto; padding-top: var(--stage); }
   .intro, .city { height: var(--stage); }
-  .story__actions { top: calc(var(--stage) - 7rem); bottom: auto; }
   .city::after { display: none; }
   .about, .stats { position: relative; top: auto; padding-block: 4rem; }
   .about { padding-top: 10rem; }
-  .about__brands { position: static; }
   @include mobile {
     .about__brands { margin-top: 3rem; }
     .story__stage { --photo-width: 225%; --sky-side: calc(62.5% + 1.6rem); }

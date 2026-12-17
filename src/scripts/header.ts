@@ -23,7 +23,7 @@ export function initHeader(header: HTMLElement) {
     header.classList.add('site-header--open');
     toggle.setAttribute('aria-expanded', 'true');
     menu.scrollTop = 0;
-    groups[0].open = true;
+    groups.forEach(group => group.open = false);
     background.forEach(element => element.inert = true);
     menu.querySelector('summary')?.focus({ preventScroll: true });
   });

@@ -9,6 +9,7 @@ import { initStory } from './story';
 import { initHeader } from './header';
 import geographyVideoUrl from '../assets/videos/geography.mp4';
 import historyVideoUrl from '../assets/videos/history.mp4';
+import sponsorshipVideoUrl from '../assets/videos/sponsorship.mp4';
 
 const mouseInput = window.matchMedia('(hover: hover) and (pointer: fine)');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -37,7 +38,19 @@ const story = document.querySelector<HTMLElement>('.story');
 initHeader(header);
 if (story) initStory(story, header, reduced);
 
-const directionVideos = { geography: geographyVideoUrl, history: historyVideoUrl };
+const fixedActions = document.querySelector<HTMLElement>('.actions--fixed');
+const footerActions = document.querySelector<HTMLElement>('.footer__actions');
+if (fixedActions && footerActions) {
+  new IntersectionObserver(([entry]) => {
+    fixedActions.inert = entry.isIntersecting;
+  }).observe(footerActions);
+}
+
+const directionVideos = {
+  geography: geographyVideoUrl,
+  history: historyVideoUrl,
+  sponsorship: sponsorshipVideoUrl,
+};
 for (const [name, url] of Object.entries(directionVideos)) {
   const video = document.querySelector<HTMLVideoElement>(`#${name} .direction__video`);
   if (!video) continue;
@@ -63,8 +76,14 @@ for (const [name, url] of Object.entries(directionVideos)) {
   reduced.addEventListener('change', updatePlayback);
 }
 
-const brands = document.querySelector<HTMLElement>('.brands');
-if (brands) {
+async function initBrandSlider(brands: HTMLElement) {
+  const logos = Array.from(brands.querySelectorAll<HTMLImageElement>('.brands__logo'));
+  await Promise.all(logos.map(logo => {
+    logo.loading = 'eager';
+    return logo.decode().catch(() => logo.remove());
+  }));
+  if (brands.querySelectorAll('.brands__logo').length < 2) return;
+
   const slider = new Swiper(brands, {
     modules: [Autoplay, EffectFade],
     effect: 'fade',
@@ -84,6 +103,15 @@ if (brands) {
     updateAutoplay();
   }).observe(brands);
   reduced.addEventListener('change', updateAutoplay);
+}
+
+const brands = document.querySelector<HTMLElement>('.brands');
+if (brands) {
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    void initBrandSlider(brands);
+  }).observe(brands);
 }
 
 // До подключения сервиса подписки пользователь сам подтверждает отправку в почтовом клиенте.
