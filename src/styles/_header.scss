@@ -5,10 +5,10 @@
   inset: 1rem 0 auto;
   z-index: 5;
   color: var(--ink);
-  font-size: clamp(1.05rem, .9vw, 1.2rem);
+  font-size: 1.2rem;
   font-weight: 500;
   letter-spacing: -.02em;
-  --space: #{fluid(2)};
+  --space: 2rem;
 
   &__inner {
     position: relative;
@@ -54,12 +54,12 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: fluid(1.45);
-  margin-right: clamp(1rem, 11vw - 11.2rem, 3.8rem);
+  gap: 1.45rem;
+  margin-right: 3.8rem;
 
-  &__logo { width: fluid(11.2); height: fluid(2.57); }
+  &__logo { width: 11.2rem; height: 2.57rem; }
   &__logo--light { display: none; }
-  &__years { position: relative; width: fluid(5.2); height: fluid(3.12); }
+  &__years { position: relative; width: 5.2rem; height: 3.12rem; }
   &__chevron, &__number, &__label { position: absolute; }
   &__chevron { inset: 0 0 auto auto; width: 49%; height: 100%; }
   &__number { inset: 14.5% auto auto 0; width: 52.3%; height: 51%; }
@@ -68,7 +68,7 @@
 
 .site-nav {
   display: flex;
-  gap: clamp(.5rem, 7vw - 6.3rem, 2rem);
+  gap: 2rem;
 
   &__group { position: relative; }
   &__summary {

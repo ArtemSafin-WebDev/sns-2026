@@ -1,12 +1,14 @@
 import '@fontsource-variable/onest';
-import '@fontsource-variable/unbounded';
 import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import Swiper from 'swiper';
-import { Autoplay } from 'swiper/modules';
+import { Autoplay, EffectFade } from 'swiper/modules';
 import 'swiper/css';
+import 'swiper/css/effect-fade';
 import { initStory } from './story';
 import { initHeader } from './header';
+import geographyVideoUrl from '../assets/videos/geography.mp4';
+import historyVideoUrl from '../assets/videos/history.mp4';
 
 const mouseInput = window.matchMedia('(hover: hover) and (pointer: fine)');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -35,10 +37,38 @@ const story = document.querySelector<HTMLElement>('.story');
 initHeader(header);
 if (story) initStory(story, header, reduced);
 
+const directionVideos = { geography: geographyVideoUrl, history: historyVideoUrl };
+for (const [name, url] of Object.entries(directionVideos)) {
+  const video = document.querySelector<HTMLVideoElement>(`#${name} .direction__video`);
+  if (!video) continue;
+
+  let visible = false;
+  const updatePlayback = () => {
+    if (reduced.matches && video.hasAttribute('src')) {
+      video.removeAttribute('src');
+      video.load();
+    } else if (reduced.matches || !visible) {
+      video.pause();
+    } else {
+      if (!video.hasAttribute('src')) video.src = url;
+      void video.play().catch(() => {
+        // Если браузер блокирует автовоспроизведение, виден постер.
+      });
+    }
+  };
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePlayback();
+  }).observe(video);
+  reduced.addEventListener('change', updatePlayback);
+}
+
 const brands = document.querySelector<HTMLElement>('.brands');
 if (brands) {
   const slider = new Swiper(brands, {
-    modules: [Autoplay],
+    modules: [Autoplay, EffectFade],
+    effect: 'fade',
+    fadeEffect: { crossFade: true },
     loop: true,
     speed: 600,
     allowTouchMove: false,

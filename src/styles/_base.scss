@@ -1,5 +1,13 @@
 @use 'tokens' as *;
 
+@font-face {
+  font-family: 'SNS Medium';
+  src: url('../assets/fonts/sns-medium.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -8,6 +16,7 @@
 
 html {
   font-size: 62.5%;
+  font-size: min(62.5%, 100vw / var(--layout-width));
   scroll-padding-top: 10rem;
 }
 
@@ -92,9 +101,9 @@ img, .icon { display: block; }
   align-items: center;
   justify-content: space-between;
   flex: none;
-  gap: #{fluid(2)};
+  gap: 2rem;
   height: 5.4rem;
-  padding: .2rem .2rem .2rem #{fluid(3)};
+  padding: .2rem .2rem .2rem 3rem;
   border-radius: 10rem;
   color: var(--surface);
   background: var(--ink);
@@ -140,13 +149,12 @@ img, .icon { display: block; }
   &:hover &__arrow { transform: rotate(45deg); }
 
   @include mobile {
-    padding-left: min(1.4rem, 3.9vw);
-    gap: clamp(.1rem, 10vw - 3.1rem, .8rem);
+    padding-left: 1.4rem;
+    gap: .5rem;
     height: 4.8rem;
-    font-size: min(var(--button), 3.34vw);
     letter-spacing: 0;
 
-    &__arrow { width: min(4.4rem, 12.5vw); height: min(4.4rem, 12.5vw); }
+    &__arrow { width: 4.4rem; height: 4.4rem; }
     &--outline { gap: 1.2rem; padding-left: 1.6rem; background: var(--ink); }
     &--green {
       height: 4.4rem;
