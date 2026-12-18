@@ -1,0 +1,22 @@
+{% macro officeCard(office, vacancyUrl) %}
+  {% set coordinates = office.coordinates | join(',') %}
+  <li class="office-card" data-coordinates="{{ coordinates }}">
+    <h3 class="office-card__name" data-office-name>{{ office.name }}</h3>
+    <address class="office-card__address">
+      <a href="https://yandex.ru/maps/?pt={{ coordinates }}&amp;z=16">{{ office.address }}</a>
+    </address>
+    {% if office.phones or office.email %}
+      <p class="office-card__contacts">
+        {% for label, phone in office.phones %}
+          {% if not loop.first %} · {% endif %}<a href="tel:{{ phone }}">{{ label }}</a>
+        {%- endfor %}
+        {% if office.email %}
+          {% if office.phones | length %} · {% endif %}<a href="mailto:{{ office.email }}">{{ office.email }}</a>
+        {% endif %}
+      </p>
+    {% endif %}
+    {% if office.vacancy or vacancyUrl %}
+      <a class="office-card__vacancies" href="{{ office.vacancy or vacancyUrl }}">Вакансии филиала</a>
+    {% endif %}
+  </li>
+{% endmacro %}

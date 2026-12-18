@@ -15,9 +15,11 @@
 {% set newsDetailUrl = "news-detail.html" %}
 {% set privacyPolicyUrl = "privacy-policy.html" %}
 {% set isNotFound = pagePath == "404.html" %}
-{% set branchesUrl = "https://sns.ru/contacts/" %}
+{% set contactsUrl = "contacts.html" %}
+{% set isContacts = pagePath == contactsUrl %}
+{% set branchesUrl = contactsUrl + "#branches" %}
 {% set vacancyUrl = "https://sns.ru/team/vacancy/" %}
-{% set isInner = isClient or isAbout or isBusiness or isGfd or isTeam or isBenefits or isNews or pagePath == newsDetailUrl or isTextPage %}
+{% set isInner = isClient or isAbout or isBusiness or isGfd or isTeam or isBenefits or isNews or isContacts or pagePath == newsDetailUrl or isTextPage %}
 {% from "components/ui.njk" import icon, pill, actions, breadcrumbs, logo, vk, socialLink, socialLinks with context %}
 <!doctype html>
 <html lang="ru">

@@ -1,0 +1,9 @@
+{% extends "layouts/base.njk" %}
+{% set title = "Контакты — СНС" %}
+
+{% block content %}
+  {% include "contacts/intro.njk" %}
+  {% include "contacts/channels.njk" %}
+  {% include "contacts/branches.njk" %}
+  <script type="module" src="{{ sourceUrl('scripts/contacts.ts') }}"></script>
+{% endblock %}

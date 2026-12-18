@@ -4,7 +4,7 @@
     <div class="site-header__menu" id="menu" data-lenis-prevent>
       {% include "partials/navigation.njk" %}
       <div class="site-header__contacts">
-        <a href="{{ homeUrl if isNotFound }}#contacts">Контакты</a>
+        <a href="{{ contactsUrl }}"{% if isContacts %} aria-current="page"{% endif %}>Контакты</a>
         <a href="mailto:feedback@sns.ru" aria-haspopup="dialog" aria-controls="feedback" data-modal-open="feedback">Обратная связь</a>
         <a href="tel:88007071992">8 800 707 1992</a>
       </div>

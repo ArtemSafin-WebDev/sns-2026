@@ -1,0 +1,13 @@
+{% from "contacts/details.njk" import headOfficeAddress %}
+<section class="contacts-intro container" aria-labelledby="contacts-title">
+  <div class="contacts-intro__panel">
+    {{ breadcrumbs("Контакты") }}
+    <div class="contacts-intro__content">
+      <div>
+        <h1 class="contacts-intro__title" id="contacts-title">Контакты</h1>
+        <address class="contacts-intro__address">{{ headOfficeAddress | join(' ') }}</address>
+      </div>
+      {{ pill("Обратная связь", "", "green", { open: "feedback", classes: "contacts-intro__feedback" }) }}
+    </div>
+  </div>
+</section>

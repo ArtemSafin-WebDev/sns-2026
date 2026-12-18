@@ -1,0 +1,15 @@
+{% from "contacts/details.njk" import hotline, contactEmails %}
+<section class="contact-channels container" aria-label="Телефон и электронная почта">
+  <dl class="contact-channels__list">
+    <div class="contact-channels__card contact-channels__card--hotline">
+      <dt>Горячая линия</dt>
+      <dd><a href="tel:{{ hotline[1] }}">{{ hotline[0] }}</a></dd>
+    </div>
+    {% for label, email in contactEmails %}
+      <div class="contact-channels__card">
+        <dt>{{ label }}</dt>
+        <dd><a href="mailto:{{ email }}">{{ email }}</a></dd>
+      </div>
+    {% endfor %}
+  </dl>
+</section>

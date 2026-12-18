@@ -1,25 +1,26 @@
 {% set isHome = pagePath == "index.html" %}
+{% from "contacts/details.njk" import headOfficeAddress, hotline, contactEmails %}
 <footer class="footer{% if isHome %} footer--home{% elif isInner %} footer--company{% endif %}" id="contacts">
   <div class="footer__inner container">
     <div class="footer__top">
       <div>
         <h2>Головной офис</h2>
-        <address class="footer__lead">Россия, 123112, г. Москва,<br>Пресненская набережная, 6с2,<br>БЦ «Империя», 33 этаж</address>
+        <address class="footer__lead">{{ headOfficeAddress | join('<br>') | safe }}</address>
       </div>
       <div class="footer__hotline">
         <div>
           <h2>Горячая линия</h2>
-          <a class="footer__lead" href="tel:88007071992">8 800 707 1992</a>
+          <a class="footer__lead" href="tel:{{ hotline[1] }}">{{ hotline[0] }}</a>
         </div>
         {{ socialLinks([vk], "footer__socials") }}
       </div>
     </div>
     <div class="footer__middle">
       <dl class="footer__emails">
-        {% for title, email in [["Сотрудничество", "partner"], ["Отзывы", "feedback"], ["Поставщикам", "offer"], ["Пресс-служба", "pr"]] %}
+        {% for title, email in contactEmails %}
           <div>
             <dt>{{ title }}</dt>
-            <dd><a href="mailto:{{ email }}@sns.ru">{{ email }}@sns.ru</a></dd>
+            <dd><a href="mailto:{{ email }}">{{ email }}</a></dd>
           </div>
         {% endfor %}
       </dl>

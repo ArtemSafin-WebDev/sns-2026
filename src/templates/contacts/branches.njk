@@ -1,0 +1,40 @@
+{% from "contacts/cities.njk" import cities, branchCount %}
+{% from "components/office-card.njk" import officeCard %}
+{% from "components/radio-select.njk" import radioSelect %}
+{% set cityOptions = [] %}
+{% for city in cities %}
+  {% set _ = cityOptions.push([city.id, city.name]) %}
+{% endfor %}
+<section class="branches container" id="branches" aria-labelledby="branches-title" data-branches>
+  <h2 class="branches__title" id="branches-title">Филиалы</h2>
+  <div class="branches__layout">
+    <div class="branches__filter" data-branch-city>
+      {{ radioSelect("branch-city", "branch-city", "Город", cities[0].name, cityOptions, selected=cities[0].id) }}
+    </div>
+    <div class="branch-map" data-branch-map>
+      <div class="branch-map__canvas" role="region" aria-label="Расположение филиалов на карте" data-map-canvas data-lenis-prevent-touch></div>
+      <p class="branch-map__status" data-map-status>Открыть карту можно по адресу филиала</p>
+      <div class="branch-map__zoom" data-map-zoom hidden>
+        <button type="button" aria-label="Увеличить масштаб" value="1">{{ icon("branch-zoom-in") }}</button>
+        <button type="button" aria-label="Уменьшить масштаб" value="-1">{{ icon("branch-zoom-out") }}</button>
+      </div>
+      {% include "contacts/map-icons.njk" %}
+      <template data-map-marker>
+        <div class="branch-pin" role="img">
+          {{ icon("branch-pin", "branch-pin__desktop") }}
+          {{ icon("branch-pin-mobile", "branch-pin__mobile") }}
+        </div>
+      </template>
+    </div>
+    <div class="branches__results">
+      {% for city in cities %}
+        <ul class="branches__offices" data-city-offices="{{ city.id }}" data-count="{{ branchCount(city) }}"{% if not loop.first %} hidden{% endif %}>
+          {% for office in city.offices %}
+            {{ officeCard(office, vacancyUrl) }}
+          {% endfor %}
+        </ul>
+      {% endfor %}
+      <p class="branches__count" role="status" data-branch-count>{{ branchCount(cities[0]) }}</p>
+    </div>
+  </div>
+</section>
