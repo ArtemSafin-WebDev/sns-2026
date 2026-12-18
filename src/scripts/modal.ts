@@ -21,9 +21,8 @@ export class ModalController {
         this.opener = undefined;
       });
 
-      if (!('closedBy' in HTMLDialogElement.prototype) && dialog.getAttribute('closedby') === 'any') {
-        this.enableBackdropDismiss(dialog);
-      }
+      this.enableOutsideDismiss(dialog);
+      this.enableSwipeDismiss(dialog);
     }
 
     document.addEventListener('click', event => {
@@ -60,8 +59,8 @@ export class ModalController {
     }
 
     this.active = dialog;
-    dialog.scrollTop = 0;
     dialog.showModal();
+    dialog.scrollTop = 0;
   }
 
   private close(dialog: HTMLDialogElement) {
@@ -83,9 +82,10 @@ export class ModalController {
     return exit;
   }
 
-  private enableBackdropDismiss(dialog: HTMLDialogElement) {
+  private enableOutsideDismiss(dialog: HTMLDialogElement) {
+    const panel = dialog.querySelector<HTMLElement>('.modal__panel')!;
     const isOutside = (event: MouseEvent) => {
-      const rect = dialog.getBoundingClientRect();
+      const rect = panel.getBoundingClientRect();
       return event.target === dialog && (event.clientX < rect.left || event.clientX > rect.right
         || event.clientY < rect.top || event.clientY > rect.bottom);
     };
@@ -98,5 +98,74 @@ export class ModalController {
       if (startedOutside && isOutside(event)) void this.close(dialog);
       startedOutside = false;
     });
+  }
+
+  private enableSwipeDismiss(dialog: HTMLDialogElement) {
+    const area = dialog.querySelector<HTMLElement>('[data-modal-swipe]')!;
+    const panel = area.parentElement!;
+    let gesture: { id: number; x: number; y: number; start: number; direction?: 'down' | 'other' } | undefined;
+    let suppressClick = false;
+
+    function resetDrag() {
+      gesture = undefined;
+      dialog.removeAttribute('data-dragging');
+      panel.style.removeProperty('--modal-drag');
+    }
+
+    area.addEventListener('pointerdown', event => {
+      if (!event.isPrimary) return;
+      suppressClick = false;
+      if (event.pointerType === 'mouse' || getComputedStyle(area).touchAction !== 'none') return;
+
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, start: event.timeStamp };
+      (event.target as Element).setPointerCapture(event.pointerId);
+    });
+
+    area.addEventListener('pointermove', event => {
+      if (gesture?.id !== event.pointerId) return;
+      const horizontal = Math.abs(event.clientX - gesture.x);
+      const vertical = event.clientY - gesture.y;
+
+      if (!gesture.direction) {
+        if (Math.max(horizontal, Math.abs(vertical)) < 8) return;
+        suppressClick = true;
+        gesture.direction = vertical > horizontal ? 'down' : 'other';
+      }
+
+      if (gesture.direction !== 'down') return;
+      dialog.setAttribute('data-dragging', '');
+      panel.style.setProperty('--modal-drag', `0 ${Math.max(0, vertical)}px`);
+    });
+
+    area.addEventListener('pointerup', event => {
+      if (gesture?.id !== event.pointerId) return;
+      const distance = event.clientY - gesture.y;
+      const velocity = distance / Math.max(1, event.timeStamp - gesture.start);
+      const dismiss = gesture.direction === 'down' && (distance >= 72 || (distance >= 32 && velocity > .5));
+      resetDrag();
+      if (!dismiss) return;
+
+      const exitOffset = dialog.clientHeight - panel.offsetTop + dialog.scrollTop;
+      panel.style.setProperty('--modal-exit-y', `${exitOffset}px`);
+      void this.close(dialog);
+      void Promise.allSettled(panel.getAnimations().map(animation => animation.finished)).then(() => {
+        panel.style.removeProperty('--modal-exit-y');
+      });
+    });
+
+    function cancelDrag(event: PointerEvent) {
+      if (gesture?.id === event.pointerId) resetDrag();
+    }
+
+    area.addEventListener('pointercancel', cancelDrag);
+    area.addEventListener('lostpointercapture', cancelDrag);
+    area.addEventListener('click', event => {
+      if (!suppressClick || !event.detail) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClick = false;
+    }, { capture: true });
+
+    dialog.addEventListener('close', resetDrag);
   }
 }

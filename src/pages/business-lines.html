@@ -2,7 +2,16 @@
 {% set title = "Направления бизнеса — Группа компаний «СНС»" %}
 
 {% block content %}
+  {% from "components/page-intro.njk" import pageIntro with context %}
   {{ actions("actions--fixed actions--raised actions--business") }}
-  {% include "business/intro.njk" %}
+  {{ pageIntro("business", "Направления", "Дистрибуция FMCG, логистика, девелопмент, золотодобыча и вендинг", {
+    titleSuffix: "бизнеса",
+    image: {
+      src: "business/warehouse.webp",
+      mobileSrc: "business/warehouse-mobile.webp",
+      alt: "Сотрудник на складе СНС",
+      loading: "lazy"
+    }
+  }) }}
   {% include "business/catalog.njk" %}
 {% endblock %}

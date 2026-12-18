@@ -2,7 +2,8 @@
 {% set title = "Команда и карьера — Группа компаний «СНС»" %}
 
 {% block content %}
-  {% include "team/intro.njk" %}
+  {% from "components/page-intro.njk" import pageIntro with context %}
+  {{ pageIntro("team", "Команда", "Работа в ГК «СНС» — твоя история успеха", { titleSuffix: "и карьера" }) }}
   {% include "components/growth.njk" %}
   {% include "team/vacancies.njk" %}
   {% include "team/signup.njk" %}

@@ -2,6 +2,10 @@
 {% set title = "Новости — Группа компаний «СНС»" %}
 
 {% block content %}
-  {% include "news/intro.njk" %}
+  {% from "components/page-intro.njk" import pageIntro with context %}
+  {{ pageIntro("news", "Новости", "Свежие факты и актуальные события", {
+    parents: [["О компании", aboutUrl]],
+    image: { src: "news/mma.webp", alt: "", width: 1200, height: 750, fetchPriority: "high" }
+  }) }}
   {% include "news/catalog.njk" %}
 {% endblock %}

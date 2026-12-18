@@ -1,0 +1,29 @@
+{% from "components/ui.njk" import breadcrumbs with context %}
+
+{% macro pageIntro(variant, title, description, options = {}) %}
+  {% set titleId = variant + "-title" %}
+  {% set breadcrumbTitle = title + " " + options.titleSuffix if options.titleSuffix else title %}
+  {% set image = options.image %}
+
+  <section class="page-intro page-intro--{{ variant }} container" aria-labelledby="{{ titleId }}"{% if options.anchor %} id="{{ options.anchor }}"{% endif %}>
+    <div class="page-intro__panel">
+      {{ breadcrumbs(breadcrumbTitle | replace(" ", " "), options.parents or []) }}
+      <h1 class="page-intro__title" id="{{ titleId }}">{% if options.titleSuffix %}<span class="page-intro__title-accent">{{ title }}</span> {{ options.titleSuffix }}{% else %}{{ title }}{% endif %}</h1>
+      <p class="page-intro__description">{{ description }}</p>
+      <div class="page-intro__media"{% if not image %} aria-hidden="true"{% endif %}>
+        {% if image %}
+          <img class="page-intro__photo{% if image.mobileSrc %} page-intro__photo--desktop{% endif %}"
+            src="{{ sourceUrl('assets/images/' + image.src) }}" alt="{{ image.alt }}"
+            {% if image.width and image.height %}width="{{ image.width }}" height="{{ image.height }}"{% endif %}
+            {% if image.loading %}loading="{{ image.loading }}"{% endif %}
+            {% if image.fetchPriority %}fetchpriority="{{ image.fetchPriority }}"{% endif %}>
+          {% if image.mobileSrc %}
+            <img class="page-intro__photo page-intro__photo--mobile"
+              src="{{ sourceUrl('assets/images/' + image.mobileSrc) }}" alt="{{ image.alt }}"
+              {% if image.loading %}loading="{{ image.loading }}"{% endif %}>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endmacro %}

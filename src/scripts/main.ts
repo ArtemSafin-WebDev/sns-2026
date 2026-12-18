@@ -24,7 +24,8 @@ document.addEventListener('pointerdown', () => {
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Tab' || !(event.target instanceof HTMLInputElement)) {
+  const isTextField = event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement;
+  if (event.key === 'Tab' || !isTextField) {
     document.documentElement.removeAttribute('data-pointer-focus');
   }
 });

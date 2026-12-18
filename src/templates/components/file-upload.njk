@@ -6,7 +6,7 @@
     <div class="file-upload__controls">
       <label class="file-upload__picker" for="{{ id }}">
         <input class="file-upload__input" type="file" id="{{ id }}" name="{{ name }}" accept="{{ types | join(',') }}"
-          aria-describedby="{{ id }}-hint {{ id }}-error" data-field-control>
+          aria-describedby="{{ id }}-hint" data-field-control>
         {{ icon("attachment", "file-upload__icon file-upload__icon--desktop") }}
         {{ icon("attachment-mobile", "file-upload__icon file-upload__icon--mobile") }}
         <span>Прикрепить файл</span>

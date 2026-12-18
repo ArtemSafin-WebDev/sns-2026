@@ -2,7 +2,7 @@
 
 :root {
   --field-border: #dddcde;
-  --field-error: #b42332;
+  --field-error: #db3333;
 }
 
 .form-field {
@@ -36,7 +36,11 @@
     }
 
     &:focus { border-color: var(--green); }
-    &[aria-invalid="true"] { border-color: var(--field-error); }
+    &[aria-invalid="true"] {
+      border-color: var(--field-error);
+      outline-color: var(--field-error);
+      color: var(--muted);
+    }
   }
 
   &__control--textarea {
@@ -62,9 +66,9 @@
 
 .form-error {
   color: var(--field-error);
-  font-size: 1.2rem;
-  line-height: 1.5rem;
-  letter-spacing: 0;
+  font-size: 1.4rem;
+  line-height: 1.8rem;
+  letter-spacing: -.04em;
   overflow-wrap: anywhere;
 }
 
@@ -81,7 +85,7 @@
     text-align: start;
 
     .icon { flex: none; width: 2.4rem; height: 2.4rem; }
-    &[aria-expanded="true"] { border-color: var(--green); }
+    &[aria-expanded="true"]:not([aria-invalid="true"]) { border-color: var(--green); }
   }
 
   &__value {
@@ -218,6 +222,7 @@
 }
 
 .form-check {
+  --check-size: 2rem;
   display: grid;
   gap: .8rem;
 
@@ -232,33 +237,39 @@
     display: grid;
     place-content: center;
     flex: none;
-    width: 2rem;
-    height: 2rem;
+    width: var(--check-size);
+    height: var(--check-size);
     margin: 0;
     border: .1rem solid var(--line);
     border-radius: .6rem;
     color: var(--white);
-    background: var(--white);
+    background-color: var(--white);
     cursor: pointer;
+    transition: background-color var(--ease), border-color var(--ease);
 
     &:checked {
       border-color: var(--green);
-      background: var(--green);
+      background-color: var(--green);
     }
 
-    &:checked::before {
+    &::before {
       content: '';
       width: .9rem;
       height: .5rem;
       border: solid currentColor;
       border-width: 0 0 .15rem .15rem;
       transform: translateY(-.1rem) rotate(-45deg);
+      opacity: 0;
+      transition: opacity var(--ease);
     }
+
+    &:checked::before { opacity: 1; }
 
     &[aria-invalid="true"] { border-color: var(--field-error); }
   }
 
   &__label {
+    padding-block-start: max(0rem, calc((var(--check-size) - 1lh) / 2));
     color: var(--footer);
     cursor: pointer;
 

@@ -1,26 +1,5 @@
 @use 'tokens' as *;
 
-.team-intro--benefits {
-  margin-bottom: 11rem;
-
-  .breadcrumbs {
-    --breadcrumbs-current: var(--ink);
-
-    a:first-child { color: var(--muted); }
-  }
-
-  .team-intro__title { color: var(--green); }
-  .team-intro__description { margin-top: 2rem; }
-  .team-intro__photo { background-image: url('../assets/images/benefits/office.webp'); }
-
-  @include mobile {
-    margin-bottom: 5.4rem;
-
-    .team-intro__description { margin-top: 4.6rem; }
-    .team-intro__photo { background-image: url('../assets/images/benefits/office-mobile.webp'); }
-  }
-}
-
 .benefit-section {
   max-width: calc(96.6rem + 2 * var(--gutter));
   margin-bottom: 10rem;

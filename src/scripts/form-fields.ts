@@ -81,29 +81,29 @@ class FormField {
   readonly focusTarget: HTMLElement;
   private readonly control: FieldControl;
   private readonly error: HTMLElement;
-  private edited = false;
+  private validationStarted = false;
 
   constructor(root: HTMLElement) {
     this.control = root.querySelector<FieldControl>('[data-field-control]')!;
     this.error = root.querySelector<HTMLElement>('[data-field-error]')!;
     this.focusTarget = root.querySelector<HTMLElement>('[data-field-focus]') ?? this.control;
+    this.focusTarget.setAttribute('aria-invalid', 'false');
 
     root.addEventListener('input', () => {
-      this.edited = true;
-      if (!this.updateValidity() && !this.error.hidden) this.show('');
+      if (!this.validationStarted) return;
+      const message = this.updateValidity();
+      if (!this.error.hidden) this.show(message);
     });
-    root.addEventListener('change', () => {
-      this.edited = true;
-      if (!this.error.hidden || (this.control instanceof HTMLInputElement && this.control.type === 'file')) this.validate();
-      else this.updateValidity();
-    });
-    root.addEventListener('focusout', event => {
-      if (this.edited && !(event.relatedTarget instanceof Node && root.contains(event.relatedTarget))) this.validate();
-    });
-    this.updateValidity();
+
+    if (this.control.matches('[type="checkbox"], [type="radio"], [type="file"]')) {
+      root.addEventListener('change', () => {
+        if (this.validationStarted) this.validate();
+      });
+    }
   }
 
   validate() {
+    this.validationStarted = true;
     if (!this.control.willValidate) return true;
     const message = this.updateValidity();
     this.show(message);
@@ -111,8 +111,8 @@ class FormField {
   }
 
   reset() {
-    this.edited = false;
-    this.updateValidity();
+    this.validationStarted = false;
+    this.control.setCustomValidity('');
     this.show('');
   }
 
@@ -124,9 +124,16 @@ class FormField {
   }
 
   private show(message: string) {
-    if (message) this.focusTarget.setAttribute('aria-invalid', 'true');
-    else this.focusTarget.removeAttribute('aria-invalid');
+    if (message === this.error.textContent) return;
+
     this.error.textContent = message;
     this.error.hidden = !message;
+    this.focusTarget.setAttribute('aria-invalid', message ? 'true' : 'false');
+
+    const descriptions = (this.focusTarget.getAttribute('aria-describedby') ?? '').split(/\s+/)
+      .filter(id => id && id !== this.error.id);
+    if (message) descriptions.push(this.error.id);
+    if (descriptions.length) this.focusTarget.setAttribute('aria-describedby', descriptions.join(' '));
+    else this.focusTarget.removeAttribute('aria-describedby');
   }
 }

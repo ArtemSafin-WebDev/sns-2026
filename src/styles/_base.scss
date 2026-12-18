@@ -18,6 +18,11 @@ html {
   font-size: 62.5%;
   font-size: min(62.5%, 100vw / var(--layout-width));
   scroll-padding-top: 10rem;
+
+  @include mobile {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 body {
@@ -69,7 +74,7 @@ summary {
   outline-offset: .3rem;
 }
 
-[data-pointer-focus] input:focus {
+[data-pointer-focus] :is(input, textarea):focus {
   outline: none;
 }
 

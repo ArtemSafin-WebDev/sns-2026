@@ -10,14 +10,11 @@
     {% if options.multiline %}
       <textarea class="form-field__control form-field__control--textarea" id="{{ id }}" name="{{ name }}"
         placeholder="{{ options.placeholder }}" {% if options.maxLength %}maxlength="{{ options.maxLength }}"{% endif %}
-        aria-describedby="{% if options.maxLength %}{{ id }}-counter {% endif %}{{ id }}-error"
+        {% if options.maxLength %}aria-describedby="{{ id }}-counter"{% endif %}
         data-field-control{% if options.required %} required{% endif %}>{{ options.value }}</textarea>
-      {% if options.maxLength %}
-        <span class="form-field__counter" id="{{ id }}-counter" data-field-counter>0 / {{ options.maxLength }}</span>
-      {% endif %}
     {% else %}
       <input class="form-field__control" id="{{ id }}" name="{{ name }}" type="{{ options.type or 'text' }}"
-        placeholder="{{ options.placeholder }}" data-field-control aria-describedby="{{ id }}-error"
+        placeholder="{{ options.placeholder }}" data-field-control
         {% if options.value is defined %}value="{{ options.value }}"{% endif %}
         {% if options.autocomplete %}autocomplete="{{ options.autocomplete }}"{% endif %}
         {% if options.maxLength %}maxlength="{{ options.maxLength }}"{% endif %}
@@ -25,5 +22,8 @@
         {% if options.required %}required{% endif %}>
     {% endif %}
     {{ fieldError(id) }}
+    {% if options.multiline and options.maxLength %}
+      <span class="form-field__counter" id="{{ id }}-counter" data-field-counter>0 / {{ options.maxLength }}</span>
+    {% endif %}
   </div>
 {% endmacro %}

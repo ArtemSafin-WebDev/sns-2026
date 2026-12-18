@@ -3,15 +3,17 @@
 {% macro modal(id, classes, description = false, close = false, initial = false) %}
   <dialog class="modal {{ classes }}" id="{{ id }}" aria-labelledby="{{ id }}-title"
     {% if description %}aria-describedby="{{ id }}-description"{% endif %}
-    {% if initial %}data-modal-initial{% endif %} closedby="any" data-modal data-lenis-prevent>
+    {% if initial %}data-modal-initial{% endif %} closedby="closerequest" data-modal data-lenis-prevent>
     <div class="modal__panel">
-      {% if close %}
-        <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">
-          {{ icon("dialog-close") }}
-        </button>
-      {% else %}
-        <span class="modal__handle" aria-hidden="true"></span>
-      {% endif %}
+      <div class="modal__grab-area" data-modal-swipe>
+        {% if close %}
+          <button class="modal__close" type="button" data-modal-close aria-label="Закрыть окно">
+            {{ icon("dialog-close") }}
+          </button>
+        {% else %}
+          <span class="modal__handle" aria-hidden="true"></span>
+        {% endif %}
+      </div>
       {{ caller() }}
     </div>
   </dialog>

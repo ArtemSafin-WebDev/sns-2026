@@ -1,55 +1,5 @@
 @use 'tokens' as *;
 
-.team-intro {
-  padding-top: var(--gutter);
-  margin-bottom: 9rem;
-
-  &__panel {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 60rem;
-    grid-template-rows: 1fr auto auto;
-    column-gap: 6.6rem;
-    padding: 8rem 2rem 2rem;
-    border-radius: var(--radius);
-    background: var(--surface);
-  }
-
-  &__title {
-    margin-left: -.2rem;
-    color: var(--ink);
-    font: 500 6.4rem/6rem var(--font-display);
-    letter-spacing: -.06em;
-
-    span { display: block; color: var(--green); }
-  }
-
-  &__description {
-    margin-block: 1.8rem 2rem;
-    color: var(--footer);
-    font-size: 1.6rem;
-    line-height: 2rem;
-  }
-
-  &__photo {
-    grid-area: 1 / 2 / 4;
-    aspect-ratio: 600 / 340;
-    border-radius: 2.4rem;
-    background: url('../assets/images/team/office.webp') center / cover no-repeat;
-  }
-
-  @include mobile {
-    margin-bottom: 6.6rem;
-    &__panel { display: block; padding: 8rem 1rem 1rem; }
-    &__title { margin: 2.5rem 0 0; font-size: 3.6rem; line-height: 3.4rem; }
-    &__description { margin-block: 1.2rem 1.6rem; font-size: 1.4rem; line-height: 1.8rem; }
-    &__photo {
-      aspect-ratio: 328 / 200;
-      border-radius: 1.8rem;
-      background-image: url('../assets/images/team/office-mobile.webp');
-    }
-  }
-}
-
 .growth--team {
   margin-bottom: 13.7rem;
 

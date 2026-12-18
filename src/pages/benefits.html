@@ -2,7 +2,10 @@
 {% set title = "Бенефиты — Группа компаний «СНС»" %}
 
 {% block content %}
-  {% include "benefits/intro.njk" %}
+  {% from "components/page-intro.njk" import pageIntro with context %}
+  {{ pageIntro("benefits", "Бенефиты", "Люди — ключевая ценность ГК «СНС»", {
+    parents: [["Команда и карьера", teamUrl]]
+  }) }}
   {% include "benefits/sections.njk" %}
   {{ actions("actions--fixed benefits-actions") }}
 {% endblock %}
