@@ -1,30 +1,8 @@
 @use 'tokens' as *;
 
-.site-header--gfd {
-  color: var(--white);
-
-  .site-header__inner::before { background: var(--green); }
-  .site-header__contacts a, .site-nav__summary .icon { color: inherit; }
-  .site-nav__group[open] .site-nav__summary { color: var(--white); }
-  .site-nav__list { color: var(--ink); }
-  .site-nav a[aria-current] { color: var(--green); }
-  .brand__logo--dark, .round-link__default { display: none; }
-  .brand__logo--light, .round-link__inverse { display: block; }
-  .brand__years { filter: brightness(0) invert(1); }
-  .site-header__tools .round-link {
-    --round-icon: var(--green);
-    background: var(--white);
-    color: var(--green);
-  }
-
-  @include mobile {
-    .site-nav__list { color: var(--white); }
-    .site-nav__summary { color: var(--secondary); }
-  }
-}
-
 .gfd-hero {
-  padding-block: var(--gutter);
+  padding-top: var(--gutter);
+  margin-bottom: calc(var(--gutter) + 12.5rem);
 
   &__panel {
     position: relative;
@@ -50,9 +28,12 @@
   }
 
   .breadcrumbs, &__content { position: relative; }
-  .breadcrumbs { margin-top: 0; color: inherit; }
-  .breadcrumbs a, .breadcrumbs [aria-current] { color: inherit; }
-  .breadcrumbs a:hover { text-decoration: underline; }
+  .breadcrumbs {
+    --breadcrumbs-link: #101010;
+    --breadcrumbs-current: #28252a;
+    margin-top: 0;
+    color: inherit;
+  }
   :focus-visible { outline-color: var(--white); }
 
   &__title {
@@ -73,7 +54,7 @@
   }
 
   @include mobile {
-    padding-bottom: 4.2rem;
+    margin-bottom: 8.2rem;
     &__panel { justify-content: start; gap: 1.9rem; min-height: 54.8rem; padding: 8rem 1rem 2rem; }
     &__mark {
       inset: auto auto -1rem -1.6rem;
@@ -93,8 +74,9 @@
   grid-template-columns: minmax(0, 64rem) minmax(0, 44rem);
   justify-content: space-between;
   gap: var(--gap);
-  min-height: 41rem;
-  padding: 12.5rem 2rem 9rem;
+  min-height: 19.5rem;
+  padding-inline: 2rem;
+  margin-bottom: 16rem;
 
   &__lead { font-size: 3rem; line-height: 3.2rem; font-weight: 600; }
   &__description {
@@ -111,15 +93,16 @@
   @include mobile {
     grid-template-columns: 1fr;
     gap: 1.6rem;
-    min-height: 35.6rem;
-    padding: 4rem 1.6rem 2rem;
+    min-height: 29.6rem;
+    padding-inline: 1.6rem;
+    margin-bottom: 7rem;
     &__lead { min-height: 14.4rem; font-size: 2rem; line-height: 2.4rem; letter-spacing: -.02em; }
     &__description { gap: 1.7rem; margin-top: 0; font-size: 1.3rem; line-height: 1.7rem; letter-spacing: 0; }
   }
 }
 
 .assortment {
-  padding-block: 7rem 6rem;
+  margin-bottom: 16.4rem;
 
   &__title {
     margin-inline: 1rem;
@@ -191,7 +174,7 @@
   }
 
   @include mobile {
-    padding-block: 5rem 4rem;
+    margin-bottom: 9rem;
     &__title { font-size: 3.2rem; }
     &__tabs { gap: var(--gap); margin: 1.6rem 0 2.4rem; padding: 0; background: none; }
     &__tab { background: var(--footer); }
@@ -347,7 +330,7 @@
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 3.2rem var(--gap);
-  padding-block: 10.4rem 1rem;
+  margin-bottom: 15rem;
 
   &__title { margin-inline: 1rem; font: 500 4.8rem/1 var(--font-display); letter-spacing: -.06em; }
   &__all { margin-right: 1rem; }
@@ -356,7 +339,7 @@
   @include mobile {
     grid-template-columns: 1fr;
     gap: 2rem;
-    padding-block: 5rem 4rem;
+    margin-bottom: 10rem;
     &__title { max-width: 30rem; font-size: 3.2rem; }
     &__all { grid-row: 3; justify-self: center; margin: 0; }
     &__cards { grid-template-columns: 1fr; }

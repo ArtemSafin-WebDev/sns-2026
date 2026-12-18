@@ -42,7 +42,11 @@ export function initHeader(header: HTMLElement) {
 
   document.addEventListener('click', event => {
     const target = event.target as Element;
+    if (target.closest('dialog[data-modal]')) return;
     if (target.closest('a')) {
+      if (target.closest('[data-modal-open]') && header.classList.contains('site-header--open')) {
+        toggle.focus({ preventScroll: true });
+      }
       closeMenu();
       dialog.close();
     } else if (!target.closest('details, .site-header--open') && !dialog.open) {
@@ -50,7 +54,7 @@ export function initHeader(header: HTMLElement) {
     }
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !dialog.open) {
+    if (event.key === 'Escape' && !document.querySelector('dialog[open]')) {
       if (header.classList.contains('site-header--open')) toggle.focus();
       closeMenu();
     }

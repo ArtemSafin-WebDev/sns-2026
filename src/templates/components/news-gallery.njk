@@ -1,0 +1,14 @@
+{% macro newsGallery(photos, label) %}
+  <div class="news-gallery" role="group" aria-label="{{ label }}">
+    <div class="news-gallery__slider swiper">
+      <div class="swiper-wrapper">
+        {% for photo in photos %}
+          <div class="news-gallery__slide swiper-slide">
+            <img class="news-gallery__photo" src="{{ sourceUrl('assets/images/news/' + photo.file + '.webp') }}" width="{{ photo.width }}" height="{{ photo.height }}" alt="{{ photo.alt }}" loading="lazy">
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="news-gallery__dots"></div>
+  </div>
+{% endmacro %}

@@ -67,7 +67,7 @@
 
 .history {
   overflow-x: clip;
-  padding-block: .8rem 1rem;
+  margin-bottom: 13rem;
 
   .company-heading { margin-bottom: 2rem; min-height: 6rem; }
   .company-heading p { max-width: 56rem; }
@@ -111,7 +111,7 @@
   }
 
   @include mobile {
-    padding-block: 5.6rem 3.4rem;
+    margin-bottom: 9.4rem;
     &__inner { padding-inline: 1.6rem; }
     .company-heading, .slider-nav:not(.slider-nav--gallery) { margin-inline: 0; }
     .company-heading { margin-bottom: 2.4rem; }

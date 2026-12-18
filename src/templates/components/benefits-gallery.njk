@@ -1,0 +1,16 @@
+{% from "components/slider.njk" import sliderNav %}
+
+{% macro benefitsGallery(images, label) %}
+  <div class="benefits-gallery" role="group" aria-label="Иллюстрации — {{ label }}">
+    <div class="benefits-gallery__slider swiper">
+      <div class="swiper-wrapper">
+        {% for image in images %}
+          <div class="swiper-slide">
+            <img class="benefits-gallery__image" src="{{ sourceUrl('assets/images/benefits/' + image.file) }}" width="1932" height="960" alt="{{ image.alt }}" loading="lazy">
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {{ sliderNav(false, true) }}
+  </div>
+{% endmacro %}

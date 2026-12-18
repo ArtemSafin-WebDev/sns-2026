@@ -1,0 +1,30 @@
+{% from "components/form-field.njk" import fieldError %}
+{% from "components/ui.njk" import icon %}
+
+{% macro radioSelect(id, name, label, placeholder, options, required = false, selected = "") %}
+  <div class="form-field radio-select" data-field data-radio-select>
+    <label class="form-field__label" id="{{ id }}-label" for="{{ id }}">
+      {{ label }}{% if required %} <span aria-hidden="true">*</span>{% endif %}
+    </label>
+    <div class="radio-select__control">
+      <button class="form-field__control radio-select__trigger" type="button" id="{{ id }}"
+        aria-expanded="false" aria-controls="{{ id }}-options" aria-labelledby="{{ id }}-label {{ id }}-value"
+        aria-describedby="{{ id }}-error" data-field-focus data-select-trigger>
+        <span class="radio-select__value" id="{{ id }}-value" data-select-value data-placeholder="{{ placeholder }}">{{ placeholder }}</span>
+        {{ icon("field-chevron") }}
+      </button>
+      <div class="radio-select__options" id="{{ id }}-options" role="radiogroup" aria-labelledby="{{ id }}-label"
+        {% if required %}aria-required="true"{% endif %} data-select-options hidden>
+        {% for value, text in options %}
+          <label class="radio-select__option">
+            <input class="radio-select__radio" type="radio" name="{{ name }}" value="{{ value }}"
+              {% if value == selected %}checked{% endif %}
+              {% if loop.first %}data-field-control{% if required %} required{% endif %}{% endif %}>
+            <span class="radio-select__label">{{ text }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </div>
+    {{ fieldError(id) }}
+  </div>
+{% endmacro %}

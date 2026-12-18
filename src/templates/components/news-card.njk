@@ -1,0 +1,17 @@
+{% from "components/ui.njk" import icon %}
+
+{% macro newsCard(article, href, heading = "h2") %}
+  <article class="news-card">
+    <a class="news-card__link" href="{{ href }}" aria-labelledby="{{ article.slug }}-title">
+      <img class="news-card__photo" src="{{ sourceUrl('assets/images/news/' + article.image + '.webp') }}" alt="" loading="lazy">
+      <div class="news-card__body">
+        <div class="news-card__meta">
+          <span class="news-card__tag">{{ article.tag or "#новости отрасли" }}</span>
+          <time datetime="{{ article.datetime }}">{{ article.date }}</time>
+        </div>
+        <{{ heading }} class="news-card__title" id="{{ article.slug }}-title">{{ article.title }}</{{ heading }}>
+      </div>
+      <span class="news-card__arrow">{{ icon("arrow-plain") }}</span>
+    </a>
+  </article>
+{% endmacro %}

@@ -4,7 +4,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   column-gap: var(--gap);
-  padding-block: 14rem 11rem;
+  margin-bottom: 11rem;
   &__title {
     grid-column: 1 / -1;
     text-align: right;
@@ -17,7 +17,7 @@
 
   @include mobile {
     grid-template-columns: 100%;
-    padding-block: 6.2rem 4.6rem;
+    margin-bottom: 4.6rem;
     gap: var(--gap);
     &__title {
       font-size: 4.4rem;
@@ -29,10 +29,11 @@
   }
 
   &--partner {
-    padding-bottom: 25rem;
+    @media (width > $mobile) {
+      margin-bottom: 25rem;
+    }
 
     @include mobile {
-      padding-block: 6rem 4.6rem;
       .company-join__title { margin-bottom: 6rem; }
     }
   }

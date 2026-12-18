@@ -1,0 +1,31 @@
+@use 'tokens' as *;
+
+.pagination {
+  --page-size: 4.4rem;
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .6rem;
+  }
+
+  &__item {
+    display: grid;
+    place-items: center;
+    min-width: var(--page-size);
+    height: var(--page-size);
+    padding-inline: .8rem;
+    border-radius: 10rem;
+    background: var(--footer);
+    font: 500 1.2rem/1.5rem var(--font-body);
+    letter-spacing: -.02em;
+    transition: background var(--ease);
+
+    &[href]:hover { background: #0003; }
+    &[aria-current='page'] { background: var(--green); }
+    &:focus-visible { outline-color: var(--white); }
+  }
+
+  @include mobile { --page-size: 4rem; }
+}

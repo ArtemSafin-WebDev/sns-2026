@@ -1,0 +1,22 @@
+{% from "components/form-field.njk" import fieldError %}
+{% from "components/ui.njk" import icon %}
+
+{% macro fileUpload(id, name, types) %}
+  <div class="file-upload" data-field data-file-upload>
+    <div class="file-upload__controls">
+      <label class="file-upload__picker" for="{{ id }}">
+        <input class="file-upload__input" type="file" id="{{ id }}" name="{{ name }}" accept="{{ types | join(',') }}"
+          aria-describedby="{{ id }}-hint {{ id }}-error" data-field-control>
+        {{ icon("attachment", "file-upload__icon file-upload__icon--desktop") }}
+        {{ icon("attachment-mobile", "file-upload__icon file-upload__icon--mobile") }}
+        <span>Прикрепить файл</span>
+      </label>
+      <p class="file-upload__hint" id="{{ id }}-hint">{{ types | join(", ") }}</p>
+    </div>
+    <div class="file-upload__selection" data-file-selection hidden>
+      <span class="file-upload__name" data-file-name role="status"></span>
+      <button class="file-upload__remove" type="button" aria-label="Удалить файл" data-file-remove>{{ icon("dialog-close") }}</button>
+    </div>
+    {{ fieldError(id) }}
+  </div>
+{% endmacro %}

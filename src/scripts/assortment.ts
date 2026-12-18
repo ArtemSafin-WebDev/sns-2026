@@ -1,36 +1,5 @@
-import Swiper from 'swiper';
-import { Navigation } from 'swiper/modules';
-
-function initProductCarousel(element: HTMLElement, reducedMotion: MediaQueryList) {
-  const controls = element.parentElement!.querySelector<HTMLElement>('.slider-nav')!;
-  const counter = controls.querySelector('.slider-nav__counter')!;
-  const previous = controls.querySelector<HTMLButtonElement>('.slider-nav__prev')!;
-  const next = controls.querySelector<HTMLButtonElement>('.slider-nav__next')!;
-  const format = (page: number) => String(page).padStart(2, '0');
-
-  function update(slider: Swiper) {
-    const total = slider.snapGrid.length;
-    const index = slider.snapIndex;
-    controls.hidden = slider.isLocked;
-    counter.textContent = format(index + 1) + ' / ' + format(total);
-    controls.style.setProperty('--progress', String(index / Math.max(1, total - 1)));
-    slider.slides.forEach((slide, position) => {
-      slide.inert = position !== slider.activeIndex;
-    });
-  }
-
-  const slider = new Swiper(element, {
-    modules: [Navigation],
-    watchOverflow: true,
-    speed: reducedMotion.matches ? 0 : 400,
-    navigation: { prevEl: previous, nextEl: next },
-    on: { init: update, snapIndexChange: update, lock: update, unlock: update },
-  });
-  reducedMotion.addEventListener('change', () => {
-    slider.params.speed = reducedMotion.matches ? 0 : 400;
-  });
-  return slider;
-}
+import type Swiper from 'swiper';
+import { initSlideCarousel } from './slide-carousel';
 
 export function initAssortment(section: HTMLElement, reducedMotion: MediaQueryList) {
   const tabs = Array.from(section.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
@@ -55,7 +24,7 @@ export function initAssortment(section: HTMLElement, reducedMotion: MediaQueryLi
 
     const slider = sliders.get(element);
     if (slider) slider.update();
-    else sliders.set(element, initProductCarousel(element, reducedMotion));
+    else sliders.set(element, initSlideCarousel(element, panel.querySelector<HTMLElement>('.slider-nav')!, reducedMotion));
   }
 
   tabs.forEach((tab, index) => {

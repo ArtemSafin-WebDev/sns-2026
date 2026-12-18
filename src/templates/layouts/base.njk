@@ -5,7 +5,18 @@
 {% set isBusiness = pagePath == businessUrl %}
 {% set gfdUrl = "gfd.html" %}
 {% set isGfd = pagePath == gfdUrl %}
-{% set isInner = isAbout or isBusiness or isGfd %}
+{% set teamUrl = "team.html" %}
+{% set isTeam = pagePath == teamUrl %}
+{% set benefitsUrl = "benefits.html" %}
+{% set isBenefits = pagePath == benefitsUrl %}
+{% set newsUrl = "news.html" %}
+{% set isNews = pagePath == newsUrl %}
+{% set newsDetailUrl = "news-detail.html" %}
+{% set privacyPolicyUrl = "privacy-policy.html" %}
+{% set isNotFound = pagePath == "404.html" %}
+{% set branchesUrl = "https://sns.ru/contacts/" %}
+{% set vacancyUrl = "https://sns.ru/team/vacancy/" %}
+{% set isInner = isAbout or isBusiness or isGfd or isTeam or isBenefits or isNews or pagePath == newsDetailUrl or isTextPage %}
 {% from "components/ui.njk" import icon, pill, actions, breadcrumbs, logo, vk, socialLink, socialLinks with context %}
 <!doctype html>
 <html lang="ru">
@@ -23,6 +34,9 @@
     <main>
       {% block content %}{% endblock %}
     </main>
-    {% include "partials/footer.njk" %}
+    {% if not isNotFound %}
+      {% include "partials/footer.njk" %}
+    {% endif %}
+    {% include "partials/feedback.njk" %}
   </body>
 </html>

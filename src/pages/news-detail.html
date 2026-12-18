@@ -1,0 +1,11 @@
+{% extends "layouts/base.njk" %}
+{% from "news/articles.njk" import mitrofanovskaya %}
+{% set title = mitrofanovskaya.title + " — Группа компаний «СНС»" %}
+
+{% block content %}
+  <article aria-labelledby="news-detail-title">
+    {% include "news/detail-intro.njk" %}
+    {% include "news/detail-content.njk" %}
+  </article>
+  {% include "news/related.njk" %}
+{% endblock %}

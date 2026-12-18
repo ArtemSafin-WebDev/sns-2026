@@ -1,0 +1,21 @@
+{% from "components/ui.njk" import icon %}
+{% from "components/benefits-gallery.njk" import benefitsGallery with context %}
+
+{% macro benefitSection(id, number, title, description, items, images = []) %}
+  <section class="benefit-section benefit-section--{{ id }} container" id="{{ id }}" aria-labelledby="{{ id }}-title">
+    <header class="benefit-section__heading">
+      <span class="benefit-section__number" aria-hidden="true">{{ number }}</span>
+      <h2 class="benefit-section__title" id="{{ id }}-title">{{ title }}</h2>
+      <p class="benefit-section__description">{{ description }}</p>
+    </header>
+    {% if images.length %}{{ benefitsGallery(images, title) }}{% endif %}
+    <ul class="benefit-section__list" role="list">
+      {% for item in items %}
+        <li class="benefit-tile">
+          <span class="benefit-tile__badge">{{ icon("check") }}</span>
+          <p>{{ item }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endmacro %}

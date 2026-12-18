@@ -1,0 +1,9 @@
+{% from "components/benefit-card.njk" import benefitCard with context %}
+<section class="growth container{% if isTeam %} growth--team{% endif %}" id="growth" aria-labelledby="growth-title">
+  <h2 class="display-title growth__title" id="growth-title">Всё, что нужно <span class="display-title__line">для твоего <span>роста</span></span></h2>
+  <div class="growth__cards">
+    {{ benefitCard("salary", "Зарплата<br>и бонусы", "Достойная оплата труда<br>выше среднего по рынку") }}
+    {{ benefitCard("benefits", "Бенефиты", "Преимущества и программы лояльности для сотрудников и членов их семей") }}
+    {{ benefitCard("training", "Обучение<br>и развитие", "Адаптация, развитие,<br class='benefit__mobile-break'> кадровый резерв" if isTeam else "Адаптация, развитие, кадровый резерв") }}
+  </div>
+</section>

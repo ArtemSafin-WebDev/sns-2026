@@ -1,0 +1,73 @@
+{% from "components/form-field.njk" import formField, fieldError %}
+{% from "components/radio-select.njk" import radioSelect %}
+{% from "components/file-upload.njk" import fileUpload %}
+{% from "components/modal.njk" import modal %}
+{% from "components/ui.njk" import icon, pill %}
+
+{% set topics = [
+  ["career", "Хочу работать в компании"],
+  ["client", "Стать клиентом"],
+  ["services", "Предложить услуги"],
+  ["product-quality", "Качество продукции"],
+  ["service-quality", "Качество работы"],
+  ["press", "Пресс-центр"],
+  ["other", "Прочие вопросы"]
+] %}
+
+{% call modal("feedback", "feedback", true, true) %}
+  <header class="feedback__header">
+    <h2 class="feedback__title" id="feedback-title" tabindex="-1" autofocus>Обратная связь</h2>
+    <p class="feedback__description" id="feedback-description">Добрый день! Отправьте ваше обращение — мы гарантируем обратную связь в течение 3-х рабочих дней.</p>
+  </header>
+  <form class="feedback__form" id="feedback-form" method="post" enctype="multipart/form-data"
+    {% if feedbackAction %}action="{{ feedbackAction }}"{% endif %} data-validate-form>
+    <fieldset class="feedback__fields" aria-label="Данные обращения">
+      <div class="feedback__row">
+        {{ radioSelect("feedback-topic", "topic", "Тема обращения", "Выберите тему", topics, true) }}
+        {{ formField("feedback-city", "city", "Город", { placeholder: "Город", autocomplete: "address-level2", required: true }) }}
+      </div>
+      {{ formField("feedback-organization", "organization", "Название организации", { placeholder: "Название организации", autocomplete: "organization" }) }}
+      {{ formField("feedback-name", "name", "ФИО", { placeholder: "ФИО", autocomplete: "name", required: true }) }}
+      <div class="feedback__row">
+        {{ formField("feedback-email", "email", "Электронный адрес", { type: "email", placeholder: "example@example.ru", autocomplete: "email", required: true }) }}
+        {{ formField("feedback-phone", "phone", "Телефон", { placeholder: "+7 (___) ___-__-__", autocomplete: "tel", phone: true, required: true }) }}
+      </div>
+      {{ formField("feedback-message", "message", "Обращение", { placeholder: "Текст обращения", multiline: true, maxLength: 500, required: true }) }}
+      {{ fileUpload("feedback-file", "attachment", [".jpg", ".pdf", ".mov", ".doc", ".docx"]) }}
+      <div class="form-check" data-field>
+        <div class="form-check__row">
+          <input class="form-check__control" type="checkbox" id="feedback-consent" name="consent" value="yes"
+            aria-describedby="feedback-consent-error" data-field-control data-required-message="Подтвердите согласие на обработку персональных данных." required>
+          <label class="form-check__label" for="feedback-consent">
+            Я даю согласие на обработку персональных данных и соглашаюсь с <a href="{{ privacyPolicyUrl }}">Политикой конфиденциальности</a>
+          </label>
+        </div>
+        {{ fieldError("feedback-consent") }}
+      </div>
+      <div class="feedback__actions">
+        {{ pill("Отправить обращение", "", "green", { classes: "feedback__submit" }) }}
+        <p class="feedback__required">* — обязательные поля</p>
+      </div>
+    </fieldset>
+  </form>
+{% endcall %}
+
+{% call modal("feedback-success", "feedback-result feedback-result--success", true, false, feedbackResult == "success") %}
+  <span class="feedback-result__badge">
+    {{ icon("result-check", "feedback-result__icon feedback-result__icon--desktop") }}
+    {{ icon("result-check-mobile", "feedback-result__icon feedback-result__icon--mobile") }}
+  </span>
+  <h2 class="feedback-result__title" id="feedback-success-title" tabindex="-1" autofocus>Сообщение отправлено</h2>
+  <p class="feedback-result__description" id="feedback-success-description">Мы обязательно его&nbsp;рассмотрим и&nbsp;ответим в&nbsp;течение 3-х рабочих дней.</p>
+  {{ pill("Закрыть", "", "dark", { classes: "feedback-result__action", close: true, arrows: true }) }}
+{% endcall %}
+
+{% call modal("feedback-error", "feedback-result feedback-result--error", true, false, feedbackResult == "error") %}
+  <span class="feedback-result__badge">
+    {{ icon("result-error", "feedback-result__icon feedback-result__icon--desktop") }}
+    {{ icon("result-error-mobile", "feedback-result__icon feedback-result__icon--mobile") }}
+  </span>
+  <h2 class="feedback-result__title" id="feedback-error-title" tabindex="-1" autofocus>Что-то пошло <span class="feedback-result__phrase">не так</span></h2>
+  <p class="feedback-result__description" id="feedback-error-description">Пожалуйста, заполните форму ещё раз.</p>
+  {{ pill("Попробовать снова", "", "green", { classes: "feedback-result__action", open: "feedback", arrows: true }) }}
+{% endcall %}

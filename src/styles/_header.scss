@@ -259,6 +259,29 @@
   }
 }
 
+.site-header--green {
+  color: var(--white);
+
+  .site-header__inner::before { background: var(--green); }
+  .site-header__contacts a, .site-nav__summary .icon { color: inherit; }
+  .site-nav__group[open] .site-nav__summary { color: var(--white); }
+  .site-nav__list { color: var(--ink); }
+  .site-nav a[aria-current] { color: var(--green); }
+  .brand__logo--dark, .round-link__default { display: none; }
+  .brand__logo--light, .round-link__inverse { display: block; }
+  .brand__years { filter: brightness(0) invert(1); }
+  .site-header__tools .round-link {
+    --round-icon: var(--green);
+    background: var(--white);
+    color: var(--green);
+  }
+
+  @include mobile {
+    .site-nav__list { color: var(--white); }
+    .site-nav__summary { color: var(--secondary); }
+  }
+}
+
 html:has(.search[open]) { overflow: hidden; }
 
 .search {

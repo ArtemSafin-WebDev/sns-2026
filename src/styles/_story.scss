@@ -12,6 +12,7 @@
   --intro: 1;
   --about: 0;
   --stats: 0;
+  margin-bottom: 7.4rem;
 
   &--animated { height: calc(var(--stage) + 175svh); }
   &__stage {
@@ -28,6 +29,7 @@
     --window-bottom: 37.92%;
     --window-side: 1.6rem;
     --window-radius: 3rem;
+    margin-bottom: var(--gap);
     &--animated {
       height: auto;
       .story__stage { position: relative; height: auto; }

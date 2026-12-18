@@ -18,7 +18,8 @@
 }
 
 .company-intro {
-  padding-block: var(--gutter);
+  padding-top: var(--gutter);
+  margin-bottom: calc(var(--gutter) + 4rem);
 
   &__panel {
     display: grid;
@@ -58,6 +59,9 @@
 }
 
 .breadcrumbs {
+  --breadcrumbs-link: var(--ink);
+  --breadcrumbs-current: #6c6870;
+
   display: flex;
   gap: .8rem;
   align-self: start;
@@ -65,16 +69,24 @@
   color: var(--line);
   font: 500 1.2rem/1.5rem var(--font-body);
   letter-spacing: -.02em;
-  a { color: var(--muted); }
-  a:hover { color: var(--green); }
-  [aria-current] { color: var(--ink); }
+  a { flex: none; color: var(--breadcrumbs-link); }
+  a:hover { text-decoration: underline; }
+
+  &__current {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--breadcrumbs-current);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   @include mobile { margin-top: 0; }
 }
 
 .company-nav {
   position: sticky;
   top: 7.2rem;
-  margin: 4rem auto 1.9rem;
+  margin-bottom: 11.9rem;
   overflow-x: auto;
   scrollbar-width: none;
   padding-inline: 1rem;
@@ -100,7 +112,7 @@
     &:hover { background: var(--ink); }
     &[aria-current] { background: var(--green); }
   }
-  @include mobile { top: 7.6rem; margin-bottom: -.3rem; }
+  @include mobile { top: 7.6rem; margin-bottom: 5.7rem; }
 }
 
 .company-heading {
@@ -127,7 +139,8 @@
 .company-stats {
   display: grid;
   grid-template-columns: 1fr 52rem;
-  padding: 10rem 2rem 8rem;
+  padding-inline: 2rem;
+  margin-bottom: 11rem;
   .company-heading { margin: 0; }
   &__summary {
     margin-top: 2.2rem;
@@ -151,7 +164,8 @@
 
   @include mobile {
     display: block;
-    padding: 6rem 1.6rem 3rem;
+    padding-inline: 1.6rem;
+    margin-bottom: 8.6rem;
     &__summary { margin-top: .8rem; font-size: 1.4rem; line-height: 1.8rem; font-weight: 400; }
     &__value { font-size: 4.8rem; line-height: 6.4rem; margin: 2.8rem 0 1rem -.4rem; }
     &__caption { font-size: 1.4rem; line-height: 1.8rem; max-width: 30rem; }
@@ -200,7 +214,7 @@
 .geography, .history, .sponsorship { scroll-margin-top: 3rem; }
 
 .geography {
-  padding-block: 3rem 4rem;
+  margin-bottom: 4.8rem;
   &__grid {
     display: grid;
     grid-template-columns: 1fr 44.5rem;
@@ -230,7 +244,7 @@
   }
 
   @include mobile {
-    padding-block: 5.6rem 1rem;
+    margin-bottom: 6.6rem;
     &__grid { grid-template-columns: repeat(2, 1fr); margin-top: 2rem; }
     &__map, &__stat { border-radius: 2rem; padding: 1.6rem; }
     &__map { grid-area: auto / 1 / auto / -1; aspect-ratio: 348 / 219; font-size: 2.4rem; }
@@ -247,7 +261,7 @@
   grid-template-columns: 1fr auto;
   align-items: end;
   overflow: clip;
-  padding-block: 12rem 4rem;
+  margin-bottom: 18rem;
 
   .company-heading { display: block; p { margin-top: 2.2rem; } }
   .pill { margin-right: 1rem; }
@@ -260,7 +274,7 @@
 
   @include mobile {
     grid-template-columns: 100%;
-    padding-block: 6rem 2rem;
+    margin-bottom: 8.2rem;
     .company-heading { font-size: 2.4rem; p { display: none; } }
     &__slider.swiper { margin-block: 2rem; }
     .pill {

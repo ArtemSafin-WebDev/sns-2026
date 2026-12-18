@@ -1,0 +1,12 @@
+{% from "components/ui.njk" import icon %}
+
+{% macro vacancyCard(category, title, city, href) %}
+  <a class="vacancy-card" href="{{ href }}">
+    <p class="vacancy-card__category">{{ category }}</p>
+    <h3 class="vacancy-card__title">{{ title | safe }}</h3>
+    <div class="vacancy-card__footer">
+      <p class="vacancy-card__city">{{ city }}</p>
+      <span class="vacancy-card__arrow">{{ icon("arrow-plain") }}</span>
+    </div>
+  </a>
+{% endmacro %}

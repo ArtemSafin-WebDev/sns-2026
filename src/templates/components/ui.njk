@@ -2,33 +2,42 @@
   <svg class="icon {{ classes }}" aria-hidden="true" focusable="false"><use href="#icon-{{ name }}"/></svg>
 {% endmacro %}
 
-{% macro pill(text, href, modifier = "dark") %}
-  <a class="pill pill--{{ modifier }}" href="{{ href }}">
+{% macro pill(text, href, modifier = "dark", options = {}) %}
+  {% set tag = "a" if href else "button" %}
+  <{{ tag }} class="pill pill--{{ modifier }}{% if options.classes %} {{ options.classes }}{% endif %}"
+    {% if href %}href="{{ href }}"{% elif options.close %}type="button" data-modal-close
+    {% elif options.open %}type="button" data-modal-open="{{ options.open }}" aria-haspopup="dialog" aria-controls="{{ options.open }}"
+    {% else %}type="submit"{% endif %}>
     {{ text }}
-    {% if modifier == "green" or modifier == "white-accent" %}
-      <span class="pill__arrow">{{ icon("join-arrow" if modifier == "white-accent" else "arrow-plain") }}</span>
+    {% if options.arrows %}
+      <span class="pill__arrow">
+        {{ icon("result-arrow-light", "pill__arrow-light") }}
+        {{ icon("result-arrow-green", "pill__arrow-green") }}
+      </span>
+    {% elif modifier == "green" or modifier == "white-accent" or modifier == "ghost" %}
+      <span class="pill__arrow">{{ icon("arrow-plain" if modifier == "green" else "join-arrow") }}</span>
     {% else %}
       {{ icon("arrow", "pill__arrow") }}
     {% endif %}
-  </a>
+  </{{ tag }}>
 {% endmacro %}
 
 {% macro actions(classes) %}
   <div class="actions {{ classes }}">
     {{ pill("Стать клиентом", "https://sns.ru/clients/") }}
-    {{ pill("Хочу в команду", homeUrl + "#career", "white") }}
+    {{ pill("Хочу в команду", teamUrl, "white") }}
   </div>
 {% endmacro %}
 
-{% macro breadcrumbs(current, parentLabel, parentUrl) %}
+{% macro breadcrumbs(current, parents = []) %}
   <nav class="breadcrumbs" aria-label="Хлебные крошки">
     <a href="{{ homeUrl }}">Главная</a>
     <span aria-hidden="true">/</span>
-    {% if parentUrl %}
-      <a href="{{ parentUrl }}">{{ parentLabel }}</a>
+    {% for label, href in parents %}
+      <a href="{{ href }}">{{ label }}</a>
       <span aria-hidden="true">/</span>
-    {% endif %}
-    <span aria-current="page">{{ current }}</span>
+    {% endfor %}
+    <span class="breadcrumbs__current" aria-current="page">{{ current }}</span>
   </nav>
 {% endmacro %}
 

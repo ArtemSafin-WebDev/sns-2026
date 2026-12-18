@@ -1,0 +1,15 @@
+{% from "components/vacancy-card.njk" import vacancyCard %}
+<section class="vacancies container" id="vacancies" aria-labelledby="vacancies-title">
+  <h2 class="vacancies__title" id="vacancies-title">Вакансии</h2>
+  <ul class="vacancies__list" role="list">
+    {% for category, title in [
+      ["Продажи", "Торговый представитель"],
+      ["Транспорт, логистика, ВЭД", "Водитель с торговым представителем"],
+      ["Бухгалтерия, финансы, аудит", "Главный бухгалтер"],
+      ["Продажи", "Менеджер по работе <span class='vacancy-card__phrase'>с розничными</span> ключевыми клиентами"]
+    ] %}
+      <li>{{ vacancyCard(category, title, "Москва", vacancyUrl) }}</li>
+    {% endfor %}
+  </ul>
+  <div class="vacancies__all">{{ pill("Все вакансии", vacancyUrl, "white") }}</div>
+</section>

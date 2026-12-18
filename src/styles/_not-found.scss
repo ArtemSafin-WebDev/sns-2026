@@ -1,0 +1,106 @@
+@use 'tokens' as *;
+
+html:has(.not-found) { font-size: 62.5%; }
+
+.not-found {
+  display: grid;
+  min-height: 100dvh;
+  padding-block: var(--gutter);
+
+  &__panel {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 2fr);
+    overflow: hidden;
+    padding: 7rem 4rem 2rem;
+    border-radius: var(--radius);
+    background: var(--green);
+  }
+
+  &__map {
+    position: absolute;
+    inset: calc(50% - 17.4rem) -4.4335rem auto auto;
+    width: min(88.2335rem, 65.56%);
+    height: auto;
+    pointer-events: none;
+  }
+
+  &__content { position: relative; grid-row: 2; }
+
+  &__title {
+    font: 500 4.8rem/1 var(--font-display);
+    letter-spacing: -.06em;
+  }
+
+  &__code {
+    display: block;
+    margin-bottom: 2.4rem;
+    font-size: min(30rem, 22vw);
+    line-height: 26rem;
+    letter-spacing: -.06em;
+  }
+
+  &__description {
+    max-width: min(52rem, 50%);
+    margin-block: 1.2rem 2.8rem;
+    font-size: 1.6rem;
+    line-height: 2rem;
+  }
+
+  &__actions { display: flex; align-items: flex-start; gap: 1.2rem; }
+  .pill--white-accent { min-width: 16.8rem; }
+  .pill__arrow .icon { width: 56%; height: 56%; }
+  :focus-visible { outline-color: var(--white); }
+
+  @include mobile {
+    &__panel {
+      grid-template: auto auto / minmax(0, 1fr);
+      align-content: end;
+      row-gap: 1.6rem;
+      padding: 8rem 0 2.4rem;
+    }
+
+    &__map {
+      position: static;
+      justify-self: center;
+      width: min(44.1167rem, 127%);
+      aspect-ratio: 2;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    &__content { grid-row: auto; padding-inline: 1.6rem; }
+    &__title { font-size: 3.2rem; }
+    &__code { margin-bottom: 1.6rem; font-size: min(14rem, 42vw); line-height: 13rem; }
+    &__description { max-width: 31.6rem; margin-bottom: 2rem; font-size: 1.4rem; line-height: 1.8rem; }
+    &__actions { flex-direction: column; gap: 1rem; }
+    .pill { letter-spacing: -.02em; }
+    .pill--white-accent { min-width: 15rem; }
+    .pill--ghost { min-width: 16.6rem; }
+  }
+}
+
+.site-header--not-found {
+  position: absolute;
+  inset-block-start: 0;
+  --space: clamp(.8rem, calc(4vw - 3.4rem), 2rem);
+
+  .site-header__inner {
+    height: 7rem;
+    padding-block-start: .2rem;
+    &::before, &::after { display: none; }
+  }
+
+  .brand { margin-right: clamp(1.2rem, calc(8vw - 6.5rem), 3.8rem); }
+  .site-nav { gap: var(--space); }
+  .site-header__contacts { white-space: nowrap; }
+  .site-nav__summary { white-space: nowrap; }
+  :focus-visible { outline-color: var(--white); }
+  .site-nav__list :focus-visible { outline-color: var(--green); }
+
+  @include mobile {
+    .site-header__inner { height: 6.4rem; padding-block-start: 0; }
+    .brand { margin-right: 0; }
+    .site-nav__list :focus-visible { outline-color: var(--white); }
+  }
+}

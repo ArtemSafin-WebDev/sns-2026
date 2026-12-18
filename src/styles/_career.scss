@@ -26,7 +26,7 @@
 
 .career {
   position: relative;
-  margin-top: 20.4rem;
+  margin-bottom: 8.5rem;
   overflow: clip;
 
   &__title { margin-inline: 3rem; }
@@ -44,7 +44,7 @@
   }
 
   @include mobile {
-    margin-top: 7.2rem;
+    margin-bottom: 6.6rem;
     &__title { margin-inline: auto; }
     .display-title__line { padding-right: 20%; }
     .display-title__line span { margin-left: 15%; }
@@ -54,7 +54,7 @@
 }
 
 .growth {
-  margin-block: 8.5rem 9.4rem;
+  margin-bottom: 9.4rem;
 
   &__cards {
     display: grid;
@@ -64,7 +64,7 @@
   }
 
   @include mobile {
-    margin-block: 6.6rem 4.8rem;
+    margin-bottom: 4.8rem;
     &__cards {
       grid-template-columns: 1fr;
       margin-top: 3rem;
@@ -92,6 +92,7 @@
   &__image {
     position: absolute;
     width: 73%;
+    height: auto;
     top: 31%;
     left: 12.2%;
     mask-image: linear-gradient(to right, transparent, black 10% 90%, transparent), linear-gradient(transparent, black 12% 88%, transparent);
@@ -104,6 +105,7 @@
     letter-spacing: -.04em;
     line-height: 1.286;
   }
+  &__mobile-break { display: none; }
   &__arrow {
     position: absolute;
     bottom: 1rem;
@@ -120,6 +122,7 @@
     &__title { font-size: 2.4rem; }
     &__image { top: 27.2%; left: 12.65%; width: 74.7%; }
     &__description { max-width: min(81%, 25rem); font-size: 1.4rem; }
+    &__mobile-break { display: initial; }
     &__arrow { bottom: 2rem; right: 2rem; width: 4rem; height: 4rem; }
   }
 }

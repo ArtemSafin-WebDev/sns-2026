@@ -24,7 +24,7 @@
         {% endfor %}
       </dl>
       {{ actions("footer__actions actions--centered" if isHome else "footer__actions") }}
-      <form class="subscription">
+      <form class="subscription" data-vacancy-subscription>
         <label for="email">Подписаться на вакансии</label>
         <div class="subscription__fields">
           <input class="subscription__input" type="email" placeholder="Ваш email" id="email" autocomplete="email" required>
@@ -36,7 +36,7 @@
     <div class="footer__bottom">
       <span>© 2026 SNS</span>
       <nav class="footer__links" aria-label="Документы">
-        <a href="https://sns.ru/about/politika-konfidentsialnosti/">Политика конфиденциальности</a>
+        <a href="{{ privacyPolicyUrl }}"{% if pagePath == privacyPolicyUrl %} aria-current="page"{% endif %}>Политика конфиденциальности</a>
         <a href="https://sns.ru/agreement/">Пользовательское соглашение</a>
         <a href="https://sns.ru/cert/">Декларация о соответствии на продукцию</a>
         <a href="https://sns.ru/cooperation/">Сотрудничество</a>

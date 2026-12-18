@@ -1,23 +1,7 @@
 <section class="career container" id="career">
   <h2 class="display-title career__title">Ваша карьера <span class="display-title__line">в нашей <span>команде</span></span></h2>
-  {{ pill("Вакансии", "https://sns.ru/team/vacancy/", "green") }}
+  {{ pill("Вакансии", teamUrl + "#vacancies", "green") }}
   <img class="career__team" src="{{ sourceUrl('assets/images/career.webp') }}" loading="lazy" width="1366" height="722" alt="">
 </section>
 
-<section class="growth container" id="growth">
-  <h2 class="display-title">Всё, что нужно <span class="display-title__line">для твоего <span>роста</span></span></h2>
-  <div class="growth__cards">
-    {% for image, name, description in [
-      ["salary", "Зарплата<br>и бонусы", "Достойная оплата труда<br>выше среднего по рынку"],
-      ["benefits", "Бенефиты", "Преимущества и программы лояльности для сотрудников и членов их семей"],
-      ["training", "Обучение<br>и развитие", "Адаптация, развитие, кадровый резерв"]
-    ] %}
-      <a class="benefit" href="https://sns.ru/team/conditions/">
-        <h3 class="benefit__title">{{ name | safe }}</h3>
-        <img class="benefit__image" loading="lazy" src="{{ sourceUrl('assets/images/' + image + '.webp') }}" alt="">
-        <p class="benefit__description">{{ description | safe }}</p>
-        {{ icon("arrow", "benefit__arrow") }}
-      </a>
-    {% endfor %}
-  </div>
-</section>
+{% include "components/growth.njk" %}

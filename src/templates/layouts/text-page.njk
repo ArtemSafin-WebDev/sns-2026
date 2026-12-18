@@ -1,0 +1,18 @@
+{% extends "layouts/base.njk" %}
+{% set isTextPage = true %}
+{% set title = pageHeading + " — Группа компаний «СНС»" %}
+
+{% block content %}
+  <header class="text-page-intro container">
+    <div class="text-page-intro__panel">
+      {{ breadcrumbs(pageHeading, pageParents or []) }}
+      <h1 class="text-page-intro__title">{{ pageHeading }}</h1>
+    </div>
+  </header>
+
+  <div class="text-page-content container">
+    <div class="text-page-content__body rich-text">
+      {% block text_content %}{% endblock %}
+    </div>
+  </div>
+{% endblock %}

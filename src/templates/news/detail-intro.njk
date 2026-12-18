@@ -1,0 +1,7 @@
+<header class="news-detail-intro container">
+  <div class="news-detail-intro__panel">
+    {{ breadcrumbs(mitrofanovskaya.title, [["О компании", aboutUrl], ["Новости", newsUrl]]) }}
+    <h1 class="news-detail-intro__title" id="news-detail-title">{{ mitrofanovskaya.title }}</h1>
+    <p class="news-detail-intro__meta">{{ mitrofanovskaya.tag }} · <time datetime="{{ mitrofanovskaya.datetime }}">{{ mitrofanovskaya.date }}</time></p>
+  </div>
+</header>

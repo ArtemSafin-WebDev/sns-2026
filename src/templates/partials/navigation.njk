@@ -4,7 +4,7 @@
     ["География", aboutUrl + "#geography"],
     ["История", aboutUrl + "#history"],
     ["Спонсорство и благотворительность", aboutUrl + "#sponsorship"],
-    ["Новости", "https://sns.ru/about/news/"]
+    ["Новости", newsUrl]
   ] },
   { title: "Направления бизнеса", items: [
     ["Все направления бизнеса", businessUrl],
@@ -19,8 +19,9 @@
     ["SN Development", "https://sns.ru/business-lines/sndevelopment/"]
   ] },
   { title: "Команда и карьера", items: [
-    ["Преимущества работы в компании", homeUrl + "#growth"],
-    ["Вакансии", "https://sns.ru/team/vacancy/"]
+    ["Команда и карьера", teamUrl],
+    ["Преимущества работы в компании", teamUrl + "#growth"],
+    ["Вакансии", teamUrl + "#vacancies"]
   ] }
 ] %}
 <nav class="site-nav" aria-label="Основная навигация">
@@ -29,7 +30,7 @@
       <summary class="site-nav__summary">{{ group.title }}{{ icon("chevron") }}</summary>
       <ul class="site-nav__list">
         {% for label, href in group.items %}
-          <li><a href="{{ href }}"{% if (isBusiness and href == businessUrl) or (isGfd and href == gfdUrl) %} aria-current="page"{% endif %}>{{ label }}</a></li>
+          <li><a href="{{ href }}"{% if (isBusiness and href == businessUrl) or (isGfd and href == gfdUrl) or (isTeam and href == teamUrl) or (isNews and href == newsUrl) %} aria-current="page"{% endif %}>{{ label }}</a></li>
         {% endfor %}
       </ul>
     </details>

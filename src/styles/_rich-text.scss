@@ -1,0 +1,147 @@
+@use 'tokens' as *;
+
+.rich-text {
+  --rich-text-space: 2.4rem;
+  --rich-text-lead-size: 3rem;
+  --rich-text-lead-line: 3.2rem;
+  --rich-text-lead-tracking: -.04em;
+  --rich-text-list-indent: 2.4rem;
+  --rich-text-bullet-size: .8rem;
+  --rich-text-bullet-offset: .08rem;
+
+  color: var(--rich-text-color, var(--surface));
+  font: 400 1.6rem/2rem var(--font-body);
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+
+  :where(h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote, hr) { margin: 0; }
+  > * + * { margin-top: var(--rich-text-space); }
+
+  :where(h2, h3, h4, h5, h6) {
+    color: var(--rich-text-emphasis, var(--white));
+    font: 500 2rem/1.2 var(--font-display);
+    letter-spacing: -.06em;
+  }
+
+  h2 { font-size: 3.2rem; }
+  h3 { font-size: 2.4rem; }
+
+  :where(.rich-text__lead, blockquote) {
+    color: var(--rich-text-emphasis, var(--white));
+    font-size: var(--rich-text-lead-size);
+    line-height: var(--rich-text-lead-line);
+    font-weight: 600;
+    letter-spacing: var(--rich-text-lead-tracking);
+  }
+
+  :where(a) {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+
+  a:hover { color: var(--green); }
+
+  :where(ul, ol) { padding-inline-start: var(--rich-text-list-indent); }
+  ul { list-style-type: disc; }
+  > :where(ul, ol):not(:first-child) { margin-top: 1.4rem; }
+  li + li, li > :where(ul, ol) { margin-top: 1rem; }
+
+  ul > li {
+    position: relative;
+
+    &::marker { color: transparent; }
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: calc((1lh - var(--rich-text-bullet-size)) / 2 + var(--rich-text-bullet-offset));
+      inset-inline-start: calc(-1 * var(--rich-text-list-indent));
+      width: var(--rich-text-bullet-size);
+      height: var(--rich-text-bullet-size);
+      border-radius: 50%;
+      background: var(--rich-text-emphasis, var(--white));
+    }
+  }
+
+  :where(img, video) { max-width: 100%; height: auto; }
+  figure img { border-radius: 2.4rem; }
+  > figure + * { margin-top: 3.2rem; }
+
+  :where(figcaption, small) {
+    color: var(--rich-text-muted, #dddcde);
+    font: 400 1.4rem/1.8rem var(--font-body);
+  }
+
+  figcaption {
+    margin-top: 1.2rem;
+    font-size: 1.2rem;
+    line-height: 1.6rem;
+    font-weight: 300;
+  }
+
+  :where(blockquote, blockquote + small) {
+    padding-inline-start: 3.2rem;
+    border-inline-start: .4rem solid var(--rich-text-emphasis, var(--white));
+  }
+
+  > blockquote:not(:first-child) { margin-top: 3.4rem; }
+  > :where(blockquote, blockquote + small) + * { margin-top: 4rem; }
+  blockquote p + p { margin-top: 1em; }
+
+  blockquote + small {
+    display: block;
+    margin-top: 0;
+    padding-top: 1.4rem;
+  }
+
+  > small { display: block; }
+
+  hr {
+    border: 0;
+    border-top: .1rem solid var(--rich-text-rule, var(--footer));
+  }
+
+  @include mobile {
+    --rich-text-space: 1.6rem;
+    --rich-text-lead-size: 2rem;
+    --rich-text-lead-line: 2.4rem;
+    --rich-text-lead-tracking: -.02em;
+    --rich-text-list-indent: 1.6rem;
+    --rich-text-bullet-size: .6rem;
+    --rich-text-bullet-offset: .13rem;
+
+    font-size: 1.7rem;
+    line-height: 2.1rem;
+
+    h2 { font-size: 2.4rem; }
+    h3 { font-size: 2rem; }
+
+    :where(ul, ol) {
+      font-size: 1.4rem;
+      line-height: 1.8rem;
+      letter-spacing: -.04em;
+    }
+
+    > :where(ul, ol):not(:first-child),
+    > blockquote:not(:first-child),
+    > :where(figure, blockquote, blockquote + small) + *,
+    li + li { margin-top: var(--rich-text-space); }
+
+    figure img { border-radius: 1.8rem; }
+
+    :where(blockquote, blockquote + small) {
+      padding-inline-start: 1.4rem;
+      border-inline-start-width: .3rem;
+    }
+
+    :where(small) {
+      font-size: 1.2rem;
+      line-height: 1.5rem;
+      letter-spacing: -.02em;
+    }
+
+    figcaption { margin-top: 1.6rem; }
+
+    blockquote + small { padding-top: .8rem; }
+  }
+}

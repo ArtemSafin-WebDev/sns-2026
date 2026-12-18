@@ -1,0 +1,17 @@
+{% macro pagination(pages, current, label = "Пагинация") %}
+  {% if pages.length > 1 %}
+    <nav class="pagination" aria-label="{{ label }}">
+      <ul class="pagination__list" role="list">
+        {% for page in pages %}
+          {% if page.number %}
+            <li>
+              <a class="pagination__item" href="{{ page.href }}" aria-label="Страница {{ page.number }}"{% if page.number == current %} aria-current="page"{% endif %}>{{ page.number }}</a>
+            </li>
+          {% else %}
+            <li class="pagination__item" aria-hidden="true">…</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+{% endmacro %}

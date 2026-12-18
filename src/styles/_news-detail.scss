@@ -1,0 +1,88 @@
+@use 'tokens' as *;
+
+.news-detail-intro {
+  padding-top: var(--gutter);
+  color: var(--ink);
+
+  &__panel {
+    padding: 9rem 2rem 4rem;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .breadcrumbs { margin-top: 0; }
+
+  &__title {
+    max-width: 124rem;
+    margin-top: 4.3rem;
+    margin-left: -.2rem;
+    font: 500 4.8rem/4.8rem var(--font-display);
+    letter-spacing: -.06em;
+    overflow-wrap: anywhere;
+  }
+
+  &__meta {
+    margin-top: 4.8rem;
+    margin-left: -.2rem;
+    font-size: 1.6rem;
+    line-height: 2rem;
+  }
+
+  @include mobile {
+    &__panel { padding: 8rem 1rem 2.4rem; }
+    &__title { margin: 2.5rem 0 0; font-size: 2.4rem; line-height: 2.4rem; }
+    &__meta { margin: 1.2rem 0 0; color: var(--footer); font-size: 1.4rem; line-height: 1.8rem; }
+  }
+}
+
+.news-article {
+  max-width: calc(76rem + 2 * var(--gutter));
+  margin-top: 8rem;
+
+  .news-gallery + * { margin-top: 3.2rem; }
+
+  hr + small { margin-top: 2.3rem; }
+
+  @include mobile {
+    margin-top: 4.6rem;
+
+    &__content { padding-inline: 1rem; }
+    &__content > figure { margin-inline: -1rem; }
+    &__content > :where(blockquote, blockquote + small) { margin-inline-end: -1rem; }
+
+    .news-gallery + *,
+    hr + small { margin-top: var(--rich-text-space); }
+
+    hr { display: none; }
+  }
+}
+
+@include mobile {
+  main:has(.news-article) { overflow-x: clip; }
+}
+
+.news-related {
+  margin-top: 9.4rem;
+  padding-bottom: 8rem;
+
+  &__title {
+    padding-inline: 1rem;
+    font: 500 4.8rem/4.8rem var(--font-display);
+    letter-spacing: -.06em;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  @include mobile {
+    margin-top: 5.6rem;
+    padding-bottom: 4rem;
+
+    &__title { font-size: 3.2rem; line-height: 3.2rem; }
+    &__grid { grid-template-columns: minmax(0, 1fr); margin-top: 2rem; }
+  }
+}

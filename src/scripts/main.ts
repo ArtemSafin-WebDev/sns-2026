@@ -9,10 +9,25 @@ import { initStory } from './story';
 import { initAbout } from './about';
 import { initAssortment } from './assortment';
 import { initHeader } from './header';
+import { initNewsGallery } from './news-gallery';
+import { initSlideCarousel } from './slide-carousel';
+import { ModalController } from './modal';
+import { initFormFields } from './form-fields';
 import geographyVideoUrl from '../assets/videos/geography.mp4';
 import geographyFullVideoUrl from '../assets/videos/geography-full.mp4';
 import historyVideoUrl from '../assets/videos/history.mp4';
 import sponsorshipVideoUrl from '../assets/videos/sponsorship.mp4';
+
+// Текстовые поля могут совпадать с :focus-visible даже после клика.
+document.addEventListener('pointerdown', () => {
+  document.documentElement.setAttribute('data-pointer-focus', '');
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Tab' || !(event.target instanceof HTMLInputElement)) {
+    document.documentElement.removeAttribute('data-pointer-focus');
+  }
+});
 
 const mouseInput = window.matchMedia('(hover: hover) and (pointer: fine)');
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -39,12 +54,21 @@ updateSmoothScroll();
 const header = document.querySelector<HTMLElement>('.site-header')!;
 const story = document.querySelector<HTMLElement>('.story');
 initHeader(header);
+initFormFields();
+new ModalController();
 const companyNav = document.querySelector<HTMLElement>('.company-nav');
 if (companyNav) initAbout(companyNav, reduced);
 if (story) initStory(story, header, reduced);
 
 const assortment = document.querySelector<HTMLElement>('.assortment');
 if (assortment) initAssortment(assortment, reduced);
+
+document.querySelectorAll<HTMLElement>('.news-gallery').forEach(gallery => initNewsGallery(gallery, reduced));
+document.querySelectorAll<HTMLElement>('.benefits-gallery').forEach(gallery => {
+  const element = gallery.querySelector<HTMLElement>('.benefits-gallery__slider')!;
+  const controls = gallery.querySelector<HTMLElement>('.slider-nav')!;
+  initSlideCarousel(element, controls, reduced);
+});
 
 const fixedActions = document.querySelector<HTMLElement>('.actions--fixed');
 const footerActions = document.querySelector<HTMLElement>('.footer__actions');
@@ -124,11 +148,12 @@ if (brands) {
 }
 
 // До подключения сервиса подписки пользователь сам подтверждает отправку в почтовом клиенте.
-document.querySelector<HTMLFormElement>('.subscription')?.addEventListener('submit', event => {
-  event.preventDefault();
-  const form = event.currentTarget as HTMLFormElement;
-  const email = form.querySelector('input')!.value;
-  const body = encodeURIComponent('Прошу подписать меня на рассылку вакансий по адресу ' + email);
-  form.querySelector('.subscription__status')!.textContent = 'Чтобы запросить подписку, отправьте письмо в почтовом приложении на feedback@sns.ru.';
-  window.location.href = 'mailto:feedback@sns.ru?subject=Вакансии&body=' + body;
+document.querySelectorAll<HTMLFormElement>('[data-vacancy-subscription]').forEach(form => {
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const email = form.querySelector('input')!.value;
+    const body = encodeURIComponent('Прошу подписать меня на рассылку вакансий по адресу ' + email);
+    form.querySelector('[role="status"]')!.textContent = 'Чтобы запросить подписку, отправьте письмо в почтовом приложении на feedback@sns.ru.';
+    window.location.href = 'mailto:feedback@sns.ru?subject=Вакансии&body=' + body;
+  });
 });

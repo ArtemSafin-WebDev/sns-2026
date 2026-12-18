@@ -1,0 +1,267 @@
+@use 'tokens' as *;
+
+:root {
+  --field-border: #dddcde;
+  --field-error: #b42332;
+}
+
+.form-field {
+  display: grid;
+  min-width: 0;
+  gap: .8rem;
+
+  &__label {
+    color: var(--footer);
+    font-size: 1.2rem;
+    line-height: 1.5rem;
+    letter-spacing: normal;
+  }
+
+  &__control {
+    width: 100%;
+    min-width: 0;
+    height: 5.4rem;
+    padding: 0 2.4rem;
+    border: .1rem solid var(--field-border);
+    border-radius: 10rem;
+    color: var(--ink);
+    background: var(--white);
+    font: 1.6rem/2rem var(--font-body);
+    letter-spacing: -.04em;
+    transition: border-color var(--ease);
+
+    &::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    &:focus { border-color: var(--green); }
+    &[aria-invalid="true"] { border-color: var(--field-error); }
+  }
+
+  &__control--textarea {
+    display: block;
+    height: 14rem;
+    padding-block: 1.8rem;
+    border-radius: 2.4rem;
+    resize: none;
+  }
+
+  &__counter {
+    justify-self: end;
+    margin-top: 1.2rem;
+    color: var(--muted);
+    font-size: 1.2rem;
+    font-weight: 300;
+    line-height: 1.6rem;
+    font-variant-numeric: tabular-nums;
+
+    @include mobile { margin-top: 0; }
+  }
+}
+
+.form-error {
+  color: var(--field-error);
+  font-size: 1.2rem;
+  line-height: 1.5rem;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.radio-select {
+  --select-gap: .8rem;
+
+  &__control { position: relative; }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    text-align: start;
+
+    .icon { flex: none; width: 2.4rem; height: 2.4rem; }
+    &[aria-expanded="true"] { border-color: var(--green); }
+  }
+
+  &__value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &:not(:has(input:checked)) &__value { color: var(--muted); }
+
+  &__options {
+    position: absolute;
+    z-index: 1;
+    inset: calc(100% + var(--select-gap)) 0 auto;
+    margin: 0;
+    max-height: min(34rem, 55dvh);
+    padding: .8rem 0;
+    border: 0;
+    border-radius: 2rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color: var(--ink);
+    background: var(--white);
+    box-shadow: 0 1.2rem 3rem #0000001f;
+  }
+
+  &__options[popover] {
+    position: fixed;
+    inset: calc(var(--select-edge) + var(--select-gap)) auto auto var(--select-left);
+    width: var(--select-width);
+    max-height: max(0rem, calc(var(--select-space) - 2 * var(--select-gap)));
+
+    &[data-above] {
+      inset-block: auto calc(var(--select-edge) + var(--select-gap));
+    }
+  }
+
+  &__option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+
+  &__radio {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  &__label {
+    display: block;
+    min-height: 4.1rem;
+    padding: 1.2rem 2.4rem;
+    font-size: 1.3rem;
+    line-height: 1.7rem;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__radio:checked + &__label {
+    color: var(--green);
+    font-weight: 500;
+    background: #e6f6f2;
+  }
+
+  &__option:hover &__label { background: #e6f6f2; }
+
+  &__radio:focus-visible + &__label {
+    outline: .2rem solid var(--green);
+    outline-offset: -.2rem;
+  }
+}
+
+.file-upload__input {
+  position: absolute;
+  width: .1rem;
+  height: .1rem;
+  opacity: 0;
+  clip-path: inset(50%);
+}
+
+.file-upload {
+  display: grid;
+  gap: .8rem;
+
+  &__controls, &__selection {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  &__picker {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--green);
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    letter-spacing: -.02em;
+
+    &:hover { text-decoration: underline; }
+    &:has(:focus-visible) {
+      outline: .2rem solid var(--green);
+      outline-offset: .3rem;
+      border-radius: .3rem;
+    }
+  }
+
+  &__icon { width: 2rem; height: 2rem; }
+  &__icon--mobile { display: none; }
+  &__hint { color: var(--muted); }
+  &__selection[hidden] { display: none; }
+  &__name { min-width: 0; overflow-wrap: anywhere; }
+  &__remove .icon { width: 2rem; height: 2rem; }
+
+  @include mobile {
+    &__controls {
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    &__picker { gap: .8rem; font-weight: 500; }
+    &__icon--desktop { display: none; }
+    &__icon--mobile { display: block; width: 1.8rem; height: 1.8rem; }
+  }
+}
+
+.form-check {
+  display: grid;
+  gap: .8rem;
+
+  &__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  &__control {
+    appearance: none;
+    display: grid;
+    place-content: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    border: .1rem solid var(--line);
+    border-radius: .6rem;
+    color: var(--white);
+    background: var(--white);
+    cursor: pointer;
+
+    &:checked {
+      border-color: var(--green);
+      background: var(--green);
+    }
+
+    &:checked::before {
+      content: '';
+      width: .9rem;
+      height: .5rem;
+      border: solid currentColor;
+      border-width: 0 0 .15rem .15rem;
+      transform: translateY(-.1rem) rotate(-45deg);
+    }
+
+    &[aria-invalid="true"] { border-color: var(--field-error); }
+  }
+
+  &__label {
+    color: var(--footer);
+    cursor: pointer;
+
+    a:hover, a:focus-visible { text-decoration: underline; }
+  }
+}

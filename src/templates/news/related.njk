@@ -1,0 +1,11 @@
+{% from "components/news-card.njk" import newsCard with context %}
+{% from "news/articles.njk" import articles, newsArchiveUrl %}
+
+<section class="news-related container" aria-labelledby="news-related-title">
+  <h2 class="news-related__title" id="news-related-title">Другие новости</h2>
+  <div class="news-related__grid">
+    {% for article in articles.slice(0, 3) %}
+      {{ newsCard(article, newsArchiveUrl + article.slug + "/", "h3") }}
+    {% endfor %}
+  </div>
+</section>

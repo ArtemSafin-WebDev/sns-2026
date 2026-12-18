@@ -1,0 +1,10 @@
+{% from "components/ui.njk" import icon %}
+
+{% macro benefitCard(image, title, description) %}
+  <a class="benefit" href="{{ benefitsUrl }}">
+    <h3 class="benefit__title">{{ title | safe }}</h3>
+    <img class="benefit__image" loading="lazy" src="{{ sourceUrl('assets/images/' + image + '.webp') }}" width="644" height="364" alt="">
+    <p class="benefit__description">{{ description | safe }}</p>
+    {{ icon("diagonal" if isTeam else "arrow", "benefit__arrow") }}
+  </a>
+{% endmacro %}

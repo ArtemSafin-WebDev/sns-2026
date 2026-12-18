@@ -1,0 +1,32 @@
+{% from "components/news-card.njk" import newsCard with context %}
+{% from "components/pagination.njk" import pagination %}
+{% from "news/articles.njk" import articles, mitrofanovskaya, newsArchiveUrl %}
+{% set categories = [
+  ["Все новости", newsUrl],
+  ["Новости компании", newsArchiveUrl + "?category=20"],
+  ["Новости отрасли", newsArchiveUrl + "?category=21"]
+] %}
+{% set pages = [
+  { number: 1, href: newsUrl },
+  { number: 2, href: newsArchiveUrl + "?PAGEN_1=2" },
+  { number: 3, href: newsArchiveUrl + "?PAGEN_1=3" },
+  {},
+  { number: 48, href: newsArchiveUrl + "?PAGEN_1=48" }
+] %}
+
+<section class="news-catalog container" aria-label="Каталог новостей">
+  <nav class="news-catalog__categories" aria-label="Категории новостей">
+    <ul class="news-catalog__category-list" role="list">
+      {% for label, href in categories %}
+        <li><a class="news-catalog__category" href="{{ href }}"{% if href == newsUrl %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  <div class="news-catalog__grid">
+    {% for article in articles %}
+      {% set href = newsDetailUrl if article.slug == mitrofanovskaya.slug else newsArchiveUrl + article.slug + "/" %}
+      {{ newsCard(article, href) }}
+    {% endfor %}
+  </div>
+  {{ pagination(pages, 1, "Страницы каталога новостей") }}
+</section>

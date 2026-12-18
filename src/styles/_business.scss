@@ -6,7 +6,8 @@
 }
 
 .business-intro {
-  padding-block: var(--gutter);
+  padding-top: var(--gutter);
+  margin-bottom: calc(var(--gutter) + 6rem);
 
   &__panel {
     display: grid;
@@ -51,6 +52,8 @@
   }
 
   @include mobile {
+    margin-bottom: calc(var(--gutter) + 4rem);
+
     &__panel {
       display: block;
       padding: 8rem 1rem 1rem;
@@ -79,12 +82,12 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--gap);
-  padding-block: 6rem 9rem;
+  margin-bottom: 9rem;
 
   @include mobile {
     grid-template-columns: minmax(0, 1fr);
     gap: .8rem;
-    padding-block: 4rem;
+    margin-bottom: 4rem;
   }
 }
 

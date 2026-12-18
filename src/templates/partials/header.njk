@@ -1,11 +1,11 @@
-<header class="site-header{% if isInner %} site-header--inner{% endif %}{% if isGfd %} site-header--gfd{% endif %}">
+<header class="site-header{% if isInner %} site-header--inner{% endif %}{% if isGfd or isNotFound %} site-header--green{% endif %}{% if isNotFound %} site-header--not-found{% endif %}">
   <div class="container site-header__inner">
     {{ logo() }}
     <div class="site-header__menu" id="menu" data-lenis-prevent>
       {% include "partials/navigation.njk" %}
       <div class="site-header__contacts">
-        <a href="#contacts">Контакты</a>
-        <a href="mailto:feedback@sns.ru">Обратная связь</a>
+        <a href="{{ homeUrl if isNotFound }}#contacts">Контакты</a>
+        <a href="mailto:feedback@sns.ru" aria-haspopup="dialog" aria-controls="feedback" data-modal-open="feedback">Обратная связь</a>
         <a href="tel:88007071992">8 800 707 1992</a>
       </div>
       <div class="site-header__languages">
@@ -16,7 +16,7 @@
       {{ actions("site-header__actions") }}
     </div>
     <div class="site-header__tools">
-      <a class="round-link" href="https://sns.ru/contacts/" aria-label="Филиалы">
+      <a class="round-link" href="{{ branchesUrl }}" aria-label="Филиалы">
         {{ icon("pin", "round-link__default") }}{{ icon("pin-dark", "round-link__inverse") }}
       </a>
       <button class="round-link" type="button" aria-label="Поиск" aria-controls="search" aria-haspopup="dialog">
@@ -26,7 +26,7 @@
         <summary class="round-link" aria-label="Выбрать язык">ru</summary>
         <a class="round-link" href="https://en.sns.ru/" lang="en">en</a>
       </details>
-      {{ socialLink(vk, "-dark" if isGfd else "") }}
+      {{ socialLink(vk, "-dark" if isGfd or isNotFound else "") }}
       <button class="round-link menu-toggle" type="button" aria-label="Меню" aria-controls="menu" aria-expanded="false">
         <span class="menu-toggle__lines"></span>
       </button>

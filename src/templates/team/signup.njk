@@ -1,0 +1,16 @@
+<section class="vacancy-signup container" aria-labelledby="vacancy-signup-title">
+  <div class="vacancy-signup__panel">
+    <div class="vacancy-signup__intro">
+      <h2 class="vacancy-signup__title" id="vacancy-signup-title">В вашем городе нет доступных вакансий</h2>
+      <p>Оставьте свой e-mail — мы напишем, как только что-то появится!</p>
+    </div>
+    <form class="vacancy-signup__form" data-vacancy-subscription>
+      <div class="vacancy-signup__field">
+        <label for="vacancy-email">E-mail</label>
+        <input type="email" placeholder="example@example.ru" id="vacancy-email" autocomplete="email" required>
+      </div>
+      {{ pill("Подписаться", "", "green") }}
+      <p class="vacancy-signup__status" role="status"></p>
+    </form>
+  </div>
+</section>

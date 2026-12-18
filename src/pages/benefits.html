@@ -1,0 +1,8 @@
+{% extends "layouts/base.njk" %}
+{% set title = "Бенефиты — Группа компаний «СНС»" %}
+
+{% block content %}
+  {% include "benefits/intro.njk" %}
+  {% include "benefits/sections.njk" %}
+  {{ actions("actions--fixed benefits-actions") }}
+{% endblock %}
