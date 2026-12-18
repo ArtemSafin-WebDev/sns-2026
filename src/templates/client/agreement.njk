@@ -1,0 +1,18 @@
+{% if agreementReady %}
+  {{ heading("Договор") }}
+  {{ notice("success", "Договор сформирован. Вы можете скачать или распечатать его") }}
+  <a class="client-agreement" href="{{ agreementUrl | escape }}" download aria-label="Скачать договор (.docx)">
+    {{ icon("file-ready", "client-agreement__desktop") }}
+    {{ icon("file-ready-mobile", "client-agreement__mobile") }}
+    <span class="client-agreement__name">Договор<span>.docx</span></span>
+    <span class="client-agreement__view">Ознакомиться</span>
+    {{ icon("download", "client-agreement__download") }}
+  </a>
+{% else %}
+  {{ heading("Договор", "Сформируйте договор по введённым данным, ознакомьтесь с ним и отправьте на оформление") }}
+  {{ pill("Сформировать договор", "actions-ready.html#application", "green") }}
+  <div class="client-agreement client-agreement--empty">
+    {{ icon("file-empty") }}
+    <p>Договор появится здесь после формирования</p>
+  </div>
+{% endif %}

@@ -1,0 +1,33 @@
+{% from "components/ui.njk" import icon %}
+
+{% macro heading(title, description = "") %}
+  <header class="client-form__header">
+    <h2 class="client-form__title" id="step-title">{{ title }}</h2>
+    {% if description %}<p class="client-form__description">{{ description }}</p>{% endif %}
+  </header>
+{% endmacro %}
+
+{% macro notice(type, text, domain = "") %}
+  {% set symbol = "notice-check" if type == "success" else "notice-dot" %}
+  <div class="client-notice client-notice--{{ type }}" role="status">
+    {% if type == "error" %}
+      {{ icon("notice-error") }}
+    {% else %}
+      {{ icon(symbol, "client-notice__desktop") }}
+      {{ icon(symbol + "-mobile", "client-notice__mobile") }}
+    {% endif %}
+    <p>{{ text }}{% if domain %} <a href="https://{{ domain }}/">{{ domain }}</a>{% endif %}</p>
+  </div>
+{% endmacro %}
+
+{% macro choice(name, value, label, checked = false, type = "radio", controls = "") %}
+  <label class="client-choice">
+    <input class="client-choice__input" type="{{ type }}" name="{{ name }}" value="{{ value }}"
+      {% if controls %}aria-controls="{{ controls }}"{% endif %}{% if checked %} checked{% endif %}>
+    <span class="client-choice__label">{{ label }}</span>
+  </label>
+{% endmacro %}
+
+{% macro addButton(target, text) %}
+  <button class="client-form__add" type="button" data-copy="{{ target }}">{{ icon("plus") }}{{ text }}</button>
+{% endmacro %}

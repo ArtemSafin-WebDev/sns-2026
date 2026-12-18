@@ -1,0 +1,31 @@
+{{ heading("Выбор локации", "Введите название города или населённого пункта, в котором расположена ваша торговая точка") }}
+
+{% set cities = { selected: "Абакан", invalid: "Минусинкс", nearby: "Минусинск" } %}
+{% if cityOptions | length %}
+  {% from "components/radio-select.njk" import radioSelect %}
+  {{ radioSelect("client-city", "city", "Город или населённый пункт", "Введите название города",
+    cityOptions, required = true, editable = true) }}
+{% else %}
+  {{ formField("client-city", "city", "Город или населённый пункт", {
+    required: true, autocomplete: "off", value: cities[state],
+    error: "Проверьте корректность написания названия города/населённого пункта" if state == "invalid"
+  }) }}
+{% endif %}
+
+{% if state == "selected" %}
+  {{ notice("success", "Ваш филиал — СНС-Абакан. Он заключит договор и будет поставлять продукцию.") }}
+{% elif state == "nearby" %}
+  {{ notice("info", "В указанной вами локации не найдены филиалы ГК «СНС», но вы можете выбрать ближайший к вам филиал из предложенного списка.") }}
+  <article class="branch-card">
+    <div class="branch-card__body">
+      <h3 class="branch-card__title">СНС-Абакан</h3>
+      <address>655017, Республика Хакасия, г. Абакан, ул. Кирпичная, д. 59</address>
+      <p><a href="tel:88007071992">8-800-707-19-92</a> · <a href="mailto:info@abakan.sns.ru">info@abakan.sns.ru</a></p>
+    </div>
+    {{ pill("Выбрать", "city-2.html#application", "green", { arrow: "branch-arrow" }) }}
+  </article>
+{% endif %}
+
+{{ formCheck("client-consent", "consent", "Я даю согласие на обработку персональных данных в соответствии с 152-ФЗ «О персональных данных»", {
+  checked: state == "selected", required: true
+}) }}

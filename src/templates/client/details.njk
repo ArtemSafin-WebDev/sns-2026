@@ -1,0 +1,59 @@
+{{ heading("Данные для формирования договора", "Введите ИНН и нажмите «Проверить» — основные данные подтянутся из ЕГРЮЛ") }}
+
+{% set checked = state == "checked" %}
+<div class="client-form__verification">
+  {{ formField("client-inn", "inn", "ИНН юрлица/ИП", {
+    required: true, numeric: true, maxLength: 12, value: "123456789012" if state,
+    error: "Проверьте корректность введённого ИНН" if state == "invalid"
+  }) }}
+  <a class="client-button" href="contract-inn-checked.html#application">Проверить</a>
+</div>
+{% if checked %}
+  {{ notice("success", "ООО «КЛИЕНТ» найдено в ЕГРЮЛ — наименование, юридический адрес и руководитель заполнены автоматически") }}
+{% endif %}
+
+<div class="client-form__group">
+  {{ formField("client-company", "company", "Полное и сокращённое наименование юрлица/ИП", {
+    required: true, placeholder: "Наименование", value: "ООО «КЛИЕНТ»" if checked
+  }) }}
+  {{ formField("client-legal-address", "legal-address", "Юридический адрес", {
+    required: true, placeholder: "Адрес, улица, дом", value: "Россия, 123112, г. Москва, Пресненская набережная, д. 6, стр. 2, 33 этаж" if checked
+  }) }}
+  {{ formField("client-address", "actual-address", "Фактический адрес", { required: true, placeholder: "Адрес, улица, дом" }) }}
+  {{ formCheck("client-same-address", "same-address", "Совпадает с юридическим") }}
+</div>
+
+<div class="client-form__group">
+  <h3 class="client-form__subtitle">Банковские реквизиты</h3>
+  <div class="client-form__row">
+    {{ formField("client-kpp", "kpp", "КПП", { required: true, numeric: true, placeholder: "XXXXXXXXX" }) }}
+    {{ formField("client-account", "account", "Расчётный счёт", { required: true, numeric: true, placeholder: "XXXXXXXXXXXXXXXXXXXX" }) }}
+  </div>
+  <div class="client-form__row">
+    {{ formField("client-correspondent", "correspondent", "Корр. счёт", { required: true, numeric: true, placeholder: "XXXXXXXXXXXXXXXXXXXX" }) }}
+    {{ formField("client-bic", "bic", "БИК", { required: true, numeric: true, placeholder: "XXXXXXXXX" }) }}
+  </div>
+  {{ formField("client-bank", "bank", "Наименование банка и регион", { required: true, placeholder: "Банк, Москва" }) }}
+</div>
+
+<div class="client-form__group">
+  <h3 class="client-form__subtitle">Контакты и руководитель</h3>
+  <div class="client-form__row">
+    {{ formField("client-email", "email", "Электронная почта", { required: true, type: "email", placeholder: "example@example.ru" }) }}
+    {{ formField("client-phone", "phone", "Телефон", { required: true, phone: true, type: "tel", placeholder: "+7 (___) ___-__-__" }) }}
+  </div>
+  {{ formField("client-director", "director", "Генеральный директор юрлица/ИП (ФИО полностью по паспорту)", {
+    required: true, placeholder: "ФИО", value: "ИВАНОВ ИВАН ИВАНОВИЧ" if checked
+  }) }}
+  {{ formField("client-director-inn", "director-inn", "ИНН генерального директора (физлицо)", {
+    required: true, numeric: true, placeholder: "XXXXXXXXXXXX"
+  }) }}
+</div>
+
+<div class="client-form__group client-form__group--delivery">
+  <h3 class="client-form__subtitle">Способ получения продукции</h3>
+  <div class="client-form__delivery">
+    {{ formCheck("client-pickup", "pickup", "Самовывоз продукции") }}
+    {{ formCheck("client-delivery", "delivery", "Доставка продукции", { checked: true }) }}
+  </div>
+</div>

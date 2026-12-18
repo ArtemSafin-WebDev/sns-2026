@@ -1,21 +1,37 @@
 {% from "components/form-field.njk" import fieldError %}
 {% from "components/ui.njk" import icon %}
 
-{% macro fileUpload(id, name, types) %}
-  <div class="file-upload" data-field data-file-upload>
+{% macro fileUpload(id, name, types, options = {}) %}
+  {% set document = options.label %}
+  <div class="file-upload{% if document %} file-upload--document{% endif %}" data-field data-file-upload
+    {% if document %}data-file-drop{% endif %}>
+    {% if document %}
+      {{ icon("file", "file-upload__document file-upload__document--desktop") }}
+      {{ icon("file-mobile", "file-upload__document file-upload__document--mobile") }}
+      {{ icon("file-ready", "file-upload__document file-upload__document--ready file-upload__document--desktop") }}
+      {{ icon("file-ready-mobile", "file-upload__document file-upload__document--ready file-upload__document--mobile") }}
+      <span class="file-upload__title" id="{{ id }}-hint">{{ document }}</span>
+    {% endif %}
     <div class="file-upload__controls">
       <label class="file-upload__picker" for="{{ id }}">
         <input class="file-upload__input" type="file" id="{{ id }}" name="{{ name }}" accept="{{ types | join(',') }}"
           aria-describedby="{{ id }}-hint" data-field-control>
-        {{ icon("attachment", "file-upload__icon file-upload__icon--desktop") }}
-        {{ icon("attachment-mobile", "file-upload__icon file-upload__icon--mobile") }}
-        <span>Прикрепить файл</span>
+        {{ icon("plus" if document else "attachment", "file-upload__icon file-upload__icon--desktop") }}
+        {{ icon("plus-mobile" if document else "attachment-mobile", "file-upload__icon file-upload__icon--mobile") }}
+        <span>{{ "Прикрепить" if document else "Прикрепить файл" }}</span>
       </label>
-      <p class="file-upload__hint" id="{{ id }}-hint">{{ types | join(", ") }}</p>
+      {% if not document %}
+        <p class="file-upload__hint" id="{{ id }}-hint">{{ types | join(", ") }}</p>
+      {% endif %}
     </div>
-    <div class="file-upload__selection" data-file-selection hidden>
-      <span class="file-upload__name" data-file-name role="status"></span>
-      <button class="file-upload__remove" type="button" aria-label="Удалить файл" data-file-remove>{{ icon("dialog-close") }}</button>
+    {% if options.file %}
+      <input type="checkbox" hidden name="remove[]" value="{{ name }}" data-file-saved="{{ options.file }}">
+    {% endif %}
+    <div class="file-upload__selection" data-file-selection{% if not options.file %} hidden{% endif %}>
+      <span class="file-upload__name" data-file-name role="status">{{ options.file }}</span>
+      <button class="file-upload__remove" type="button" aria-label="Удалить файл" aria-describedby="{{ id }}-hint" data-file-remove>
+        {{ icon("file-remove" if document else "dialog-close") }}
+      </button>
     </div>
     {{ fieldError(id) }}
   </div>

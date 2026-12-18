@@ -1,0 +1,10 @@
+{% from "components/modal.njk" import modal %}
+
+{% call modal("contract-received", "client-received", true, false, state == "received") %}
+  <span class="client-received__badge">
+    {{ icon("result-check", "client-received__desktop") }}
+    {{ icon("contract-check-mobile", "client-received__mobile") }}
+  </span>
+  <h2 class="client-received__title" id="contract-received-title" tabindex="-1" autofocus>Договор получен</h2>
+  <p class="client-received__description" id="contract-received-description">Мы получили направленный вами договор. В течение 3 рабочих дней вас посетит наш представитель для заключения договора и согласования объёмов и сроков поставок.</p>
+{% endcall %}

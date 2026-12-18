@@ -117,3 +117,21 @@
     }
   }
 }
+
+.page-intro--client {
+  --page-intro-title-color: var(--ink);
+  --page-intro-description-top: 2rem;
+  --page-intro-space: 8rem;
+
+  .page-intro__title-accent { display: inline; }
+  .page-intro__description { max-width: 44rem; }
+  .breadcrumbs {
+    --breadcrumbs-link: var(--muted);
+    --breadcrumbs-current: var(--ink);
+  }
+
+  @include mobile {
+    --page-intro-description-top: 1.2rem;
+    --page-intro-space: 3rem;
+  }
+}

@@ -1,0 +1,16 @@
+<nav class="client-progress" aria-label="Шаги оформления договора">
+  <p class="client-progress__current"><span>Шаг {{ step }} из {{ steps | length }}</span> {{ current.label }}</p>
+  <ol class="client-progress__steps">
+    {% for item in steps %}
+      <li class="client-progress__step{% if loop.index < step %} client-progress__step--done{% endif %}"
+        {% if loop.index == step %}aria-current="step"{% endif %}>
+        <a class="client-progress__link" href="{{ item.url }}#application">
+          <span class="client-progress__number" aria-hidden="true">
+            {% if loop.index < step %}{{ icon("step-check") }}{% else %}{{ loop.index }}{% endif %}
+          </span>
+          <span class="client-progress__label">{{ item.label }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ol>
+</nav>

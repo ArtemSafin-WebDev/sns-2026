@@ -1,0 +1,57 @@
+{% extends "layouts/base.njk" %}
+{% set isClient = true %}
+{% set steps = [
+  {
+    label: "Локация", url: "city-1.html", template: "location",
+    description: "Вас приветствует Группа компаний «СНС» — один из ведущих игроков российского FMCG-рынка. Пройдите простую процедуру идентификации, чтобы начать с нами сотрудничество."
+  },
+  {
+    label: "Реквизиты", url: "contract-inn-checked.html", template: "details",
+    description: "Проверьте данные из ЕГРЮЛ и дополните банковские реквизиты — они войдут в договор."
+  },
+  { label: "Продукция", url: "production.html", template: "products" },
+  {
+    label: "Документы", url: "documents.html", template: "documents",
+    description: "Прикрепите копии документов — они нужны для заключения договора."
+  },
+  {
+    label: "Договор", url: "actions.html", template: "agreement",
+    description: "После отправки договора в течение 3 рабочих дней вас посетит наш представитель для заключения договора и согласования объёмов и сроков поставок."
+  }
+] %}
+{% set current = steps[step - 1] %}
+{% set title = current.label + " — Стать клиентом — Группа компаний «СНС»" %}
+{% set agreementReady = state == "ready" or state == "received" %}
+
+{% block content %}
+  {% from "components/page-intro.njk" import pageIntro with context %}
+  {% from "components/form-field.njk" import formField, formCheck %}
+  {% from "client/components.njk" import heading, notice, choice, addButton %}
+  {{ pageIntro("client", "Стать", "Пройдите простую процедуру идентификации, чтобы начать с нами сотрудничество", {
+    titleSuffix: "клиентом",
+    image: { src: "client/intro.webp", mobileSrc: "client/intro-mobile.webp", width: 600, height: 340, alt: "", fetchPriority: "high" }
+  }) }}
+
+  <section class="client container" aria-labelledby="step-title" id="application">
+    <form class="client-form" method="post" {% if step == 4 %}enctype="multipart/form-data"{% endif %} aria-labelledby="step-title">
+      {# Пока нет обработчика, Enter в поле города не должен отправлять форму. #}
+      {% if step == 1 %}<button type="submit" disabled hidden></button>{% endif %}
+      {% include "client/progress.njk" %}
+      {% include "client/" + current.template + ".njk" %}
+      <div class="client-form__actions{% if step == 5 %} client-form__actions--agreement{% endif %}">
+        {% if step > 1 %}
+          <a class="client-button" href="{{ steps[step - 2].url }}#application">Назад</a>
+        {% endif %}
+        {% if step < 5 %}
+          {{ pill("Далее", steps[step].url + "#application", "green") }}
+        {% else %}
+          {{ pill("Отправить договор на оформление", "", "green", {
+            disabled: not agreementReady, open: "contract-received" if agreementReady
+          }) }}
+        {% endif %}
+      </div>
+    </form>
+    {% include "client/aside.njk" %}
+  </section>
+  {% if agreementReady %}{% include "client/received.njk" %}{% endif %}
+{% endblock %}

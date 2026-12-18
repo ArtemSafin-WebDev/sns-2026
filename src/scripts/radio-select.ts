@@ -1,24 +1,37 @@
 export class RadioSelect {
-  private readonly trigger: HTMLButtonElement;
-  private readonly label: HTMLElement;
+  private readonly trigger: HTMLElement;
+  private readonly label: HTMLElement | null;
   private readonly options: HTMLElement;
-  private readonly radios: HTMLInputElement[];
   private readonly nativePopover: boolean;
   private listeners?: AbortController;
 
   constructor(private readonly root: HTMLElement) {
-    this.trigger = root.querySelector<HTMLButtonElement>('[data-select-trigger]')!;
-    this.label = root.querySelector<HTMLElement>('[data-select-value]')!;
+    this.trigger = root.querySelector<HTMLElement>('[data-select-trigger]')!;
+    this.label = root.querySelector('[data-select-value]');
     this.options = root.querySelector<HTMLElement>('[data-select-options]')!;
-    this.radios = Array.from(this.options.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
-    this.nativePopover = typeof this.options.showPopover === 'function';
+    const editable = this.trigger instanceof HTMLInputElement;
+    this.nativePopover = !editable && typeof this.options.showPopover === 'function';
     if (this.nativePopover) this.options.setAttribute('popover', 'manual');
 
-    this.trigger.addEventListener('click', () => {
-      if (this.listeners) this.close();
-      else this.open();
-    });
+    if (editable) {
+      this.trigger.addEventListener('click', () => this.open());
+      this.trigger.addEventListener('input', () => {
+        const selected = this.selected;
+        if (selected) selected.checked = false;
+        this.open();
+      });
+    } else {
+      this.trigger.addEventListener('click', () => {
+        if (this.listeners) this.close();
+        else this.open();
+      });
+    }
     this.trigger.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && this.listeners) {
+        event.preventDefault();
+        this.close();
+        return;
+      }
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
       event.preventDefault();
       this.open(event.key === 'ArrowUp' ? this.radios.at(-1) : this.radios[0]);
@@ -34,23 +47,39 @@ export class RadioSelect {
       if (event.relatedTarget instanceof Node && !root.contains(event.relatedTarget)) this.close();
     });
     root.closest('dialog')?.addEventListener('close', () => this.close());
-    this.trigger.form?.addEventListener('reset', () => {
+    this.trigger.closest('form')?.addEventListener('reset', () => {
       this.close();
       queueMicrotask(this.updateValue);
     });
     this.updateValue();
   }
 
+  private get radios() {
+    return Array.from(this.options.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+  }
+
   private get selected() {
-    return this.radios.find(radio => radio.checked);
+    return this.options.querySelector<HTMLInputElement>('input[type="radio"]:checked');
   }
 
   private readonly updateValue = () => {
-    this.label.textContent = this.selected?.labels?.[0]?.textContent?.trim() || this.label.dataset.placeholder!;
+    const text = this.selected?.labels?.[0]?.textContent?.trim();
+    if (this.trigger instanceof HTMLInputElement) {
+      if (text) this.trigger.value = text;
+    } else if (this.label) {
+      this.label.textContent = text || this.label.dataset.placeholder!;
+    }
   };
 
-  private open(initial = this.radios[0]) {
-    if (this.listeners) return;
+  private open(initial?: HTMLInputElement) {
+    if (this.trigger.matches(':placeholder-shown') || !this.radios.length) {
+      this.close();
+      return;
+    }
+    if (this.listeners) {
+      if (initial) (this.selected ?? initial).focus();
+      return;
+    }
     this.listeners = new AbortController();
     const { signal } = this.listeners;
     this.options.hidden = false;
@@ -65,9 +94,11 @@ export class RadioSelect {
     }
 
     this.trigger.setAttribute('aria-expanded', 'true');
-    const focused = this.selected ?? initial;
-    focused?.focus({ preventScroll: true });
-    if (this.options.scrollHeight > this.options.clientHeight) focused?.scrollIntoView({ block: 'nearest' });
+    if (initial || this.trigger instanceof HTMLButtonElement) {
+      const focused = this.selected ?? initial ?? this.radios[0];
+      focused?.focus({ preventScroll: true });
+      if (this.options.scrollHeight > this.options.clientHeight) focused?.scrollIntoView({ block: 'nearest' });
+    }
 
     document.addEventListener('pointerdown', event => {
       if (event.target instanceof Node && !this.root.contains(event.target)) this.close();
@@ -97,8 +128,9 @@ export class RadioSelect {
     const direction = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
     if (direction === undefined) return;
     event.preventDefault();
-    const index = this.radios.indexOf(event.target);
-    const next = this.radios[(index + direction + this.radios.length) % this.radios.length];
+    const radios = this.radios;
+    const index = radios.indexOf(event.target);
+    const next = radios[(index + direction + radios.length) % radios.length];
     next.focus();
     if (next.checked) return;
     next.checked = true;

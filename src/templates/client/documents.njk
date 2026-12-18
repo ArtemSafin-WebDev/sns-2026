@@ -1,0 +1,15 @@
+{% from "components/file-upload.njk" import fileUpload %}
+
+{{ heading("Прикрепите документы", "Формат прикрепляемых файлов .pdf / .jpeg") }}
+
+<div class="client-form__documents">
+  {% for name, label, file in [
+    ["director", "Копия паспорта генерального директора юрлица/ИП", "pasport_direktor.pdf"],
+    ["founder", "Копия паспорта учредителя (если не совпадает с генеральным директором/ИП)", "pasport_uchreditel.jpeg"],
+    ["authority", "Доверенность представителя покупателя на право подписи договоров (если договор подписывает доверенное лицо)", ""],
+    ["representative", "Копия паспортных данных доверенного лица, подписывающего договор (если договор подписывает доверенное лицо)", ""],
+    ["entrepreneur", "Копия паспорта ИП (если клиент зарегистрирован в качестве индивидуального предпринимателя)", ""]
+  ] %}
+    {{ fileUpload("document-" + name, name, [".pdf", ".jpeg", ".jpg"], { label: label, file: file }) }}
+  {% endfor %}
+</div>

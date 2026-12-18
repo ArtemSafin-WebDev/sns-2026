@@ -7,7 +7,7 @@
   <{{ tag }} class="pill pill--{{ modifier }}{% if options.classes %} {{ options.classes }}{% endif %}"
     {% if href %}href="{{ href }}"{% elif options.close %}type="button" data-modal-close
     {% elif options.open %}type="button" data-modal-open="{{ options.open }}" aria-haspopup="dialog" aria-controls="{{ options.open }}"
-    {% else %}type="submit"{% endif %}>
+    {% else %}type="submit"{% endif %}{% if options.disabled %} disabled{% endif %}>
     {{ text }}
     {% if options.arrows %}
       <span class="pill__arrow">
@@ -15,7 +15,7 @@
         {{ icon("result-arrow-green", "pill__arrow-green") }}
       </span>
     {% elif modifier == "green" or modifier == "white-accent" or modifier == "ghost" %}
-      <span class="pill__arrow">{{ icon("arrow-plain" if modifier == "green" else "join-arrow") }}</span>
+      <span class="pill__arrow">{{ icon(options.arrow or ("arrow-plain" if modifier == "green" else "join-arrow")) }}</span>
     {% else %}
       {{ icon("arrow", "pill__arrow") }}
     {% endif %}
@@ -24,7 +24,7 @@
 
 {% macro actions(classes) %}
   <div class="actions {{ classes }}">
-    {{ pill("Стать клиентом", "https://sns.ru/clients/") }}
+    {{ pill("Стать клиентом", clientUrl) }}
     {{ pill("Хочу в команду", teamUrl, "white") }}
   </div>
 {% endmacro %}

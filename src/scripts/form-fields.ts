@@ -8,18 +8,7 @@ export function initFormFields() {
   document.querySelectorAll<HTMLElement>('[data-radio-select]').forEach(root => new RadioSelect(root));
   document.querySelectorAll<HTMLElement>('[data-file-upload]').forEach(root => new FileUpload(root));
 
-  for (const input of document.querySelectorAll<HTMLInputElement>('[data-mask="ru-phone"]')) {
-    const mask = IMask(input, {
-      mask: '+{7} (000) 000-00-00',
-      prepare(value, masked) {
-        if (masked.unmaskedValue) return value;
-        const digits = value.replace(/\D/g, '');
-        if (digits.length === 10 && !value.trimStart().startsWith('+')) return `7${digits}`;
-        return value.replace(/^\s*8/, '7');
-      },
-    });
-    input.form?.addEventListener('reset', () => queueMicrotask(() => mask.updateValue()));
-  }
+  initFieldMasks(document);
 
   for (const counter of document.querySelectorAll<HTMLElement>('[data-field-counter]')) {
     const input = counter.closest('[data-field]')!.querySelector<HTMLTextAreaElement>('textarea')!;
@@ -35,6 +24,33 @@ export function initFormFields() {
     form.addEventListener('submit', event => {
       if (!validation.validate()) event.preventDefault();
     }, { capture: true });
+  }
+}
+
+function maskDigits(input: HTMLInputElement) {
+  // При вставке браузер применяет maxlength до удаления пробелов и разделителей.
+  const limit = input.maxLength;
+  if (limit < 0) return IMask(input, { mask: /^\d*$/ });
+  input.removeAttribute('maxlength');
+  return IMask(input, { mask: '0'.repeat(limit) });
+}
+
+function maskPhone(input: HTMLInputElement) {
+  return IMask(input, {
+    mask: '+{7} (000) 000-00-00',
+    prepare(value, masked) {
+      if (masked.unmaskedValue) return value;
+      const digits = value.replace(/\D/g, '');
+      if (digits.length === 10 && !value.trimStart().startsWith('+')) return `7${digits}`;
+      return value.replace(/^\s*8/, '7');
+    },
+  });
+}
+
+export function initFieldMasks(root: ParentNode) {
+  for (const input of root.querySelectorAll<HTMLInputElement>('[data-mask="digits"], [data-mask="ru-phone"]')) {
+    const mask = input.dataset.mask === 'digits' ? maskDigits(input) : maskPhone(input);
+    input.form?.addEventListener('reset', () => queueMicrotask(() => mask.updateValue()));
   }
 }
 

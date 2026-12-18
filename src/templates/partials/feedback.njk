@@ -1,4 +1,4 @@
-{% from "components/form-field.njk" import formField, fieldError %}
+{% from "components/form-field.njk" import formField, formCheck %}
 {% from "components/radio-select.njk" import radioSelect %}
 {% from "components/file-upload.njk" import fileUpload %}
 {% from "components/modal.njk" import modal %}
@@ -34,16 +34,11 @@
       </div>
       {{ formField("feedback-message", "message", "Обращение", { placeholder: "Текст обращения", multiline: true, maxLength: 500, required: true }) }}
       {{ fileUpload("feedback-file", "attachment", [".jpg", ".pdf", ".mov", ".doc", ".docx"]) }}
-      <div class="form-check" data-field>
-        <div class="form-check__row">
-          <input class="form-check__control" type="checkbox" id="feedback-consent" name="consent" value="yes"
-            data-field-control data-required-message="Подтвердите согласие на обработку персональных данных." required>
-          <label class="form-check__label" for="feedback-consent">
-            Я даю согласие на обработку персональных данных и соглашаюсь с <a href="{{ privacyPolicyUrl }}">Политикой конфиденциальности</a>
-          </label>
-        </div>
-        {{ fieldError("feedback-consent") }}
-      </div>
+      {% call formCheck("feedback-consent", "consent", "Я даю согласие на обработку персональных данных и соглашаюсь с", {
+        value: "yes", required: true, requiredMessage: "Подтвердите согласие на обработку персональных данных."
+      }) %}
+        <a href="{{ privacyPolicyUrl }}">Политикой конфиденциальности</a>
+      {% endcall %}
       <div class="feedback__actions">
         {{ pill("Отправить обращение", "", "green", { classes: "feedback__submit" }) }}
         <p class="feedback__required">* — обязательные поля</p>

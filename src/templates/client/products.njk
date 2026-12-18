@@ -1,0 +1,76 @@
+{{ heading("Закупаемая продукция", "Выберите категории и укажите данные для работы с маркированным товаром") }}
+
+{% set warnings = state == "warnings" %}
+<div class="client-form__group client-form__group--categories" role="group" aria-labelledby="categories">
+  <h3 class="client-form__subtitle" id="categories">Категории продукции</h3>
+  <div class="client-form__choices">
+    {{ choice("products[]", "all", "Вся продукция", true, "checkbox") }}
+    {{ choice("products[]", "tobacco", "Табачная и никотиносодержащая продукция, устройства для нагревания табака glo™", false, "checkbox") }}
+    {{ choice("products[]", "drinks", "Напитки", false, "checkbox") }}
+    {{ choice("products[]", "lighters", "Зажигалки", false, "checkbox") }}
+  </div>
+</div>
+
+{% for name, question, yes in [
+  ["identifier", "Идентификатор GUID покупателя*", "Есть"],
+  ["edo", "Я подключён к ЭДО**", "Да"],
+  ["sign", "Я зарегистрирован в системе «Честный знак»***", "Да"]
+] %}
+  {% set positive = not warnings or name == "sign" %}
+  <div class="client-question" role="group" aria-labelledby="{{ name }}-question">
+    <h3 class="client-question__title" id="{{ name }}-question">{{ question }}</h3>
+    <div class="client-form__choices">
+      {{ choice(name, "1", yes, positive, controls = name + "-yes") }}
+      {{ choice(name, "2", "Нет", not positive, controls = name + "-no" if name != "sign") }}
+    </div>
+    <div id="{{ name }}-yes"{% if not positive %} hidden{% endif %}>
+      {% if name == "identifier" %}
+        {{ formField("guid", "guid", "Идентификатор GUID", { placeholder: "Введите идентификатор" }) }}
+      {% elif name == "edo" %}
+        {{ formField("edo-operator", "edo-operator", "Оператор ЭДО", { placeholder: "Введите наименование оператора ЭДО" }) }}
+      {% elif warnings %}
+        {{ notice("error", 'Ваша организация не найдена среди зарегистрированных в системе «Честный знак». Для дальнейшего оформления сотрудничества требуется регистрация — информация о подключении на сайте', 'честныйзнак.рф') }}
+      {% else %}
+        <button class="client-button" type="button" name="check-sign">Проверить</button>
+      {% endif %}
+    </div>
+    {% if name != "sign" %}
+      <div id="{{ name }}-no"{% if positive %} hidden{% endif %}>
+        {% if name == "identifier" %}
+          {{ notice("error", "Для дальнейшего оформления сотрудничества требуется GUID покупателя") }}
+        {% else %}
+          {{ notice("info", 'С информацией о подключении к ЭДО вы можете ознакомиться на сайте', 'edo.sns.ru') }}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endfor %}
+
+{% if not warnings %}
+  <div class="client-form__group">
+    <h3 class="client-form__subtitle">Адреса торговых точек</h3>
+    <div id="store-address">
+      {{ formField("store-address-1", "address[]", "Адрес торговой точки", {
+        number: 1,
+        required: true, value: "Россия, 123112, г. Москва, Пресненская набережная, д. 6, стр. 2, 33 этаж"
+      }) }}
+    </div>
+    {{ addButton("#store-address", "Добавить адрес следующей ТТ") }}
+  </div>
+
+  {% for prefix, task in [["person", "на приёмку продукции"], ["trusted", "для проведения сверок"]] %}
+    <div class="client-form__group">
+      <h3 class="client-form__subtitle">Уполномоченное лицо {{ task }}</h3>
+      <div class="client-form__group" id="{{ prefix }}">
+        {{ formField(prefix + "-name", prefix + "-name[]", "ФИО", { required: true, placeholder: "Фамилия Имя Отчество" }) }}
+        <div class="client-form__row">
+          {{ formField(prefix + "-role", prefix + "-role[]", "Должность", { required: true, placeholder: "Должность" }) }}
+          {{ formField(prefix + "-phone", prefix + "-phone[]", "Контактный телефон", {
+            required: true, type: "tel", phone: true, placeholder: "+7 (___) ___-__-__"
+          }) }}
+        </div>
+      </div>
+      {{ addButton("#" + prefix, "Добавить ещё одно уполномоченное лицо") }}
+    </div>
+  {% endfor %}
+{% endif %}

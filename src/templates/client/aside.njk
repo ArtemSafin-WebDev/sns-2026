@@ -1,0 +1,18 @@
+<aside class="client-help" aria-label="Информация о шаге">
+  <p class="client-help__step">Шаг {{ step }} из {{ steps | length }}</p>
+  {% if step == 3 %}
+    {% for note in [
+      "* GUID, или глобальный уникальный идентификатор, — код, идентифицирующий организацию или её место осуществления деятельности. GUID присваивается посредством одного из официальных операторов на выбор организации (например, система «Контур.Меркурий» и др.).",
+      "** ЭДО, электронный документооборот, — система обмена электронной документацией.",
+      "*** «Честный знак» — национальная система маркировки и прослеживания товаров."
+    ] %}
+      <p class="client-help__note">{{ note }}</p>
+    {% endfor %}
+  {% else %}
+    <p class="client-help__description">{{ current.description }}</p>
+  {% endif %}
+  <div class="client-help__contacts">
+    <h3 class="client-help__title">Остались вопросы?</h3>
+    <p><a href="mailto:partner@sns.ru">partner@sns.ru</a> · <a href="tel:88007071992">8 800 707 1992</a></p>
+  </div>
+</aside>
