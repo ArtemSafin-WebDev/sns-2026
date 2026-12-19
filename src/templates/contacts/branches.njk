@@ -15,7 +15,6 @@
       <div class="branch-map__canvas" role="region" aria-label="Расположение филиалов на карте" data-map-canvas data-lenis-prevent-touch></div>
       <p class="branch-map__status" data-map-status>Открыть карту можно по адресу филиала</p>
       {% include "components/map-zoom.njk" %}
-      {% include "contacts/map-icons.njk" %}
       <template data-map-marker>
         <div class="branch-pin" role="img">
           {{ icon("branch-pin", "branch-pin__desktop") }}

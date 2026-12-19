@@ -1,10 +1,16 @@
 @use 'tokens' as *;
 
-.vacancies-page {
-  background: #f3f3f4;
+.vacancies-page,
+.vacancy-detail-page {
   --job-text: #333338;
 
-  .site-header__inner::before, .page-intro__panel { background: var(--white); }
+  .site-header__inner::before { background: var(--white); }
+}
+
+.vacancies-page {
+  background: #f3f3f4;
+
+  .page-intro__panel { background: var(--white); }
   .page-intro { --page-intro-space: 8rem; }
 
   @include mobile {

@@ -1,0 +1,10 @@
+{% from "components/vacancy-card.njk" import vacancyCard %}
+
+<section class="vacancy-related container" aria-labelledby="vacancy-related-title">
+  <h2 class="vacancy-related__title" id="vacancy-related-title">Другие вакансии</h2>
+  <ul class="vacancy-related__list" role="list">
+    {% for category, title, city, href in vacancy.related %}
+      <li>{{ vacancyCard(category, title, city, href or vacancyArchiveUrl, "related") }}</li>
+    {% endfor %}
+  </ul>
+</section>

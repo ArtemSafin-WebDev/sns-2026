@@ -1,0 +1,12 @@
+<section class="vacancy-intro container" aria-labelledby="vacancy-title">
+  <div class="vacancy-intro__panel">
+    {{ breadcrumbs("Вакансии", [["Команда и карьера", teamUrl]]) }}
+    <div class="vacancy-intro__content">
+      <div>
+        <h1 class="vacancy-intro__title" id="vacancy-title">{{ vacancy.title }}</h1>
+        <p class="vacancy-intro__meta">{{ vacancy.category }} · {{ vacancy.city }}</p>
+      </div>
+      {{ pill("Откликнуться", "#vacancy-application", "green") }}
+    </div>
+  </div>
+</section>

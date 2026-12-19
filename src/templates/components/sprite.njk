@@ -154,6 +154,9 @@
 <path d="M8.16667 19.8333L19.8333 8.16667M19.8333 17.5V8.16667H10.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
 </g>
 </symbol>
+  <symbol id="icon-vacancy-file" viewBox="0 0 22 22" fill="none">
+    <path d="M16.5 6.41667L12.8333 2.75H6.41667C5.86667 2.75 5.5 3.11667 5.5 3.66667V18.3333C5.5 18.8833 5.86667 19.25 6.41667 19.25H15.5833C16.1333 19.25 16.5 18.8833 16.5 18.3333V6.41667ZM12.8333 2.75V6.41667H16.5" stroke-linecap="round" stroke-linejoin="round" stroke="#00A478"/>
+  </symbol>
   <symbol id="icon-field-chevron" viewBox="0 0 24 24">
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
@@ -224,7 +227,6 @@
 </g>
 </svg>
   </symbol>
-{% if isClient %}
   <symbol id="icon-notice-check" viewBox="0 0 20 20">
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
@@ -309,6 +311,9 @@
 </g>
 </svg>
   </symbol>
+  <symbol id="icon-file-remove" viewBox="0 0 20 20" fill="none">
+    <path d="M5 5L10 10M10 10L15 15M10 10L15 5M10 10L5 15" stroke-linecap="round" stroke-linejoin="round" stroke="#78747A"/>
+  </symbol>
   <symbol id="icon-file-empty" viewBox="0 0 24 24">
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
@@ -320,13 +325,6 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g>
 <path d="M12 4V15M17 10L12 15L7 10M5 20H19" stroke-linecap="round" stroke-linejoin="round" stroke="#565259"/>
-</g>
-</svg>
-  </symbol>
-  <symbol id="icon-file-remove" viewBox="0 0 20 20">
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g>
-<path d="M5 5L10 10M10 10L15 15M10 10L15 5M10 10L5 15" stroke-linecap="round" stroke-linejoin="round" stroke="#78747A"/>
 </g>
 </svg>
   </symbol>
@@ -344,5 +342,12 @@
 </g>
 </svg>
   </symbol>
-{% endif %}
+  <symbol id="icon-branch-zoom-in" viewBox="0 0 18 18" fill="none">
+    <path d="M9 3.75V9M9 9V14.25M9 9H3.75M9 9H14.25" stroke-linecap="round" stroke-linejoin="round" stroke="#565259"/>
+  </symbol>
+  <symbol id="icon-branch-zoom-out" viewBox="0 0 18 18" fill="none">
+    <path d="M3.75 9H14.25" stroke-linecap="round" stroke-linejoin="round" stroke="#565259"/>
+  </symbol>
+  {% include "contacts/map-icons.njk" %}
+  {% include "vacancies/icons.njk" %}
 </svg>

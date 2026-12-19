@@ -84,7 +84,14 @@
     gap: 1.2rem;
     text-align: start;
 
-    .icon { flex: none; width: 2.4rem; height: 2.4rem; }
+    .icon {
+      flex: none;
+      width: 2.4rem;
+      height: 2.4rem;
+      transition: transform var(--ease);
+    }
+
+    &[aria-expanded="true"] .icon { transform: rotate(180deg); }
     &[aria-expanded="true"]:not([aria-invalid="true"]) { border-color: var(--green); }
   }
 
@@ -237,6 +244,16 @@
   &__name { min-width: 0; overflow-wrap: anywhere; }
   &__remove .icon { width: 2rem; height: 2rem; }
 
+  &__files:not([hidden]) { display: grid; gap: .6rem; }
+  &__file {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .file-upload__name { flex: 1; }
+    .file-upload__remove { flex: none; }
+  }
+
   @include mobile {
     &__controls {
       flex-direction: column;
@@ -358,4 +375,36 @@
       .file-upload__document--ready.file-upload__document--mobile { display: block; }
     }
   }
+}
+
+.file-upload--framed {
+  &:has([data-file-selection][hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+    padding: 0;
+
+    .file-upload__document, .file-upload__title { display: none; }
+    .file-upload__controls { display: block; grid-area: 1 / 1; }
+    .file-upload__picker {
+      display: flex;
+      gap: 1rem;
+      padding: 1.6rem 2rem;
+      border: .1rem dashed var(--line);
+      border-radius: 2rem;
+      color: inherit;
+      font: 400 1.4rem/1.8rem var(--font-body);
+      letter-spacing: -.04em;
+
+      &:hover { border-color: var(--green); text-decoration: none; }
+      &:has([aria-invalid="true"]) { border-color: var(--field-error); }
+    }
+
+    .file-upload__icon { flex: none; width: 2.2rem; height: 2.2rem; }
+    .file-upload__hint { margin-left: .4rem; color: inherit; }
+    .form-error { grid-column: 1; }
+  }
+
+  &:has([data-file-selection]:not([hidden])) { border: .1rem solid var(--field-border); }
+  .file-upload__document--ready { width: 2.2rem; height: 2.2rem; }
+  .file-upload__remove { display: grid; place-items: center; align-self: center; width: 3.2rem; height: 3.2rem; }
 }

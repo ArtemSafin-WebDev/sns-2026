@@ -1,7 +1,10 @@
+{% from "vacancies/detail-data.njk" import vacancy %}
+
 {% set vacancyArchiveUrl = "https://sns.ru/team/vacancy/" %}
 {% set total = 112 %}
 
 {% set jobs = [
+  [vacancy.category, vacancy.title, vacancy.city, vacancy.href],
   ["Продажи", "Торговый представитель", "Новокузнецк"],
   ["Транспорт, логистика, ВЭД", "Водитель с торговым представителем", "Липецк"],
   ["Продажи", "Сменный торговый представитель без водителя", "Ростов-на-Дону"],

@@ -1,0 +1,13 @@
+{% extends "layouts/base.njk" %}
+{% from "vacancies/detail-data.njk" import vacancy %}
+{% set title = vacancy.title + " — Группа компаний «СНС»" %}
+
+{% block content %}
+  {% from "vacancies/data.njk" import cityOptions, vacancyArchiveUrl %}
+  {% include "vacancies/detail-intro.njk" %}
+  <div class="vacancy-detail container">
+    {% include "vacancies/detail-description.njk" %}
+    {% include "vacancies/detail-application.njk" %}
+  </div>
+  {% include "vacancies/detail-related.njk" %}
+{% endblock %}

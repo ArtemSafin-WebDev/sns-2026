@@ -32,7 +32,7 @@
       {% if jobs.length %}
         <ul class="job-catalog__list" role="list">
           {% for category, title, city, href in jobs %}
-            <li>{{ vacancyCard(category, title, city, href or vacancyArchiveUrl, true) }}</li>
+            <li>{{ vacancyCard(category, title, city, href or vacancyArchiveUrl, "row") }}</li>
           {% endfor %}
         </ul>
         {{ pagination(pages, 1, "Страницы вакансий") }}

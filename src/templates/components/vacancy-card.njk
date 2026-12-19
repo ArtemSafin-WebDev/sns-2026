@@ -1,12 +1,12 @@
 {% from "components/ui.njk" import icon %}
 
-{% macro vacancyCard(category, title, city, href, row = false) %}
-  <a class="vacancy-card{% if row %} vacancy-card--row{% endif %}" href="{{ href }}">
+{% macro vacancyCard(category, title, city, href, variant = "") %}
+  <a class="vacancy-card{% if variant %} vacancy-card--{{ variant }}{% endif %}" href="{{ href }}">
     <p class="vacancy-card__category">{{ category }}</p>
     <h3 class="vacancy-card__title">{{ title | safe }}</h3>
     <div class="vacancy-card__footer">
-      <p class="vacancy-card__city">{% if row %}{{ icon("vacancy-location") }}{% endif %}{{ city }}</p>
-      <span class="vacancy-card__arrow">{{ icon("result-arrow-light" if row else "arrow-plain") }}</span>
+      <p class="vacancy-card__city">{% if variant == "row" %}{{ icon("vacancy-location") }}{% endif %}{{ city }}</p>
+      <span class="vacancy-card__arrow">{{ icon("result-arrow-light" if variant else "arrow-plain") }}</span>
     </div>
   </a>
 {% endmacro %}

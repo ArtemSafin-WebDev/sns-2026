@@ -2,10 +2,17 @@ export class FileUpload {
   constructor(root: HTMLElement) {
     const input = root.querySelector<HTMLInputElement>('input[type="file"]')!;
     const selection = root.querySelector<HTMLElement>('[data-file-selection]')!;
+    if (input.multiple) {
+      const template = root.querySelector<HTMLTemplateElement>('[data-file-row]')!;
+      initMultipleFiles(input, selection, template);
+      return;
+    }
+
     const name = root.querySelector<HTMLElement>('[data-file-name]')!;
     const remove = root.querySelector<HTMLButtonElement>('[data-file-remove]')!;
     const saved = root.querySelector<HTMLInputElement>('[data-file-saved]');
     const drop = root.hasAttribute('data-file-drop');
+    const hidePicker = root.classList.contains('file-upload--document');
     const error = root.querySelector<HTMLElement>('[data-field-error]')!;
 
     function showError(message = '') {
@@ -15,18 +22,22 @@ export class FileUpload {
 
     function update() {
       const file = input.files?.[0];
+      const invalid = file && input.accept && !matchesAccept(file, input.accept);
       if (drop) {
         root.removeAttribute('data-dragging');
         showError();
-        if (file && !matchesAccept(file, input.accept)) {
+        if (invalid) {
           input.value = '';
           showError('Прикрепите файл в формате ' + input.accept.split(',').join(', ') + '.');
           return;
         }
       }
-      const filename = file?.name || (saved && !saved.checked ? saved.dataset.fileSaved : '');
+      const filename = (!hidePicker || !invalid ? file?.name : undefined) ||
+        (saved && !saved.checked ? saved.dataset.fileSaved : '');
+      const moveFocus = hidePicker && filename && document.activeElement === input;
       selection.hidden = !filename;
       name.textContent = filename ?? '';
+      if (moveFocus) remove.focus({ preventScroll: true });
     }
 
     if (drop) {
@@ -66,6 +77,46 @@ export class FileUpload {
     });
     update();
   }
+}
+
+function initMultipleFiles(input: HTMLInputElement, selection: HTMLElement, template: HTMLTemplateElement) {
+  let files = Array.from(input.files ?? []);
+
+  function syncFiles() {
+    const transfer = new DataTransfer();
+    for (const file of files) transfer.items.add(file);
+    input.files = transfer.files;
+    render();
+  }
+
+  function render() {
+    selection.hidden = files.length === 0;
+    selection.replaceChildren(...files.map((file, index) => {
+      const row = template.content.cloneNode(true) as DocumentFragment;
+      row.querySelector('[data-file-name]')!.textContent = file.name;
+      const remove = row.querySelector<HTMLButtonElement>('[data-file-remove]')!;
+      remove.setAttribute('aria-label', `Удалить файл ${file.name}`);
+      remove.addEventListener('click', () => {
+        files.splice(index, 1);
+        syncFiles();
+        selection.parentElement?.dispatchEvent(new Event('change', { bubbles: true }));
+        const remaining = selection.querySelectorAll<HTMLButtonElement>('[data-file-remove]');
+        const next = remaining[Math.min(index, remaining.length - 1)] ?? input;
+        next.focus();
+      });
+      return row;
+    }));
+  }
+
+  input.addEventListener('change', () => {
+    files.push(...Array.from(input.files ?? []));
+    syncFiles();
+  });
+  input.form?.addEventListener('reset', () => queueMicrotask(() => {
+    files = Array.from(input.files ?? []);
+    render();
+  }));
+  render();
 }
 
 export function matchesAccept(file: File, accept: string) {

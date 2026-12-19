@@ -1,0 +1,12 @@
+<div class="vacancy-detail__description">
+  {% for heading, items in vacancy.sections %}
+    <section class="vacancy-description" aria-labelledby="vacancy-section-{{ loop.index }}">
+      <h2 class="vacancy-description__title" id="vacancy-section-{{ loop.index }}">{{ heading }}</h2>
+      <ul class="vacancy-description__list" role="list">
+        {% for item in items %}
+          <li class="vacancy-description__item">{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>

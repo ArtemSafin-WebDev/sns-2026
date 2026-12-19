@@ -1,0 +1,22 @@
+{% from "components/form-field.njk" import formField, formCheck %}
+{% from "components/radio-select.njk" import radioSelect %}
+{% from "components/file-upload.njk" import fileUpload %}
+
+<section class="vacancy-application" id="vacancy-application" aria-labelledby="vacancy-application-title" tabindex="-1">
+  <h2 class="vacancy-application__title" id="vacancy-application-title">Отправить резюме</h2>
+  <form class="vacancy-application__form" id="vacancy-application-form" method="post" enctype="multipart/form-data"
+    {% if vacancyApplicationAction %}action="{{ vacancyApplicationAction }}"{% endif %} data-validate-form>
+    {{ formField("vacancy-name", "name", "ФИО", { placeholder: "ФИО", autocomplete: "name", required: true }) }}
+    {{ formField("vacancy-email", "email", "Электронный адрес", { type: "email", placeholder: "example@example.ru", autocomplete: "email", required: true }) }}
+    {{ formField("vacancy-phone", "phone", "Телефон", { type: "tel", placeholder: "+7 (___) ___-__-__", autocomplete: "tel", phone: true, required: true }) }}
+    {{ radioSelect("vacancy-city", "city", "Регион проживания", "Выберите город", cityOptions, true) }}
+    {{ fileUpload("vacancy-resume", "resume", [".jpg", ".pdf", ".mov", ".doc", ".docx"], {
+      label: "Резюме", prompt: "Прикрепите резюме", icon: "vacancy-file", framed: true, required: true, separator: " / "
+    }) }}
+    {% call formCheck("vacancy-consent", "consent", "", { required: true, requiredMessage: "Подтвердите согласие на обработку персональных данных." }) %}
+      Я даю согласие на обработку своих персональных данных и соглашаюсь с <a href="https://sns.ru/agreement/">Условиями использования</a>
+      и <a href="{{ privacyPolicyUrl }}">Политикой конфиденциальности</a>
+    {% endcall %}
+    {{ pill("Откликнуться", "", "green") }}
+  </form>
+</section>
