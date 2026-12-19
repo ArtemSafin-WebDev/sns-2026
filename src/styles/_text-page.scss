@@ -11,13 +11,7 @@
     background: var(--surface);
   }
 
-  .breadcrumbs {
-    --breadcrumbs-current: var(--ink);
-
-    margin-top: 0;
-
-    a:first-child { color: var(--muted); }
-  }
+  .breadcrumbs { margin-top: 0; }
 
   &__title {
     max-width: 100rem;

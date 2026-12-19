@@ -15,13 +15,17 @@
     <div class="file-upload__controls">
       <label class="file-upload__picker" for="{{ id }}">
         <input class="file-upload__input" type="file" id="{{ id }}" name="{{ name }}" accept="{{ types | join(',') }}"
-          aria-describedby="{{ id }}-hint" data-field-control>
-        {{ icon("plus" if document else "attachment", "file-upload__icon file-upload__icon--desktop") }}
-        {{ icon("plus-mobile" if document else "attachment-mobile", "file-upload__icon file-upload__icon--mobile") }}
-        <span>{{ "Прикрепить" if document else "Прикрепить файл" }}</span>
+          aria-describedby="{{ id }}-hint" data-field-control{% if options.required %} required{% endif %}>
+        {% if options.icon %}
+          {{ icon(options.icon, "file-upload__icon") }}
+        {% else %}
+          {{ icon("plus" if document else "attachment", "file-upload__icon file-upload__icon--desktop") }}
+          {{ icon("plus-mobile" if document else "attachment-mobile", "file-upload__icon file-upload__icon--mobile") }}
+        {% endif %}
+        <span>{{ options.prompt or ("Прикрепить" if document else "Прикрепить файл") }}{% if options.required %} *{% endif %}</span>
       </label>
       {% if not document %}
-        <p class="file-upload__hint" id="{{ id }}-hint">{{ types | join(", ") }}</p>
+        <p class="file-upload__hint" id="{{ id }}-hint">{{ types | join(options.separator or ", ") }}</p>
       {% endif %}
     </div>
     {% if options.file %}

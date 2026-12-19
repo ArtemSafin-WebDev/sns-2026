@@ -1,4 +1,6 @@
 {% set isHome = pagePath == "index.html" %}
+{% from "components/form-field.njk" import fieldError %}
+{% from "components/form-result.njk" import formResult %}
 {% from "contacts/details.njk" import headOfficeAddress, hotline, contactEmails %}
 <footer class="footer{% if isHome %} footer--home{% elif isInner %} footer--company{% endif %}" id="contacts">
   <div class="footer__inner container">
@@ -25,13 +27,15 @@
         {% endfor %}
       </dl>
       {{ actions("footer__actions actions--centered" if isHome else "footer__actions") }}
-      <form class="subscription" data-vacancy-subscription>
-        <label for="email">Подписаться на вакансии</label>
-        <div class="subscription__fields">
-          <input class="subscription__input" type="email" placeholder="Ваш email" id="email" autocomplete="email" required>
-          <button type="submit" aria-label="Подготовить письмо для подписки">{{ icon("send") }}</button>
+      <form class="subscription" id="vacancy-subscription-form" method="post"
+        {% if vacancySubscriptionAction %}action="{{ vacancySubscriptionAction }}"{% endif %} data-validate-form>
+        <label for="vacancy-subscription-email">Подписаться на вакансии</label>
+        <div class="subscription__fields" data-field>
+          <input class="subscription__input" type="email" placeholder="Ваш email" id="vacancy-subscription-email"
+            name="email" autocomplete="email" required data-field-control>
+          <button class="subscription__submit" type="submit" aria-label="Подписаться на вакансии">{{ icon("send") }}</button>
+          {{ fieldError("vacancy-subscription-email") }}
         </div>
-        <p class="subscription__status" role="status"></p>
       </form>
     </div>
     <div class="footer__bottom">
@@ -46,3 +50,10 @@
     </div>
   </div>
 </footer>
+
+{{ formResult("vacancy-subscription-success", "success", "Мы напишем вам, когда появятся новые вакансии.", {
+  title: "Вы подписались на вакансии", initial: vacancySubscriptionResult == "success"
+}) }}
+{{ formResult("vacancy-subscription-error", "error", "Не удалось оформить подписку. Попробуйте ещё раз.", {
+  initial: vacancySubscriptionResult == "error", returnFocus: "vacancy-subscription-email"
+}) }}

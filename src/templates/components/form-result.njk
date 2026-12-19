@@ -1,0 +1,20 @@
+{% from "components/modal.njk" import modal %}
+{% from "components/ui.njk" import icon, pill %}
+
+{% macro formResult(id, status, description, options = {}) %}
+  {% set success = status == "success" %}
+  {% set badgeIcon = "result-check" if success else "result-error" %}
+  {% call modal(id, "feedback-result feedback-result--" + status, true, false, options.initial, options.returnFocus) %}
+    <span class="feedback-result__badge">
+      {{ icon(badgeIcon, "feedback-result__icon feedback-result__icon--desktop") }}
+      {{ icon(badgeIcon + "-mobile", "feedback-result__icon feedback-result__icon--mobile") }}
+    </span>
+    <h2 class="feedback-result__title" id="{{ id }}-title" tabindex="-1" autofocus>
+      {% if success %}{{ options.title }}{% else %}Что-то пошло <span class="feedback-result__phrase">не так</span>{% endif %}
+    </h2>
+    <p class="feedback-result__description" id="{{ id }}-description">{{ description }}</p>
+    {{ pill("Закрыть" if success else "Попробовать снова", "", "dark" if success else "green", {
+      classes: "feedback-result__action", close: not options.retryModal, open: options.retryModal, arrows: true
+    }) }}
+  {% endcall %}
+{% endmacro %}

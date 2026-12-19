@@ -18,8 +18,9 @@
 {% set contactsUrl = "contacts.html" %}
 {% set isContacts = pagePath == contactsUrl %}
 {% set branchesUrl = contactsUrl + "#branches" %}
-{% set vacancyUrl = "https://sns.ru/team/vacancy/" %}
-{% set isInner = isClient or isAbout or isBusiness or isGfd or isTeam or isBenefits or isNews or isContacts or pagePath == newsDetailUrl or isTextPage %}
+{% set vacancyUrl = "vacancies.html" %}
+{% set isVacancies = pagePath == vacancyUrl %}
+{% set isInner = isClient or isAbout or isBusiness or isGfd or isTeam or isVacancies or isBenefits or isNews or isContacts or pagePath == newsDetailUrl or isTextPage %}
 {% from "components/ui.njk" import icon, pill, actions, breadcrumbs, logo, vk, socialLink, socialLinks with context %}
 <!doctype html>
 <html lang="ru">
@@ -31,7 +32,7 @@
     <link rel="stylesheet" href="{{ sourceUrl('styles/main.scss') }}">
     <script type="module" src="{{ sourceUrl('scripts/main.ts') }}"></script>
   </head>
-  <body id="top">
+  <body id="top"{% if isVacancies %} class="vacancies-page"{% endif %}>
     {% include "components/sprite.njk" %}
     {% include "partials/header.njk" %}
     <main>

@@ -1,0 +1,478 @@
+@use 'tokens' as *;
+
+.vacancies-page {
+  background: #f3f3f4;
+  --job-text: #333338;
+
+  .site-header__inner::before, .page-intro__panel { background: var(--white); }
+  .page-intro { --page-intro-space: 8rem; }
+
+  @include mobile {
+    .page-intro { --page-intro-space: 4.6rem; }
+  }
+}
+
+.job-catalog {
+  display: grid;
+  grid-template-columns: 33rem minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+  margin-bottom: 8rem;
+  padding-right: 2rem;
+  color: var(--job-text);
+
+  &__sidebar { padding-inline: 1rem; }
+  &__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-left: 1rem;
+  }
+  &__filters { display: none; }
+  &__count { font: 500 2rem/2.6rem var(--font-body); letter-spacing: -.02em; }
+  &__listing { margin-bottom: 4.6rem; }
+  &__list { display: grid; gap: 1rem; }
+  &__empty {
+    padding: 3rem;
+    background: var(--white);
+    border-radius: 2.4rem;
+    font-size: 1.6rem;
+  }
+
+  .pagination {
+    --page-size: 4.4rem;
+    margin-top: 3rem;
+
+    &__item {
+      background: var(--white);
+      &:hover { background: var(--field-border); }
+      &[aria-current] { background: var(--green); color: var(--white); }
+      &:focus-visible { outline-color: var(--green); }
+    }
+  }
+
+  @include mobile {
+    display: block;
+    margin-bottom: 4rem;
+    padding-right: var(--gutter);
+
+    &__sidebar { display: none; }
+    &__toolbar { flex-direction: column; align-items: stretch; gap: 1rem; padding: 0; }
+    &__filters {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: center;
+      height: 5.4rem;
+      border: .1rem solid var(--muted);
+      border-radius: 10rem;
+      font: 600 2rem/2.4rem var(--font-body);
+      letter-spacing: -.02em;
+
+      .icon { width: 2rem; height: 2rem; }
+    }
+    &__count { order: 1; font: inherit; letter-spacing: inherit; }
+    &__listing { margin-bottom: 2.4rem; }
+    .pagination { margin-top: 2.4rem; }
+  }
+}
+
+.job-view {
+  display: flex;
+  gap: .4rem;
+  padding: .4rem;
+  border-radius: 10rem;
+  background: #e3e3e5;
+
+  &__icon {
+    width: 1.2rem;
+    height: 1.2rem;
+
+    &--map { width: 1.4rem; height: 1.4rem; }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    padding: 1rem 2rem;
+    border-radius: inherit;
+    font: 500 1.4rem/1.8rem var(--font-body);
+    letter-spacing: normal;
+    transition: background var(--ease), color var(--ease);
+
+    &:hover { background: var(--white); }
+    &[aria-pressed='true'] { background: var(--green); color: var(--white); }
+
+    @include mobile { flex: 1; }
+  }
+}
+
+.job-filters {
+  color: var(--job-text);
+  font-size: 1.6rem;
+  line-height: 2rem;
+  letter-spacing: -.04em;
+
+  &__group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+
+    & + & { margin-top: 2.8rem; }
+  }
+  &__title {
+    margin-bottom: 1.2rem;
+    padding: 0;
+    font: 500 2rem/2.6rem var(--font-body);
+    letter-spacing: -.02em;
+  }
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-block: .7rem;
+    cursor: pointer;
+
+    input {
+      appearance: none;
+      flex: none;
+      width: 1.6rem;
+      height: 1.6rem;
+      margin: 0;
+      border: .15rem solid var(--line);
+      border-radius: 50%;
+      cursor: pointer;
+
+      &:checked { border-color: var(--green); background: var(--green); }
+    }
+
+    &:hover input { border-color: var(--green); }
+  }
+  &__count {
+    margin-left: auto;
+    color: var(--line);
+    font-size: 1.4rem;
+    line-height: 1.8rem;
+  }
+  &__cities {
+    display: flex;
+    flex-direction: column;
+  }
+  &__cities:not([open]) &__collapse,
+  &__cities[open] &__expand { display: none; }
+  &__more {
+    order: 1;
+    align-self: flex-start;
+    overflow-anchor: none;
+    padding-block: .8rem;
+    font: 600 1.2rem/1.5rem var(--font-body);
+    letter-spacing: -.02em;
+    text-decoration: underline;
+    &:hover { color: var(--green); }
+  }
+  &__actions {
+    display: flex;
+    gap: .8rem;
+    margin-top: 2.4rem;
+
+    button {
+      min-height: 4.8rem;
+      padding-inline: 1.6rem;
+      border-radius: 10rem;
+      font: 500 1.4rem/1.8rem var(--font-body);
+      letter-spacing: normal;
+    }
+  }
+  &__reset { background: var(--white); color: #3f3d42; }
+  &__apply { flex: 1; background: var(--green); color: var(--white); }
+
+  @include mobile {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+
+    &__body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 0 1.8rem 2rem; }
+    &__actions {
+      margin-top: 0;
+      padding: 1.2rem 1.6rem max(2rem, env(safe-area-inset-bottom));
+      border-top: .1rem solid #e6e6e6;
+
+      button { padding-inline: 2rem; }
+    }
+    &__reset { background: #f3f3f3; }
+  }
+}
+
+.vacancy-card--row {
+  display: grid;
+  grid-template-columns: minmax(0, 56rem) 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 1.2rem 5.6rem;
+  min-height: 13.2rem;
+  padding: 2.4rem 1rem 2.6rem 2.4rem;
+  background: var(--white);
+
+  .vacancy-card {
+    &__category {
+      justify-self: start;
+      padding: .6rem 1.2rem;
+      border: .1rem solid var(--field-border);
+      color: var(--ink);
+      background: transparent;
+    }
+    &__title {
+      margin: 0;
+      padding: 0;
+      font: 600 2.4rem/2.8rem var(--font-body);
+      letter-spacing: normal;
+    }
+    &__footer {
+      grid-area: 1 / 2 / 3;
+      align-self: stretch;
+      align-items: center;
+      margin-block: -2.4rem -2.6rem;
+    }
+    &__city {
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+      padding: 0;
+      font-size: 1.6rem;
+      line-height: 2rem;
+      color: inherit;
+
+      .icon { width: 1.8rem; height: 1.8rem; }
+    }
+    &__arrow { align-self: end; margin-bottom: 1rem; background: var(--green); }
+  }
+
+  @include mobile {
+    display: flex;
+    gap: 1rem;
+    min-height: 0;
+    padding: 1.6rem;
+
+    .vacancy-card {
+      &__title { font-size: 2rem; line-height: 2.4rem; letter-spacing: -.02em; }
+      &__footer { align-items: start; margin: 0; }
+      &__city {
+        font-size: 1.2rem;
+        line-height: 1.5rem;
+        .icon { display: none; }
+      }
+      &__arrow { margin: 0; }
+    }
+  }
+}
+
+.job-alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3rem;
+  background: var(--green);
+  color: var(--white);
+  border-radius: var(--radius);
+
+  &__title {
+    max-width: 52rem;
+    font: 500 3.6rem/1 var(--font-display);
+    letter-spacing: -.06em;
+  }
+  &__description { max-width: 46rem; margin-top: .8rem; font-size: 1.6rem; line-height: 2rem; }
+  &__actions { display: grid; justify-items: end; gap: 2.6rem; }
+  &__email {
+    margin-right: 2rem;
+    font: 600 1.2rem/1.5rem var(--font-body);
+    letter-spacing: -.02em;
+
+    &:hover { text-decoration: underline; }
+  }
+  :focus-visible { outline-color: var(--white); }
+
+  @include mobile {
+    display: grid;
+    gap: 1rem;
+    padding: 1.6rem;
+    border-radius: 2rem;
+
+    &__title { font-size: 2.4rem; }
+    &__description { margin-top: 1rem; font-size: 1.4rem; line-height: 1.8rem; }
+    &__actions { justify-items: start; gap: 1rem; }
+    .pill { letter-spacing: -.02em; }
+  }
+}
+
+.job-sheet {
+  padding: 0;
+  color: #3f3d42;
+
+  .modal__panel {
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 8rem);
+    padding: 0;
+    background: var(--white);
+  }
+  &__title {
+    padding: 2.6rem 1.6rem .8rem;
+    font: 500 2.4rem/4rem var(--font-display);
+    letter-spacing: normal;
+    outline: none;
+  }
+}
+
+.feedback--jobs {
+  --modal-width: 64rem;
+  --close-background: var(--white);
+  --modal-padding: 4rem;
+
+  .modal__panel { padding-top: 4rem; }
+  .modal__close { inset-block-start: 3.6rem; }
+  .feedback__header { margin-bottom: 1.6rem; }
+  .feedback__title { margin-bottom: 1.6rem; font-size: 3.6rem; }
+  .feedback__description { max-width: none; }
+  .feedback__fields { gap: 1.6rem; }
+  .feedback__submit { justify-self: start; }
+  .file-upload {
+    &__controls {
+      position: relative;
+      flex-direction: row;
+      gap: .8rem;
+      padding: 1.6rem 2rem;
+      border: .1rem dashed var(--line);
+      border-radius: 2rem;
+      cursor: pointer;
+    }
+    &__picker {
+      position: static;
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+
+      &::after { content: ''; position: absolute; inset: 0; }
+    }
+    &__icon { width: 2.2rem; height: 2.2rem; }
+    &__hint { color: inherit; }
+  }
+
+  @include mobile {
+    .modal__panel { padding-top: 3.8rem; }
+    .feedback__title { margin-right: 5rem; max-width: none; font-size: 3.2rem; margin-bottom: 1.4rem; }
+    .feedback__fields { gap: 1.4rem; }
+    .file-upload__hint { padding-left: 3rem; }
+  }
+}
+
+@include mobile {
+  .job-sheet, .feedback--jobs {
+    .modal__grab-area {
+      height: 7.4rem;
+
+      &::before {
+        content: '';
+        display: block;
+        width: 4rem;
+        height: .4rem;
+        margin: 1rem auto;
+        border-radius: .2rem;
+        background: #d9d9db;
+      }
+    }
+    .modal__close {
+      inset: 2.6rem 1.6rem auto auto;
+      width: 4rem;
+      height: 4rem;
+      padding: 0;
+      place-items: center;
+      background: var(--close-background, #f3f3f3);
+      border-radius: 50%;
+
+      &::before { content: none; }
+      .icon { display: block; }
+    }
+  }
+}
+
+.job-map {
+  margin-bottom: 3.4rem;
+
+  &__panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    height: 76rem;
+    border-radius: 2.4rem;
+    background: var(--white);
+  }
+  &__canvas, &__status { position: absolute; inset: 0; }
+  &__status:not([hidden]) { display: grid; place-items: center; padding: 2rem; text-align: center; }
+  &__hint {
+    margin-top: 1.4rem;
+    color: #737075;
+    font: 1.3rem/1.6rem var(--font-body);
+    letter-spacing: normal;
+    &--mobile { display: none; }
+  }
+
+  @include mobile {
+    margin-bottom: 2.4rem;
+    &__panel { height: 52rem; border-radius: 2rem; }
+    &__hint {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      line-height: 1.5rem;
+      &--desktop { display: none; }
+      &--mobile { display: block; }
+    }
+    .map-zoom:not([hidden]) { top: 38%; }
+  }
+}
+
+.job-pin {
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  width: 4.4rem;
+  height: 4.4rem;
+  border: .3rem solid var(--white);
+  border-radius: 50%;
+  color: var(--white);
+  background: var(--green);
+  font: 600 1.5rem/1 var(--font-body);
+  letter-spacing: normal;
+
+  &:hover, &[aria-expanded='true'] { box-shadow: 0 .4rem 1.2rem #0003; }
+}
+
+.job-popup {
+  position: absolute;
+  left: var(--popup-x);
+  top: var(--popup-y);
+  width: max-content;
+  max-width: 31rem;
+  padding: 1.8rem 2rem;
+  border-radius: 2rem;
+  background: var(--white);
+  box-shadow: 0 .8rem 2.4rem #00000026;
+  font: 1.4rem/1.8rem var(--font-body);
+  letter-spacing: normal;
+
+  &__title { font: 600 1.6rem/2rem var(--font-body); }
+  &__list li, &__show { margin-top: 1rem; }
+  &__list a::before { content: '→ '; }
+  &__show { display: inline-block; color: var(--green); font-weight: 500; }
+  &__list a:hover, &__show:hover { text-decoration: underline; }
+
+  @include mobile {
+    // Оставляем место для ссылки и логотипа Яндекс Карт.
+    inset: auto 1.6rem 4.6rem;
+    width: auto;
+    max-width: none;
+  }
+}

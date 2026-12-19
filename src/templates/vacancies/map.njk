@@ -1,0 +1,21 @@
+<div class="job-map" data-job-map hidden>
+  <div class="job-map__panel">
+    <div class="job-map__canvas" role="region" aria-label="Вакансии на карте" data-map-canvas data-lenis-prevent-touch></div>
+    <p class="job-map__status" role="status" data-map-status>Загружаем карту…</p>
+    {% include "components/map-zoom.njk" %}
+    {% for city, count, lon, lat, titles in cities %}
+      <template data-map-point data-coordinates="{{ lon }},{{ lat }}" data-count="{{ count }}">
+        <h3 class="job-popup__title" id="job-popup-title">{{ city }} · {{ count }} {% if count == 1 %}вакансия{% elif count < 5 %}вакансии{% else %}вакансий{% endif %}</h3>
+        <ul class="job-popup__list" role="list">
+          {% for title in titles %}
+            <li><a href="{{ vacancyArchiveUrl }}">{{ title }}</a></li>
+          {% endfor %}
+        </ul>
+        <a class="job-popup__show" href="{{ vacancyUrl }}?city={{ city | urlencode }}{% if selectedCategory %}&amp;category={{ selectedCategory | urlencode }}{% endif %}">Показать все списком</a>
+      </template>
+    {% endfor %}
+    <div class="job-popup" id="job-popup" role="region" aria-labelledby="job-popup-title" hidden></div>
+  </div>
+  <p class="job-map__hint job-map__hint--desktop">Нажмите на метку, чтобы посмотреть вакансии в городе.</p>
+  <p class="job-map__hint job-map__hint--mobile">Нажмите на метку, чтобы увидеть вакансии города в карточке внизу карты.</p>
+</div>

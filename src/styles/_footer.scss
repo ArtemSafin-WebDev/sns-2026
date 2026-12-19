@@ -102,19 +102,45 @@
 
 .subscription {
   width: 25%;
-  &__fields { display: flex; gap: .6rem; margin-top: .6rem; }
+  &__fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .6rem;
+    margin-top: .6rem;
+  }
   &__input {
-    flex: 1;
     min-width: 0;
     padding-inline: 1.2rem;
     border: .1rem solid var(--line);
     border-radius: 10rem;
     background: var(--muted);
     color: var(--white);
+    transition: border-color var(--ease);
+
     &::placeholder { color: #dddcde; }
+    &[aria-invalid="true"] {
+      border-color: var(--field-error);
+      outline-color: var(--field-error);
+    }
   }
 
-  .icon { width: 3.6rem; height: 3.6rem; }
-  &__status:not(:empty) { margin-top: 1rem; }
+  &__submit {
+    border-radius: 50%;
+    background: var(--green);
+
+    .icon {
+      width: 3.6rem;
+      height: 3.6rem;
+      transition: transform var(--ease);
+    }
+
+    &:is(:hover, :focus-visible) .icon { transform: rotate(45deg); }
+  }
+
+  .form-error {
+    font-size: 1.2rem;
+    line-height: 1.6rem;
+  }
+
   @include mobile { width: 100%; }
 }

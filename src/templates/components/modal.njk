@@ -1,8 +1,9 @@
 {% from "components/ui.njk" import icon %}
 
-{% macro modal(id, classes, description = false, close = false, initial = false) %}
+{% macro modal(id, classes, description = false, close = false, initial = false, returnFocus = "") %}
   <dialog class="modal {{ classes }}" id="{{ id }}" aria-labelledby="{{ id }}-title"
     {% if description %}aria-describedby="{{ id }}-description"{% endif %}
+    {% if returnFocus %}data-modal-return-focus="{{ returnFocus }}"{% endif %}
     {% if initial %}data-modal-initial{% endif %} closedby="closerequest" data-modal data-lenis-prevent>
     <div class="modal__panel">
       <div class="modal__grab-area" data-modal-swipe>

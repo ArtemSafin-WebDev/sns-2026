@@ -73,6 +73,7 @@
 
 .radio-select {
   --select-gap: .8rem;
+  --select-max-height: min(42rem, 55dvh);
 
   &__control { position: relative; }
 
@@ -100,7 +101,7 @@
     z-index: 1;
     inset: calc(100% + var(--select-gap)) 0 auto;
     margin: 0;
-    max-height: min(34rem, 55dvh);
+    max-height: var(--select-max-height);
     padding: .8rem 0;
     border: 0;
     border-radius: 2rem;
@@ -109,13 +110,20 @@
     color: var(--ink);
     background: var(--white);
     box-shadow: 0 1.2rem 3rem #0000001f;
+
+    &::-webkit-scrollbar { width: .4rem; }
+    &::-webkit-scrollbar-track { margin-block: .8rem; }
+    &::-webkit-scrollbar-thumb {
+      border-radius: 1rem;
+      background: var(--green);
+    }
   }
 
   &__options[popover] {
     position: fixed;
     inset: calc(var(--select-edge) + var(--select-gap)) auto auto var(--select-left);
     width: var(--select-width);
-    max-height: max(0rem, calc(var(--select-space) - 2 * var(--select-gap)));
+    max-height: clamp(0rem, calc(var(--select-space) - 2 * var(--select-gap)), var(--select-max-height));
 
     &[data-above] {
       inset-block: auto calc(var(--select-edge) + var(--select-gap));

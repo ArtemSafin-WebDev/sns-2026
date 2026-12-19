@@ -23,7 +23,7 @@
         </button>
       {% endif %}
       <div class="radio-select__options" id="{{ id }}-options" role="radiogroup" aria-labelledby="{{ id }}-label"
-        {% if required and not editable %}aria-required="true"{% endif %} data-select-options hidden>
+        {% if required and not editable %}aria-required="true"{% endif %} data-select-options data-lenis-prevent hidden>
         {% for value, text in options %}
           <label class="radio-select__option">
             <input class="radio-select__radio" type="radio" name="{{ id + '-suggestion' if editable else name }}" value="{{ value }}"

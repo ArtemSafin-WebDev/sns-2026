@@ -1,0 +1,34 @@
+{% from "components/modal.njk" import modal %}
+{% from "components/radio-select.njk" import radioSelect %}
+{% from "components/form-field.njk" import formField %}
+{% from "components/file-upload.njk" import fileUpload %}
+{% from "components/form-result.njk" import formResult %}
+
+{% call modal("job-subscription", "feedback feedback--jobs", true, true) %}
+  <header class="feedback__header">
+    <h2 class="feedback__title" id="job-subscription-title" tabindex="-1" autofocus>Подписка на вакансии</h2>
+    <p class="feedback__description" id="job-subscription-description">Выберите город и специализацию — пришлём письмо, как только появится подходящая вакансия.</p>
+  </header>
+  <form class="feedback__form" id="job-subscription-form" method="post" enctype="multipart/form-data"
+    {% if jobSubscriptionAction %}action="{{ jobSubscriptionAction }}"{% endif %} data-validate-form>
+    <fieldset class="feedback__fields" aria-label="Данные подписки">
+      <div class="feedback__row">
+        {{ radioSelect("job-city", "city", "Город", "Выберите город", cityOptions, true, cityOptions[0][0]) }}
+        {{ radioSelect("job-category", "category", "Специализация", "Выберите специализацию", categories, true, categories[0][0]) }}
+      </div>
+      {{ formField("job-name", "name", "ФИО", { placeholder: "ФИО", autocomplete: "name", required: true }) }}
+      {{ formField("job-email", "email", "Электронный адрес", { type: "email", placeholder: "example@example.ru", autocomplete: "email", required: true }) }}
+      {{ fileUpload("job-resume", "resume", [".jpg", ".pdf", ".mov", ".doc", ".docx"], {
+        required: true, prompt: "Прикрепите резюме", icon: "vacancy-file", separator: " / "
+      }) }}
+      {{ pill("Подписаться", "", "green", { classes: "feedback__submit" }) }}
+    </fieldset>
+  </form>
+{% endcall %}
+
+{{ formResult("job-subscription-success", "success", "Мы напишем вам, когда появится подходящая вакансия.", {
+  title: "Вы подписались на вакансии", initial: jobSubscriptionResult == "success"
+}) }}
+{{ formResult("job-subscription-error", "error", "Не удалось оформить подписку. Попробуйте ещё раз.", {
+  initial: jobSubscriptionResult == "error", retryModal: "job-subscription"
+}) }}

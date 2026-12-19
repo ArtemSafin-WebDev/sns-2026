@@ -1,6 +1,5 @@
-import type { LngLat, YMapLocationRequest } from '@yandex/ymaps3-types';
-
-const MAP_KEY = import.meta.env.VITE_YANDEX_MAPS_KEY || '83ad438c-b8e6-4cce-80e0-845e96b01225';
+import type { LngLat } from '@yandex/ymaps3-types';
+import { createMap, mapLocation } from './yandex-map';
 
 type Office = { name: string; coordinates: LngLat };
 
@@ -13,61 +12,12 @@ function readOffices(list: HTMLElement): Office[] {
   });
 }
 
-function locateOffices(offices: Office[]): YMapLocationRequest {
-  const longitudes = offices.map(({ coordinates }) => coordinates[0]);
-  const latitudes = offices.map(({ coordinates }) => coordinates[1]);
-  const west = Math.min(...longitudes);
-  const east = Math.max(...longitudes);
-  const south = Math.min(...latitudes);
-  const north = Math.max(...latitudes);
-
-  if (west === east && south === north) return { center: [west, south], zoom: 14 };
-  return { bounds: [[west, north], [east, south]] };
-}
-
-function loadMapApi(): Promise<typeof ymaps3> {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    const url = new URL('https://api-maps.yandex.ru/v3/');
-    url.search = new URLSearchParams({ apikey: MAP_KEY, lang: 'ru_RU' }).toString();
-    script.src = url.href;
-    script.referrerPolicy = 'strict-origin-when-cross-origin';
-
-    const fail = () => {
-      window.clearTimeout(timeout);
-      script.remove();
-      reject(new Error('Не удалось загрузить Яндекс Карты'));
-    };
-    const timeout = window.setTimeout(fail, 10000);
-
-    script.addEventListener('error', fail, { once: true });
-    script.addEventListener('load', () => {
-      if (typeof ymaps3 === 'undefined') {
-        fail();
-        return;
-      }
-
-      void ymaps3.ready.then(() => {
-        window.clearTimeout(timeout);
-        resolve(ymaps3);
-      }, fail);
-    }, { once: true });
-    document.head.append(script);
-  });
-}
-
 async function createBranchMap(root: HTMLElement, getOffices: () => Office[]) {
   const canvas = root.querySelector<HTMLElement>('[data-map-canvas]')!;
   const status = root.querySelector<HTMLElement>('[data-map-status]')!;
   const zoom = root.querySelector<HTMLElement>('[data-map-zoom]')!;
   const markerTemplate = root.querySelector<HTMLTemplateElement>('[data-map-marker]')!;
-  const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer, YMapMarker } = await loadMapApi();
-  const map = new YMap(canvas, {
-    location: locateOffices(getOffices()),
-    behaviors: ['drag', 'pinchZoom', 'dblClick'],
-    zoomRounding: 'smooth',
-  }, [new YMapDefaultSchemeLayer({}), new YMapDefaultFeaturesLayer({})]);
-
+  const { map, api: { YMapMarker } } = await createMap(root, mapLocation(getOffices()));
   let pins: InstanceType<typeof YMapMarker>[] = [];
 
   function fitOffices() {
@@ -75,7 +25,7 @@ async function createBranchMap(root: HTMLElement, getOffices: () => Office[]) {
     if (!offices.length) return;
 
     const inset = Math.round(canvas.clientHeight * .15);
-    map.update({ margin: [inset + 10, inset, inset, inset], location: locateOffices(offices) });
+    map.update({ margin: [inset + 10, inset, inset, inset], location: mapLocation(offices) });
   }
 
   function renderOffices() {
@@ -95,13 +45,6 @@ async function createBranchMap(root: HTMLElement, getOffices: () => Office[]) {
 
     fitOffices();
   }
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  zoom.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
-    button.addEventListener('click', () => {
-      map.setLocation({ zoom: map.zoom + Number(button.value), duration: reducedMotion.matches ? 0 : 200 });
-    });
-  });
 
   new ResizeObserver(fitOffices).observe(canvas);
   renderOffices();

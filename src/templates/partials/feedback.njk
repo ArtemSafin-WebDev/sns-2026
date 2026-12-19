@@ -1,8 +1,9 @@
 {% from "components/form-field.njk" import formField, formCheck %}
 {% from "components/radio-select.njk" import radioSelect %}
 {% from "components/file-upload.njk" import fileUpload %}
+{% from "components/form-result.njk" import formResult %}
 {% from "components/modal.njk" import modal %}
-{% from "components/ui.njk" import icon, pill %}
+{% from "components/ui.njk" import pill %}
 
 {% set topics = [
   ["career", "Хочу работать в компании"],
@@ -47,22 +48,9 @@
   </form>
 {% endcall %}
 
-{% call modal("feedback-success", "feedback-result feedback-result--success", true, false, feedbackResult == "success") %}
-  <span class="feedback-result__badge">
-    {{ icon("result-check", "feedback-result__icon feedback-result__icon--desktop") }}
-    {{ icon("result-check-mobile", "feedback-result__icon feedback-result__icon--mobile") }}
-  </span>
-  <h2 class="feedback-result__title" id="feedback-success-title" tabindex="-1" autofocus>Сообщение отправлено</h2>
-  <p class="feedback-result__description" id="feedback-success-description">Мы обязательно его&nbsp;рассмотрим и&nbsp;ответим в&nbsp;течение 3-х рабочих дней.</p>
-  {{ pill("Закрыть", "", "dark", { classes: "feedback-result__action", close: true, arrows: true }) }}
-{% endcall %}
-
-{% call modal("feedback-error", "feedback-result feedback-result--error", true, false, feedbackResult == "error") %}
-  <span class="feedback-result__badge">
-    {{ icon("result-error", "feedback-result__icon feedback-result__icon--desktop") }}
-    {{ icon("result-error-mobile", "feedback-result__icon feedback-result__icon--mobile") }}
-  </span>
-  <h2 class="feedback-result__title" id="feedback-error-title" tabindex="-1" autofocus>Что-то пошло <span class="feedback-result__phrase">не так</span></h2>
-  <p class="feedback-result__description" id="feedback-error-description">Пожалуйста, заполните форму ещё раз.</p>
-  {{ pill("Попробовать снова", "", "green", { classes: "feedback-result__action", open: "feedback", arrows: true }) }}
-{% endcall %}
+{{ formResult("feedback-success", "success", "Мы обязательно его рассмотрим и ответим в течение 3-х рабочих дней.", {
+  title: "Сообщение отправлено", initial: feedbackResult == "success"
+}) }}
+{{ formResult("feedback-error", "error", "Пожалуйста, заполните форму ещё раз.", {
+  initial: feedbackResult == "error", retryModal: "feedback"
+}) }}

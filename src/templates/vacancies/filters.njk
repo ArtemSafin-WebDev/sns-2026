@@ -1,0 +1,45 @@
+{% macro option(name, value, label, count, selected) %}
+  <label class="job-filters__option">
+    <input type="radio" name="{{ name }}" value="{{ value }}"{% if value == selected %} checked{% endif %}>
+    {{ label }}
+    <span class="job-filters__count">{{ count }}</span>
+  </label>
+{% endmacro %}
+
+<form class="job-filters" id="job-filter-form" method="get" action="{{ vacancyUrl }}" aria-label="Фильтры вакансий">
+  <div class="job-filters__body">
+    <fieldset class="job-filters__group">
+      <legend class="job-filters__title">Специализация</legend>
+      {{ option("category", "", "Все", total, selectedCategory or "") }}
+      {% for key, label, count in categories %}
+        {{ option("category", key, label, count, selectedCategory) }}
+      {% endfor %}
+    </fieldset>
+    <fieldset class="job-filters__group">
+      <legend class="job-filters__title">Город</legend>
+      {{ option("city", "", "Все", total, selectedCity or "") }}
+      {% for name, count in cities %}
+        {% if loop.index <= 7 or name == selectedCity %}
+          {{ option("city", name, name, count, selectedCity) }}
+        {% endif %}
+      {% endfor %}
+      {% if cities.length > 7 %}
+        <details class="job-filters__cities">
+          <summary class="job-filters__more">
+            <span class="job-filters__expand">Показать все города ({{ cities.length }})</span>
+            <span class="job-filters__collapse">Свернуть список</span>
+          </summary>
+          {% for name, count in cities %}
+            {% if loop.index > 7 and name != selectedCity %}
+              {{ option("city", name, name, count, selectedCity) }}
+            {% endif %}
+          {% endfor %}
+        </details>
+      {% endif %}
+    </fieldset>
+  </div>
+  <div class="job-filters__actions">
+    <button class="job-filters__reset" type="reset">Сбросить</button>
+    <button class="job-filters__apply" type="submit">Показать {{ total }} вакансий</button>
+  </div>
+</form>

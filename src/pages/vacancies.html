@@ -1,0 +1,15 @@
+{% extends "layouts/base.njk" %}
+{% set title = "Вакансии — Группа компаний «СНС»" %}
+
+{% block content %}
+  {% from "components/page-intro.njk" import pageIntro with context %}
+  {% from "vacancies/data.njk" import jobs, cities, categories, total, cityOptions, vacancyArchiveUrl %}
+  {% include "vacancies/icons.njk" %}
+  {{ pageIntro("vacancies", "Вакансии", total + " открытых вакансий в " + cities.length + " городах России", {
+    parents: [["Команда и карьера", teamUrl]],
+    image: { src: "vacancies/intro.webp", alt: "", width: 1200, height: 680, fetchPriority: "high" }
+  }) }}
+  {% include "vacancies/catalog.njk" %}
+  {% include "vacancies/subscription.njk" %}
+  <script type="module" src="{{ sourceUrl('scripts/vacancies.ts') }}"></script>
+{% endblock %}

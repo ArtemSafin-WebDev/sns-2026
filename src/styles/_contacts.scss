@@ -13,12 +13,7 @@
     background: var(--surface);
   }
 
-  .breadcrumbs {
-    --breadcrumbs-link: var(--muted);
-    --breadcrumbs-current: var(--ink);
-
-    margin-top: 0;
-  }
+  .breadcrumbs { margin-top: 0; }
 
   &__content {
     display: flex;
@@ -221,7 +216,17 @@
 
   &__canvas, &__status { position: absolute; inset: 0; }
   &__status:not([hidden]) { display: grid; place-items: center; padding: 2rem; text-align: center; }
-  &__zoom:not([hidden]) {
+  @include mobile {
+    grid-area: auto;
+    min-height: 24rem;
+    border-radius: 1.6rem;
+
+    .map-zoom:not([hidden]) { display: none; }
+  }
+}
+
+.map-zoom {
+  &:not([hidden]) {
     position: absolute;
     inset: 50% 1.8rem auto auto;
     transform: translateY(-50%);
@@ -240,14 +245,6 @@
     }
 
     .icon { width: 1.8rem; height: 1.8rem; }
-  }
-
-  @include mobile {
-    grid-area: auto;
-    min-height: 24rem;
-    border-radius: 1.6rem;
-
-    &__zoom:not([hidden]) { display: none; }
   }
 }
 

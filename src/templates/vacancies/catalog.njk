@@ -1,0 +1,59 @@
+{% from "components/vacancy-card.njk" import vacancyCard %}
+{% from "components/modal.njk" import modal %}
+{% from "components/pagination.njk" import pagination %}
+{% set pages = [
+  { number: 1, href: vacancyUrl },
+  { number: 2, href: vacancyUrl + "?page=2" },
+  { number: 3, href: vacancyUrl + "?page=3" },
+  {},
+  { number: 12, href: vacancyUrl + "?page=12" }
+] %}
+
+<section class="job-catalog container" aria-label="Поиск вакансий">
+  <div class="job-catalog__sidebar">
+    {% include "vacancies/filters.njk" %}
+  </div>
+  <div class="job-catalog__results">
+    <div class="job-catalog__toolbar">
+      <button class="job-catalog__filters" type="button" aria-haspopup="dialog" aria-controls="job-filters" data-modal-open="job-filters">
+        {{ icon("vacancy-filters") }} Фильтры
+      </button>
+      <h2 class="job-catalog__count">Найдено {{ total }} вакансий</h2>
+      <div class="job-view" role="group" aria-label="Вид вакансий">
+        <button type="button" class="job-view__button" data-view="list" aria-pressed="true">
+          {{ icon("vacancy-list", "job-view__icon") }} Списком
+        </button>
+        <button type="button" class="job-view__button" data-view="map" aria-pressed="false">
+          {{ icon("vacancy-map", "job-view__icon job-view__icon--map") }} На карте
+        </button>
+      </div>
+    </div>
+    <div class="job-catalog__listing">
+      {% if jobs.length %}
+        <ul class="job-catalog__list" role="list">
+          {% for category, title, city, href in jobs %}
+            <li>{{ vacancyCard(category, title, city, href or vacancyArchiveUrl, true) }}</li>
+          {% endfor %}
+        </ul>
+        {{ pagination(pages, 1, "Страницы вакансий") }}
+      {% else %}
+        <p class="job-catalog__empty">Подходящих вакансий нет. Попробуйте изменить фильтры.</p>
+      {% endif %}
+    </div>
+    {% include "vacancies/map.njk" %}
+    <section class="job-alert" aria-labelledby="job-alert-title">
+      <div>
+        <h2 class="job-alert__title" id="job-alert-title">Не нашли подходящей вакансии?</h2>
+        <p class="job-alert__description">Подпишитесь на новые вакансии по городу и специализации или напишите нам.</p>
+      </div>
+      <div class="job-alert__actions">
+        {{ pill("Подписаться на вакансии", "", "white-accent", { open: "job-subscription", arrow: "result-arrow-light" }) }}
+        <a class="job-alert__email" href="mailto:feedback@sns.ru?subject=Вакансии">Написать письмо</a>
+      </div>
+    </section>
+  </div>
+</section>
+
+{% call modal("job-filters", "job-sheet", false, true) %}
+  <h2 class="job-sheet__title" id="job-filters-title" tabindex="-1" autofocus>Фильтры</h2>
+{% endcall %}

@@ -14,10 +14,7 @@
     <div class="branch-map" data-branch-map>
       <div class="branch-map__canvas" role="region" aria-label="Расположение филиалов на карте" data-map-canvas data-lenis-prevent-touch></div>
       <p class="branch-map__status" data-map-status>Открыть карту можно по адресу филиала</p>
-      <div class="branch-map__zoom" data-map-zoom hidden>
-        <button type="button" aria-label="Увеличить масштаб" value="1">{{ icon("branch-zoom-in") }}</button>
-        <button type="button" aria-label="Уменьшить масштаб" value="-1">{{ icon("branch-zoom-out") }}</button>
-      </div>
+      {% include "components/map-zoom.njk" %}
       {% include "contacts/map-icons.njk" %}
       <template data-map-marker>
         <div class="branch-pin" role="img">
@@ -30,7 +27,7 @@
       {% for city in cities %}
         <ul class="branches__offices" data-city-offices="{{ city.id }}" data-count="{{ branchCount(city) }}"{% if not loop.first %} hidden{% endif %}>
           {% for office in city.offices %}
-            {{ officeCard(office, vacancyUrl) }}
+            {{ officeCard(office, vacancyUrl + "?city=" + city.name | urlencode) }}
           {% endfor %}
         </ul>
       {% endfor %}

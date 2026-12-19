@@ -17,7 +17,10 @@ export class ModalController {
       dialog.addEventListener('close', () => {
         if (this.active !== dialog || dialog.open) return;
         this.active = undefined;
-        this.opener?.focus({ preventScroll: true });
+        const returnFocus = dialog.dataset.modalReturnFocus;
+        const target = returnFocus ? document.getElementById(returnFocus) : null;
+        if (target) target.focus();
+        else this.opener?.focus({ preventScroll: true });
         this.opener = undefined;
       });
 

@@ -104,12 +104,6 @@
     --page-intro-description-top: 2rem;
     --page-intro-photo: url('../assets/images/benefits/office.webp');
 
-    .breadcrumbs {
-      --breadcrumbs-current: var(--ink);
-
-      a:first-child { color: var(--muted); }
-    }
-
     @include mobile {
       --page-intro-space: 5.4rem;
       --page-intro-description-top: 4.6rem;
@@ -125,10 +119,6 @@
 
   .page-intro__title-accent { display: inline; }
   .page-intro__description { max-width: 44rem; }
-  .breadcrumbs {
-    --breadcrumbs-link: var(--muted);
-    --breadcrumbs-current: var(--ink);
-  }
 
   @include mobile {
     --page-intro-description-top: 1.2rem;
