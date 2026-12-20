@@ -4,7 +4,7 @@
 {% block content %}
   {% from "components/page-intro.njk" import pageIntro with context %}
   {% from "components/slider.njk" import sliderNav %}
-  {{ actions("actions--fixed actions--raised") }}
+  {{ actions("actions--fixed") }}
   {{ pageIntro("about", "О компании", "Ведущий игрок российского FMCG-рынка с 1992 года", {
     anchor: "company",
     image: { src: "about/office.webp", alt: "Приёмная головного офиса СНС" }

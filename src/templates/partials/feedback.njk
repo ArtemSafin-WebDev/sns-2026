@@ -34,7 +34,7 @@
         {{ formField("feedback-phone", "phone", "Телефон", { placeholder: "+7 (___) ___-__-__", autocomplete: "tel", phone: true, required: true }) }}
       </div>
       {{ formField("feedback-message", "message", "Обращение", { placeholder: "Текст обращения", multiline: true, maxLength: 500, required: true }) }}
-      {{ fileUpload("feedback-file", "attachment", [".jpg", ".pdf", ".mov", ".doc", ".docx"], { multiple: true }) }}
+      {{ fileUpload("feedback-file", "attachment[]", [".jpg", ".pdf", ".mov", ".doc", ".docx"], { multiple: true }) }}
       {% call formCheck("feedback-consent", "consent", "Я даю согласие на обработку персональных данных и соглашаюсь с", {
         value: "yes", required: true, requiredMessage: "Подтвердите согласие на обработку персональных данных."
       }) %}

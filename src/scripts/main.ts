@@ -73,6 +73,12 @@ document.querySelectorAll<HTMLElement>('.benefits-gallery').forEach(gallery => {
   const controls = gallery.querySelector<HTMLElement>('.slider-nav')!;
   initSlideCarousel(element, controls, reduced);
 });
+document.querySelectorAll<HTMLElement>('.charity-carousel').forEach(carousel => {
+  const element = carousel.querySelector<HTMLElement>('.charity-carousel__slider')!;
+  const controls = carousel.querySelector<HTMLElement>('.slider-nav')!;
+  const slidesPerView = carousel.classList.contains('charity-carousel--paintings') ? 'auto' : 1;
+  initSlideCarousel(element, controls, reduced, slidesPerView);
+});
 
 const fixedActions = document.querySelector<HTMLElement>('.actions--fixed');
 const footerActions = document.querySelector<HTMLElement>('.footer__actions');

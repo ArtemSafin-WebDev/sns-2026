@@ -1,0 +1,30 @@
+{% set organizations = [
+  ["gallery", "Государственная Третьяковская галерея", 2011, sponsorshipUrl],
+  ["monastery", "Саввино-Сторожевский монастырь", 2008, monasteryUrl],
+  ["polenovo", "Музей-заповедник В. Д. Поленова", 2023, polenovoUrl],
+  ["abramtsevo", "Музей-заповедник «Абрамцево»", 2020, abramtsevoUrl],
+  ["yesenin", "Музей-заповедник С. А. Есенина", 2021, yeseninUrl]
+] %}
+
+{% macro organizationItem(photo, name, year, href, current = false) %}
+  <li>
+    <a class="charity-nav__link" href="{{ href }}#charity-details"{% if current %} aria-current="page"{% endif %}>
+      <img class="charity-nav__photo" src="{{ sourceUrl('assets/images/sponsorship/' + photo + '-thumb.webp') }}" width="144" height="144" alt="" loading="lazy">
+      <span class="charity-nav__label">
+        <span class="charity-nav__name">{{ name }}</span>
+        <span class="charity-nav__year">с {{ year }} года</span>
+      </span>
+    </a>
+  </li>
+{% endmacro %}
+
+<nav class="charity-nav" aria-label="Организации">
+  <ul class="charity-nav__list">
+    {% for photo, name, year, href in organizations %}
+      {% if href == pagePath %}{{ organizationItem(photo, name, year, href, true) }}{% endif %}
+    {% endfor %}
+    {% for photo, name, year, href in organizations %}
+      {% if href != pagePath %}{{ organizationItem(photo, name, year, href) }}{% endif %}
+    {% endfor %}
+  </ul>
+</nav>

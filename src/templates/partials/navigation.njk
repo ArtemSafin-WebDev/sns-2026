@@ -3,7 +3,7 @@
     ["О компании", aboutUrl or "#top"],
     ["География", aboutUrl + "#geography"],
     ["История", aboutUrl + "#history"],
-    ["Спонсорство и благотворительность", aboutUrl + "#sponsorship"],
+    ["Спонсорство и благотворительность", sponsorshipUrl],
     ["Новости", newsUrl]
   ] },
   { title: "Направления бизнеса", items: [
@@ -30,7 +30,7 @@
       <summary class="site-nav__summary">{{ group.title }}{{ icon("chevron") }}</summary>
       <ul class="site-nav__list">
         {% for label, href in group.items %}
-          <li><a href="{{ href }}"{% if (isBusiness and href == businessUrl) or (isGfd and href == gfdUrl) or (isTeam and href == teamUrl) or (isNews and href == newsUrl) or (isVacancies and href == vacancyUrl) %} aria-current="page"{% endif %}>{{ label }}</a></li>
+          <li><a href="{{ href }}"{% if href == pagePath %} aria-current="page"{% endif %}>{{ label }}</a></li>
         {% endfor %}
       </ul>
     </details>

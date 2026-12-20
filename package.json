@@ -7,10 +7,10 @@
     "node": "^22.20.0 || >=24.0.0"
   },
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --bypass-lock",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --bypass-lock"
   },
   "devDependencies": {
     "@types/node": "^24.19.5",

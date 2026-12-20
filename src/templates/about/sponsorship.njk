@@ -1,17 +1,15 @@
 {% set projects = [
   ["gallery", "Государственная Третьяковская галерея",
-    "Адресная поддержка проектов, направленных на сохранение культурного наследия страны."],
+    "Адресная поддержка проектов, направленных на сохранение культурного наследия страны.", sponsorshipUrl],
   ["monastery", "Саввино-Сторожевский монастырь",
-    "Участие в восстановлении древнейшей православной святыни, ведущей свою историю с 1398 года."],
+    "Участие в восстановлении древнейшей православной святыни, ведущей свою историю с 1398 года.", monasteryUrl + "#charity-details"],
   ["polenovo", "Музей-заповедник В. Д. Поленова",
-    "Поддержка Государственного мемориального историко-художественного и природного музея-заповедника В. Д. Поленова."],
+    "Поддержка Государственного мемориального историко-художественного и природного музея-заповедника В. Д. Поленова.", polenovoUrl + "#charity-details"],
   ["abramtsevo", "Музей-заповедник «Абрамцево»",
-    "Поддержка музея-заповедника «Абрамцево» — объекта исторического и культурного наследия федерального значения."],
+    "Поддержка музея-заповедника «Абрамцево» — объекта исторического и культурного наследия федерального значения.", abramtsevoUrl + "#charity-details"],
   ["yesenin", "Музей-заповедник С. А. Есенина",
-    "Поддержка музея-заповедника С. А. Есенина — места, где бережно хранят память о великом русском поэте."]
+    "Поддержка музея-заповедника С. А. Есенина — места, где бережно хранят память о великом русском поэте.", yeseninUrl + "#charity-details"]
 ] %}
-{% set sponsorshipUrl = "https://sns.ru/about/sponsorship-and-charity/" %}
-
 <section class="sponsorship container" id="sponsorship">
   <div class="company-heading">
     <h2>Спонсорство и благотворительность</h2>
@@ -20,8 +18,8 @@
   {{ pill("Подробнее", sponsorshipUrl, "outline") }}
   <div class="sponsorship__slider swiper">
     <div class="swiper-wrapper">
-      {% for image, name, description in projects %}
-        <a class="project-card swiper-slide" href="{{ sponsorshipUrl }}">
+      {% for image, name, description, href in projects %}
+        <a class="project-card swiper-slide" href="{{ href }}">
           <div class="project-card__photo project-card__photo--{{ image }}"></div>
           <h3 class="project-card__name">{{ name }}</h3>
           <p class="project-card__description">{{ description }}</p>

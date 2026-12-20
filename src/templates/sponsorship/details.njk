@@ -1,0 +1,10 @@
+<div class="charity-details{% if organization.compact %} charity-details--compact{% endif %} container" id="charity-details">
+  {% include "sponsorship/organizations.njk" %}
+  <div class="charity-details__content">
+    {% include "sponsorship/gallery.njk" %}
+    {% include "sponsorship/timeline.njk" %}
+    {% if organization.paintings %}
+      {% include "sponsorship/paintings.njk" %}
+    {% endif %}
+  </div>
+</div>

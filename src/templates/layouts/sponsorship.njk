@@ -1,0 +1,13 @@
+{% extends "layouts/base.njk" %}
+
+{% block content %}
+  {% from "components/page-intro.njk" import pageIntro with context %}
+  {{ actions("actions--fixed") }}
+  {{ pageIntro("charity", "Спонсорство", "Поддержка культурного и духовного возрождения России", {
+    titleSuffix: "и благотворительность",
+    current: "Спонсорство",
+    parents: [["О компании", aboutUrl]],
+    image: { src: "sponsorship/hero.webp", alt: "Реставратор за работой над картиной", width: 1200, height: 680 }
+  }) }}
+  {% include "sponsorship/details.njk" %}
+{% endblock %}

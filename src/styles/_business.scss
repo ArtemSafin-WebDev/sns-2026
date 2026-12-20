@@ -1,10 +1,5 @@
 @use 'tokens' as *;
 
-.actions--business {
-  display: none;
-  @include mobile { display: flex; }
-}
-
 .business-catalog {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

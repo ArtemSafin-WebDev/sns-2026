@@ -1,6 +1,12 @@
 {% set homeUrl = "" if pagePath == "index.html" else "index.html" %}
 {% set isAbout = pagePath == "about.html" %}
 {% set aboutUrl = "" if isAbout else "about.html" %}
+{% set sponsorshipUrl = "sponsorship-and-charity.html" %}
+{% set monasteryUrl = "sponsorship-monastery.html" %}
+{% set polenovoUrl = "sponsorship-polenovo.html" %}
+{% set abramtsevoUrl = "sponsorship-abramtsevo.html" %}
+{% set yeseninUrl = "sponsorship-yesenin.html" %}
+{% set isSponsorship = pagePath in [sponsorshipUrl, monasteryUrl, polenovoUrl, abramtsevoUrl, yeseninUrl] %}
 {% set businessUrl = "business-lines.html" %}
 {% set isBusiness = pagePath == businessUrl %}
 {% set gfdUrl = "gfd.html" %}
@@ -21,7 +27,7 @@
 {% set vacancyUrl = "vacancies.html" %}
 {% set isVacancies = pagePath == vacancyUrl %}
 {% set isVacancyDetail = pagePath == "vacancy-detail.html" %}
-{% set isInner = isClient or isAbout or isBusiness or isGfd or isTeam or isVacancies or isVacancyDetail or isBenefits or isNews or isContacts or pagePath == newsDetailUrl or isTextPage %}
+{% set isInner = isClient or isAbout or isSponsorship or isBusiness or isGfd or isTeam or isVacancies or isVacancyDetail or isBenefits or isNews or isContacts or pagePath == newsDetailUrl or isTextPage %}
 {% from "components/ui.njk" import icon, pill, actions, breadcrumbs, logo, vk, socialLink, socialLinks with context %}
 <!doctype html>
 <html lang="ru">

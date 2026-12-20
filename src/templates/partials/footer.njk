@@ -1,8 +1,7 @@
-{% set isHome = pagePath == "index.html" %}
 {% from "components/form-field.njk" import fieldError %}
 {% from "components/form-result.njk" import formResult %}
 {% from "contacts/details.njk" import headOfficeAddress, hotline, contactEmails %}
-<footer class="footer{% if isHome %} footer--home{% elif isInner %} footer--company{% endif %}" id="contacts">
+<footer class="footer" id="contacts">
   <div class="footer__inner container">
     <div class="footer__top">
       <div>
@@ -26,7 +25,7 @@
           </div>
         {% endfor %}
       </dl>
-      {{ actions("footer__actions actions--centered" if isHome else "footer__actions") }}
+      {{ actions("footer__actions actions--centered") }}
       <form class="subscription" id="vacancy-subscription-form" method="post"
         {% if vacancySubscriptionAction %}action="{{ vacancySubscriptionAction }}"{% endif %} data-validate-form>
         <label for="vacancy-subscription-email">Подписаться на вакансии</label>
@@ -46,7 +45,7 @@
         <a href="https://sns.ru/cert/">Декларация о соответствии на продукцию</a>
         <a href="https://sns.ru/cooperation/">Сотрудничество</a>
       </nav>
-      <div class="footer__studio">{{ icon("studio") }}создание сайтов</div>
+      <a class="footer__studio" href="https://c-tm.ru/" aria-label="Creative Team — создание сайтов">{{ icon("studio") }}создание сайтов</a>
     </div>
   </div>
 </footer>

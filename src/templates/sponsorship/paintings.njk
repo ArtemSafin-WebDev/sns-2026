@@ -1,0 +1,28 @@
+{% from "components/slider.njk" import sliderNav %}
+{% set paintings = [
+  ["triumphant", "В. В. Верещагин", "«Торжествуют», 1872 · реставрация 2025"],
+  ["shipka", "В. В. Верещагин", "«Шипка-Шейново. Скобелев под Шипкой» · 2024"],
+  ["tamerlane", "В. В. Верещагин", "«Двери Тимура (Тамерлана)», 1872 · 2023"],
+  ["paris", "М. А. Врубель", "Триптих «Суд Париса», 1893 · 2022"],
+  ["wilderness", "И. Н. Крамской", "«Христос в пустыне», 1872 · 2019"],
+  ["rainbow", "И. К. Айвазовский", "«Радуга» · 2016–2017"],
+  ["igor", "В. М. Васнецов", "«После побоища Игоря Святославовича с половцами» · 2015–2016"]
+] %}
+
+<section class="charity-carousel charity-carousel--paintings" aria-labelledby="charity-paintings-title">
+  <h3 class="charity-carousel__title" id="charity-paintings-title">Отреставрированные картины</h3>
+  <div class="charity-carousel__slider swiper">
+    <div class="swiper-wrapper">
+      {% for photo, artist, caption in paintings %}
+        <figure class="painting-card swiper-slide">
+          <img class="painting-card__photo" src="{{ sourceUrl('assets/images/sponsorship/' + photo + '.webp') }}" width="430" height="520" alt="" loading="lazy">
+          <figcaption class="painting-card__caption">
+            <span class="painting-card__artist">{{ artist }}</span>
+            {{ caption }}
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+  {{ sliderNav(false, true) }}
+</section>

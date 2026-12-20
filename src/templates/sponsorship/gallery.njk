@@ -1,0 +1,21 @@
+{% from "components/slider.njk" import sliderNav %}
+
+<section class="charity-gallery{% if organization.compact %} charity-gallery--compact{% endif %}" id="{{ organization.id }}" aria-labelledby="{{ organization.id }}-title">
+  <div class="charity-carousel charity-carousel--photos" role="group" aria-label="Фотогалерея">
+    <div class="charity-carousel__slider swiper">
+      <div class="swiper-wrapper">
+        {% for photo, alt in organization.photos %}
+          <div class="charity-carousel__slide swiper-slide">
+            <img class="charity-carousel__photo" src="{{ sourceUrl('assets/images/sponsorship/' + photo + '.webp') }}" alt="{{ alt }}"{% if not loop.first %} loading="lazy"{% endif %}>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {{ sliderNav(false, true) }}
+  </div>
+  <div class="charity-gallery__text">
+    <h2 class="charity-gallery__title" id="{{ organization.id }}-title">{{ organization.name }}</h2>
+    <p class="charity-gallery__description">{{ organization.description }}</p>
+    <a class="charity-gallery__link" href="{{ organization.website }}">{{ organization.domain }}<span aria-hidden="true"> ↗</span></a>
+  </div>
+</section>

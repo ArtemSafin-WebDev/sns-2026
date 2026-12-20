@@ -1,0 +1,282 @@
+@use 'tokens' as *;
+
+.page-intro--charity {
+  --page-intro-title-color: var(--ink);
+  --page-intro-description-top: 3.8rem;
+  --page-intro-space: 7rem;
+
+  .page-intro__title { font-size: 4.8rem; line-height: 1; }
+  .page-intro__description { letter-spacing: -.04em; }
+  .breadcrumbs { --breadcrumbs-current: var(--ink); }
+  .breadcrumbs a:first-child { color: var(--muted); }
+
+  @include mobile {
+    --page-intro-description-top: 1.2rem;
+    --page-intro-space: 4.6rem;
+
+    .page-intro__title { margin-top: 2.5rem; font-size: 2.4rem; }
+    .page-intro__description { margin-bottom: 1.6rem; }
+  }
+}
+
+.charity-details {
+  display: grid;
+  grid-template-columns: 42rem minmax(0, 1fr);
+  align-items: start;
+  gap: 3rem;
+  margin-bottom: 1.9rem;
+
+  @include mobile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    margin-bottom: 4rem;
+    overflow-x: clip;
+
+    &--compact .charity-nav { min-height: 4.4rem; }
+  }
+}
+
+.charity-nav {
+  @media (width > $mobile) {
+    position: sticky;
+    top: 10rem;
+  }
+
+  &__list { display: grid; gap: .8rem; }
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1rem;
+    border-radius: 2rem;
+    background: var(--footer);
+    transition: background var(--ease), color var(--ease);
+
+    &:is(:hover, [aria-current]) {
+      background: var(--white);
+      color: var(--ink);
+      .charity-nav__year { color: var(--footer); }
+    }
+  }
+  &__photo {
+    flex: none;
+    width: 7.2rem;
+    height: 7.2rem;
+    border-radius: 1.4rem;
+    object-fit: cover;
+  }
+  &__label { display: grid; gap: .4rem; }
+  &__name { font: 500 2rem/2.6rem var(--font-body); letter-spacing: -.02em; }
+  &__year { color: #dddcde; font-size: 1.4rem; line-height: 1.8rem; }
+
+  @include mobile {
+    margin-inline: calc(-1 * var(--gutter));
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--gutter);
+
+    &__list { display: flex; width: max-content; gap: .6rem; padding-inline: var(--gutter); }
+    &__link {
+      display: block;
+      width: max-content;
+      padding: 1rem 1.4rem;
+      border-radius: 10rem;
+      font: 500 1.2rem/1.5rem var(--font-body);
+      letter-spacing: 0;
+      white-space: nowrap;
+      &:focus-visible { outline-offset: -.2rem; }
+    }
+    &__photo { display: none; }
+    &__label { display: inline; }
+    &__name, &__year { color: inherit; font: inherit; letter-spacing: inherit; }
+    &__link:is(:hover, [aria-current]) &__year { color: inherit; }
+    &__year::before { content: '· '; }
+  }
+}
+
+.charity-gallery {
+  margin-bottom: 6rem;
+
+  &--compact .charity-carousel--photos { margin-bottom: 0; }
+  &--compact &__link {
+    display: block;
+    width: fit-content;
+    span { margin-inline-start: .4rem; }
+  }
+  &__title {
+    margin-bottom: 1.4rem;
+    font: 500 3.6rem/1 var(--font-display);
+    letter-spacing: -.06em;
+  }
+  &__description {
+    margin-bottom: 1.4rem;
+    color: var(--surface);
+    font-size: 1.6rem;
+    line-height: 2rem;
+    letter-spacing: -.04em;
+  }
+  &__link {
+    font: 600 1.2rem/1.5rem var(--font-body);
+    letter-spacing: -.02em;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+    &:hover { text-decoration: none; }
+  }
+
+  @include mobile {
+    margin-bottom: 1.2rem;
+    &--compact .charity-carousel--photos { margin-bottom: 1.6rem; }
+    &__text { padding-inline: 1rem; }
+    &__title { margin-bottom: 1.2rem; font-size: 2.4rem; }
+    &__description { margin-bottom: 1.2rem; font-size: 1.4rem; line-height: 1.8rem; }
+    &__link { font-weight: 500; }
+  }
+}
+
+.charity-timeline {
+  --timeline-gap: 2.8rem;
+  --timeline-axis: 17rem;
+  --timeline-dot: 1.2rem;
+  --timeline-marker-top: 1.3rem;
+  margin-bottom: 5.4rem;
+
+  &__title {
+    margin-bottom: 2.8rem;
+    font: 500 3.2rem/1 var(--font-display);
+    letter-spacing: -.06em;
+  }
+  &__list { display: grid; gap: var(--timeline-gap); }
+  &__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--timeline-axis) minmax(0, 1fr);
+    gap: 3rem;
+    align-items: baseline;
+
+    &::before, &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: var(--timeline-axis);
+    }
+    &::before {
+      z-index: 1;
+      top: calc(var(--timeline-marker-top) - var(--timeline-dot) / 2);
+      width: var(--timeline-dot);
+      height: var(--timeline-dot);
+      translate: -50%;
+      border-radius: 50%;
+      background: var(--white);
+    }
+    &:first-child::before { background: var(--green); }
+    &:not(:last-child)::after {
+      top: var(--timeline-marker-top);
+      bottom: calc(-1 * (var(--timeline-gap) + var(--timeline-marker-top)));
+      width: .1rem;
+      background: var(--footer);
+    }
+  }
+  &__year { color: #dddcde; font: 500 2rem/2.6rem var(--font-body); letter-spacing: -.02em; }
+  &__item:first-child &__year { color: var(--white); }
+  &__description, &__note { font-size: 1.6rem; line-height: 2rem; letter-spacing: -.04em; }
+  &__note {
+    margin-top: 4rem;
+    margin-inline-start: calc(var(--timeline-axis) + 3rem);
+    color: var(--surface);
+  }
+
+  @media (width > $mobile) {
+    &--with-note {
+      --timeline-gap: 3.2rem;
+      margin-bottom: 8.1rem;
+
+      .charity-timeline__item { align-items: start; }
+      .charity-timeline__description { margin-top: .2rem; }
+    }
+  }
+
+  @include mobile {
+    --timeline-gap: 2rem;
+    --timeline-axis: .5rem;
+    --timeline-marker-top: 1.1rem;
+    padding-inline: 1rem;
+    margin-bottom: 4rem;
+
+    &__title { margin-bottom: 1.6rem; font-size: 1.8rem; }
+    &__item { grid-template-columns: 1fr; gap: .4rem; padding-left: 1.6rem; }
+    &__item::before { content: none; }
+    &__year { font-weight: 600; line-height: 2.4rem; }
+    &__description, &__note { font-size: 1.4rem; line-height: 1.8rem; }
+    &__note { margin-top: var(--timeline-gap); margin-inline-start: 1.6rem; color: var(--white); }
+  }
+}
+
+.charity-carousel {
+  --painting-gap: 1.2rem;
+
+  &__title {
+    margin-bottom: 2.8rem;
+    font: 500 3.2rem/1 var(--font-display);
+    letter-spacing: -.06em;
+  }
+  &--photos { margin-bottom: 4rem; }
+  &--photos &__slider {
+    margin-bottom: 2.4rem;
+    border-radius: var(--radius);
+  }
+  &--paintings &__slider { margin-bottom: 1rem; }
+  &__photo {
+    width: 100%;
+    height: 42rem;
+    object-fit: cover;
+  }
+  .slider-nav { margin-inline: 0 1rem; }
+
+  @include mobile {
+    --painting-gap: 1rem;
+
+    &__title { margin-bottom: 1.6rem; font-size: 1.8rem; }
+    &--photos &__slider { margin-bottom: 1.6rem; border-radius: 2rem; }
+    &--paintings { padding-inline: 1rem; }
+    &--paintings &__slider {
+      margin-bottom: 1.6rem;
+      overflow: visible;
+    }
+    &__photo { height: 22rem; }
+    .slider-nav { margin-inline: 1rem; }
+    &--paintings .slider-nav { margin-inline: 0; }
+  }
+}
+
+.painting-card.swiper-slide {
+  width: calc((100% - 3 * var(--painting-gap)) / 4);
+  margin: 0;
+  &:not(:last-child) { margin-right: var(--painting-gap); }
+
+  @include mobile { width: 20rem; }
+}
+
+.painting-card {
+  &__photo {
+    width: 100%;
+    height: 26rem;
+    border-radius: 1.6rem;
+    background: var(--footer);
+    object-fit: cover;
+  }
+  &__caption {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+    color: #dbdbde;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    letter-spacing: normal;
+  }
+  &__artist { color: var(--white); font-size: 1.4rem; font-weight: 500; }
+
+  @include mobile {
+    &__photo { height: 24rem; }
+    &__caption { gap: .8rem; margin-top: .8rem; font-size: 1.2rem; }
+  }
+}
+

@@ -7,7 +7,7 @@
 
   <section class="page-intro page-intro--{{ variant }} container" aria-labelledby="{{ titleId }}"{% if options.anchor %} id="{{ options.anchor }}"{% endif %}>
     <div class="page-intro__panel">
-      {{ breadcrumbs(breadcrumbTitle | replace(" ", " "), options.parents or []) }}
+      {{ breadcrumbs(options.current or (breadcrumbTitle | replace(" ", " ")), options.parents or []) }}
       <h1 class="page-intro__title" id="{{ titleId }}">{% if options.titleSuffix %}<span class="page-intro__title-accent">{{ title }}</span> {{ options.titleSuffix }}{% else %}{{ title }}{% endif %}</h1>
       <p class="page-intro__description">{{ description }}</p>
       <div class="page-intro__media"{% if not image %} aria-hidden="true"{% endif %}>

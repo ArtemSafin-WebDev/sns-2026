@@ -105,23 +105,3 @@
     .slider-nav { margin-inline: 1rem; }
   }
 }
-
-.benefits-actions {
-  display: none;
-
-  @include mobile {
-    display: flex;
-    inset-inline: .45rem;
-    max-width: 35.1rem;
-    gap: .6rem;
-    filter: drop-shadow(0 1rem 1.5rem #0000002e);
-
-    .pill {
-      height: 4.4rem;
-      padding-left: 2.2rem;
-      letter-spacing: -.02em;
-    }
-
-    .pill__arrow { width: 4rem; height: 4rem; }
-  }
-}

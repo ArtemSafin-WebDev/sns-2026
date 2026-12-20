@@ -1,0 +1,18 @@
+<section class="charity-timeline{% if organization.projectNote %} charity-timeline--with-note{% endif %}" aria-labelledby="charity-timeline-title">
+  <h3 class="charity-timeline__title" id="charity-timeline-title">Проекты по годам</h3>
+  <dl class="charity-timeline__list">
+    {% for year, descriptions in organization.projects %}
+      <div class="charity-timeline__item">
+        <dt class="charity-timeline__year">{{ year }}</dt>
+        <dd class="charity-timeline__description">
+          {% for description in descriptions %}
+            <p>{{ description }}</p>
+          {% endfor %}
+        </dd>
+      </div>
+    {% endfor %}
+  </dl>
+  {% if organization.projectNote %}
+    <p class="charity-timeline__note">{{ organization.projectNote }}</p>
+  {% endif %}
+</section>

@@ -18,7 +18,7 @@
       </div>
       {{ formField("job-name", "name", "ФИО", { placeholder: "ФИО", autocomplete: "name", required: true }) }}
       {{ formField("job-email", "email", "Электронный адрес", { type: "email", placeholder: "example@example.ru", autocomplete: "email", required: true }) }}
-      {{ fileUpload("job-resume", "resume", [".jpg", ".pdf", ".mov", ".doc", ".docx"], {
+      {{ fileUpload("job-resume", "resume[]", [".jpg", ".pdf", ".mov", ".doc", ".docx"], {
         required: true, prompt: "Прикрепите резюме", icon: "vacancy-file", separator: " / ", multiple: true
       }) }}
       {{ pill("Подписаться", "", "green", { classes: "feedback__submit" }) }}
