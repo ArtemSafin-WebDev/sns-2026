@@ -43,6 +43,7 @@
     font-size: 1.6rem;
     line-height: 2rem;
     overflow-wrap: anywhere;
+    transition: background-color var(--ease);
 
     mark { background: none; color: var(--green); }
     &:hover, &:focus-visible { background: var(--white); }
@@ -132,6 +133,7 @@
     font-weight: 600;
     line-height: 2.8rem;
     letter-spacing: 0;
+    @include underline-transition;
   }
 
   &__snippet {
@@ -150,7 +152,7 @@
     }
   }
 
-  &:is(:hover, :focus-visible) &__title { text-decoration: underline; }
+  &:is(:hover, :focus-visible) &__title { text-decoration-color: currentColor; }
   &:focus-visible { outline-color: var(--white); }
 
   @include mobile {

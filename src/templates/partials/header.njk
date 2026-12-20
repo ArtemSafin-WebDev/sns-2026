@@ -8,23 +8,40 @@
         <a href="mailto:feedback@sns.ru" aria-haspopup="dialog" aria-controls="feedback" data-modal-open="feedback">Обратная связь</a>
         <a href="tel:88007071992">8 800 707 1992</a>
       </div>
-      <div class="site-header__languages">
-        <span class="round-link" aria-current="true">ru</span>
-        <a class="round-link" href="https://en.sns.ru/" lang="en">en</a>
+      <div class="site-header__social">
         {{ socialLink(vk, "-dark") }}
       </div>
       {{ actions("site-header__actions") }}
     </div>
     <div class="site-header__tools">
-      <a class="round-link" href="{{ branchesUrl }}" aria-label="Филиалы">
+      <a class="round-link" id="header-city-trigger" href="{{ branchesUrl }}" aria-label="Выбрать город"
+        aria-haspopup="dialog" aria-controls="city-selection" data-modal-open="city-selection">
         {{ icon("pin", "round-link__default") }}{{ icon("pin-dark", "round-link__inverse") }}
       </a>
-      <a class="round-link" href="{{ searchUrl }}" aria-label="Поиск"{% if isSearch %} aria-current="page"{% endif %}>
+      {% if citySelection.suggestion %}
+        {% include "components/city-popover.njk" %}
+      {% endif %}
+      <a class="round-link site-header__search" href="{{ searchUrl }}" aria-label="Поиск"
+        aria-haspopup="dialog" aria-controls="header-search">
         {{ icon("search", "round-link__default") }}{{ icon("search-dark", "round-link__inverse") }}
       </a>
       <details class="language">
-        <summary class="round-link" aria-label="Выбрать язык">ru</summary>
-        <a class="round-link" href="https://en.sns.ru/" lang="en">en</a>
+        <summary class="round-link language__trigger" aria-label="Выбрать язык. Текущий язык — русский">ru</summary>
+        <div class="language__panel">
+          {{ icon("popover-notch", "language__notch") }}
+          <ul class="language__list">
+            <li>
+              <span class="language__option" aria-current="true">
+                Русский <span class="language__code" aria-hidden="true">RU</span>
+              </span>
+            </li>
+            <li>
+              <a class="language__option" href="https://en.sns.ru/" lang="en" hreflang="en">
+                English <span class="language__code" aria-hidden="true">EN</span>
+              </a>
+            </li>
+          </ul>
+        </div>
       </details>
       {{ socialLink(vk, "-dark" if isGfd or isNotFound else "") }}
       <button class="round-link menu-toggle" type="button" aria-label="Меню" aria-controls="menu" aria-expanded="false">
@@ -33,3 +50,5 @@
     </div>
   </div>
 </header>
+{% include "components/search-panel.njk" %}
+{% include "components/city-dialog.njk" %}

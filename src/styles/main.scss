@@ -1,6 +1,7 @@
 @use 'tokens';
 @use 'base';
 @use 'header';
+@use 'search-panel';
 @use 'page-intro';
 @use 'story';
 @use 'directions';
@@ -22,6 +23,7 @@
 @use 'news-gallery';
 @use 'benefits';
 @use 'modal';
+@use 'city-selection';
 @use 'form-fields';
 @use 'feedback';
 @use 'client-form';

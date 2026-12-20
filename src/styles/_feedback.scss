@@ -5,7 +5,18 @@
   --modal-padding: 4.8rem;
 
   .modal__panel { padding-top: 4.4rem; }
-  .modal__close { inset-block-start: 4.4rem; }
+  .modal__close {
+    --dialog-close-stroke: currentColor;
+    inset-block-start: 4.4rem;
+    transition: background-color var(--ease), color var(--ease);
+
+    @media (width > $mobile) and (hover: hover) {
+      &:hover {
+        background-color: var(--green);
+        color: var(--white);
+      }
+    }
+  }
 
   &__header { margin-bottom: 2rem; }
 

@@ -67,7 +67,13 @@
   }
   &__label { display: grid; gap: .4rem; }
   &__name { font: 500 2rem/2.6rem var(--font-body); letter-spacing: -.02em; }
-  &__year { color: #dddcde; font-size: 1.4rem; line-height: 1.8rem; }
+  &__year {
+    color: #dddcde;
+    font-size: 1.4rem;
+    line-height: 1.8rem;
+
+    @media (width > $mobile) { transition: color var(--ease); }
+  }
 
   @include mobile {
     margin-inline: calc(-1 * var(--gutter));
@@ -118,9 +124,9 @@
   &__link {
     font: 600 1.2rem/1.5rem var(--font-body);
     letter-spacing: -.02em;
-    text-decoration: underline;
+    @include underline-transition(currentColor);
     text-underline-offset: .15em;
-    &:hover { text-decoration: none; }
+    &:hover { text-decoration-color: transparent; }
   }
 
   @include mobile {

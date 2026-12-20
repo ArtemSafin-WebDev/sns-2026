@@ -1,0 +1,14 @@
+<section class="city-popover" id="city-confirmation" aria-labelledby="city-confirmation-title">
+  {{ icon("popover-notch", "city-popover__notch") }}
+  <p class="city-popover__caption">Ваш город</p>
+  <h2 class="city-popover__title" id="city-confirmation-title">{{ citySelection.suggestion.name }}?</h2>
+  <div class="city-popover__actions">
+    {% if citySelection.suggestion.href %}
+      <a class="city-popover__action city-popover__action--confirm" href="{{ citySelection.suggestion.href }}">Все верно</a>
+    {% else %}
+      <button class="city-popover__action city-popover__action--confirm" type="button" data-city-dismiss>Все верно</button>
+    {% endif %}
+    <button class="city-popover__action" type="button" aria-haspopup="dialog" aria-controls="city-selection"
+      data-modal-open="city-selection">Другой город</button>
+  </div>
+</section>

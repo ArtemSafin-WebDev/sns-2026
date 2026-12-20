@@ -46,7 +46,10 @@
     letter-spacing: -.02em;
     .icon { width: 12.05rem; height: 1.4rem; }
   }
-  &__links a:hover, &__emails a:hover { text-decoration: underline; }
+  &__links a, &__emails a {
+    @include underline-transition;
+    &:hover { text-decoration-color: currentColor; }
+  }
 
   @media (width > $mobile) {
     &__middle {
@@ -87,7 +90,8 @@
     &__emails {
       width: 100%;
       gap: 1.6rem .8rem;
-      dd { font-size: 1.4rem; letter-spacing: -.04em; line-height: 1.8rem; text-decoration: underline; }
+      dd { font-size: 1.4rem; letter-spacing: -.04em; line-height: 1.8rem; }
+      a { text-decoration-color: currentColor; }
     }
     &__bottom {
       display: grid;

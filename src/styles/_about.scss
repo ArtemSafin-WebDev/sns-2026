@@ -20,8 +20,12 @@
   color: var(--line);
   font: 500 1.2rem/1.5rem var(--font-body);
   letter-spacing: -.02em;
-  a { flex: none; color: var(--breadcrumbs-link); }
-  a:hover { text-decoration: underline; }
+  a {
+    flex: none;
+    color: var(--breadcrumbs-link);
+    @include underline-transition;
+    &:hover { text-decoration-color: currentColor; }
+  }
 
   &__current {
     min-width: 0;

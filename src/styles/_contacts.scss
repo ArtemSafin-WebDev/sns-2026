@@ -84,7 +84,10 @@
       letter-spacing: -.02em;
     }
 
-    a:hover { text-decoration: underline; }
+    a {
+      @include underline-transition;
+      &:hover { text-decoration-color: currentColor; }
+    }
 
     &--hotline { background: var(--green); color: var(--white); }
   }
@@ -191,7 +194,10 @@
     letter-spacing: -.02em;
     text-decoration: underline;
   }
-  &__address a:hover, &__contacts a:hover { text-decoration: underline; }
+  &__address a, &__contacts a {
+    @include underline-transition;
+    &:hover { text-decoration-color: currentColor; }
+  }
 
   @include mobile {
     gap: .6rem;
@@ -240,6 +246,7 @@
       height: 4rem;
       border-radius: 50%;
       background: var(--surface);
+      transition: background-color var(--ease);
 
       &:hover { background: var(--white); }
     }

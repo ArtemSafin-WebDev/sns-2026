@@ -33,6 +33,18 @@
 {% set isVacancies = pagePath == vacancyUrl %}
 {% set isVacancyDetail = pagePath == "vacancy-detail.html" %}
 {% set isInner = isClient or isAbout or isSponsorship or isBusiness or isGfd or isTeam or isVacancies or isVacancyDetail or isBenefits or isNews or isContacts or isSearch or isSearchResults or isSearchEmpty or pagePath == newsDetailUrl or isTextPage %}
+{% if citySelection is not defined %}
+  {% from "components/city-selection-data.njk" import cityNames %}
+  {% set cityLinks = [] %}
+  {% for name in cityNames %}
+    {% set _ = cityLinks.push({ name: name, href: pagePath + "?city=" + (name | urlencode) }) %}
+  {% endfor %}
+  {% set citySelection = {
+    current: "Москва",
+    suggestion: { name: "Москва" } if pagePath == "index.html" else null,
+    cities: cityLinks
+  } %}
+{% endif %}
 {% from "components/ui.njk" import icon, pill, actions, breadcrumbs, logo, vk, socialLink, socialLinks with context %}
 <!doctype html>
 <html lang="ru">

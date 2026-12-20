@@ -100,6 +100,7 @@ export function initStory(story: HTMLElement, header: HTMLElement, reduced: Medi
   const stage = story.querySelector<HTMLElement>('.story__stage')!;
   const intro = stage.querySelector<HTMLElement>('.intro')!;
   const about = story.querySelector<HTMLElement>('.about')!;
+  const statistics = story.querySelector<HTMLElement>('.stats')!;
   let frames: Frame[];
   let width: number;
   let height: number;
@@ -169,6 +170,7 @@ export function initStory(story: HTMLElement, header: HTMLElement, reduced: Medi
     length('--stats-shift', Math.min(remaining, statsTravel));
 
     about.inert = enter < .5 || leave > .5;
+    statistics.inert = stats === 0;
   }
 
   function measure() {
@@ -178,6 +180,7 @@ export function initStory(story: HTMLElement, header: HTMLElement, reduced: Medi
     const minHeight = parseFloat(getComputedStyle(story).getPropertyValue('--min-height')) * rem;
     const animated = !reduced.matches && window.innerHeight >= minHeight;
     story.classList.toggle('story--animated', animated);
+    if (!animated || mobile) statistics.inert = false;
     if (!animated) {
       stage.removeAttribute('style');
       about.inert = false;

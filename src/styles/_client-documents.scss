@@ -24,8 +24,9 @@
   &__view {
     font: 500 1.4rem/1.8rem var(--font-body);
     color: var(--green);
+    @include underline-transition;
   }
-  &:hover &__view, &:focus-visible &__view { text-decoration: underline; }
+  &:is(:hover, :focus-visible) &__view { text-decoration-color: currentColor; }
 
   &--empty {
     background: transparent;

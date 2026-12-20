@@ -8,6 +8,11 @@ $intro-panel-gap: .4rem;
   }
 }
 
+@mixin underline-transition($color: transparent) {
+  text-decoration: underline $color;
+  transition: text-decoration-color var(--ease);
+}
+
 :root {
   --white: #fff;
   --green: #00a478;

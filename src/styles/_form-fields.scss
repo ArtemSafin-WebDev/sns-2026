@@ -161,6 +161,7 @@
     line-height: 1.7rem;
     letter-spacing: 0;
     overflow-wrap: anywhere;
+    transition: background-color var(--ease);
   }
 
   &__radio:checked + &__label {
@@ -228,8 +229,9 @@
     font-weight: 600;
     line-height: 1.5rem;
     letter-spacing: -.02em;
+    @include underline-transition;
 
-    &:hover { text-decoration: underline; }
+    &:hover { text-decoration-color: currentColor; }
     &:has(:focus-visible) {
       outline: .2rem solid var(--green);
       outline-offset: .3rem;
@@ -324,7 +326,10 @@
       padding-block: max(0rem, calc((var(--check-size) - 1cap) / 2));
     }
 
-    a:hover, a:focus-visible { text-decoration: underline; }
+    a {
+      @include underline-transition;
+      &:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+    }
   }
 }
 
@@ -394,8 +399,9 @@
       color: inherit;
       font: 400 1.4rem/1.8rem var(--font-body);
       letter-spacing: -.04em;
+      transition: border-color var(--ease), text-decoration-color var(--ease);
 
-      &:hover { border-color: var(--green); text-decoration: none; }
+      &:hover { border-color: var(--green); text-decoration-color: transparent; }
       &:has([aria-invalid="true"]) { border-color: var(--field-error); }
     }
 

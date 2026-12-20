@@ -1,0 +1,15 @@
+<dialog class="search-panel" id="header-search" aria-label="Поиск по сайту" data-lenis-prevent>
+  <form class="container search-panel__form" action="{{ searchResultsUrl }}" method="get" role="search">
+    <div class="search-panel__field">
+      {{ icon("search-dark", "search-panel__icon") }}
+      <input class="search-panel__input" type="search" name="q" aria-label="Поиск по сайту"
+        placeholder="Поиск по сайту" enterkeyhint="search" autocomplete="off" required autofocus>
+      <button class="search-panel__submit" type="submit" aria-label="Найти">
+        {{ icon("arrow") }}
+      </button>
+    </div>
+    <button class="search-panel__close" type="button" aria-label="Закрыть поиск">
+      {{ icon("dialog-close") }}
+    </button>
+  </form>
+</dialog>

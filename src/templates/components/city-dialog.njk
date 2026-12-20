@@ -1,0 +1,31 @@
+{% from "components/modal.njk" import modal %}
+
+{% macro cityLink(city, current, placement = "") %}
+  <li class="city-dialog__item{% if placement %} city-dialog__item--{{ placement }}{% endif %}" data-city-item>
+    <a class="city-dialog__link" href="{{ city.href }}"{% if current %} aria-current="true"{% endif %}>
+      <span data-city-name>{{ city.name }}</span>
+      {% if placement == "mobile" %}<span class="city-dialog__current">текущий город</span>{% endif %}
+    </a>
+  </li>
+{% endmacro %}
+
+{% call modal("city-selection", "city-dialog", close=true, returnFocus="header-city-trigger") %}
+  <h2 class="city-dialog__title" id="city-selection-title">Выберите <span>город</span></h2>
+  <label class="city-dialog__field">
+    {{ icon("search-dark", "city-dialog__search-icon") }}
+    <input class="city-dialog__input" type="search" aria-label="Поиск города"
+      placeholder="Начните вводить название" autocomplete="off">
+  </label>
+  <p class="city-dialog__empty" role="status"></p>
+  <div class="city-dialog__scroll">
+    <ul class="city-dialog__list">
+      {% for city in citySelection.cities %}
+        {% if city.name == citySelection.current %}{{ cityLink(city, true, "mobile") }}{% endif %}
+      {% endfor %}
+      {% for city in citySelection.cities %}
+        {% set isCurrentCity = city.name == citySelection.current %}
+        {{ cityLink(city, isCurrentCity, "desktop" if isCurrentCity else "") }}
+      {% endfor %}
+    </ul>
+  </div>
+{% endcall %}
