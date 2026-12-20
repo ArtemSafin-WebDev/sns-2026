@@ -1,0 +1,18 @@
+<form class="search-form container{% if isSearchResults %} search-form--results{% elif isSearchEmpty %} search-form--empty{% endif %}"
+  action="{{ searchResultsUrl }}" method="get" role="search">
+  <label class="form-field__label search-form__label" for="search-query">Что ищем?</label>
+  <div class="search-form__field">
+    <input class="form-field__control search-form__input" type="search" id="search-query" name="q"
+      value="{{ searchQuery | default('') }}" placeholder="Введите запрос" autocomplete="off">
+    {{ pill("Найти", "", "green", { classes: "search-form__submit" }) }}
+    {% if searchSuggestions.length %}
+      <ul class="search-form__suggestions" aria-label="Подсказки поиска" role="list" data-lenis-prevent>
+        {% for suggestion in searchSuggestions %}
+          <li>
+            <a class="search-form__suggestion" href="{{ suggestion.href }}"><mark>{{ suggestion.match }}</mark>{{ suggestion.text }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</form>

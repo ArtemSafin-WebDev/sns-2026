@@ -1,0 +1,16 @@
+{% set sections = [
+  ["О компании", aboutUrl],
+  ["Направления бизнеса", businessUrl],
+  ["Вакансии", vacancyUrl],
+  ["Контакты", contactsUrl]
+] %}
+
+<section class="search-empty container" aria-labelledby="search-empty-title">
+  <h2 class="search-empty__title" id="search-empty-title">По запросу «{{ searchQuery }}» ничего не найдено</h2>
+  <p class="search-empty__description">Проверьте написание или попробуйте другой запрос. Возможно, вам нужны разделы:</p>
+  <ul class="search-empty__links" role="list">
+    {% for label, href in sections %}
+      <li>{{ pill(label, href, "ghost", { classes: "search-empty__link", arrow: "result-arrow-light" }) }}</li>
+    {% endfor %}
+  </ul>
+</section>

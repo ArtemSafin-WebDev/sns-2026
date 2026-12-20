@@ -1,0 +1,44 @@
+{% from "components/search-result.njk" import searchResult %}
+{% set results = [
+  {
+    category: "О компании",
+    title: "История",
+    href: "about.html#history",
+    snippet: [
+      { text: "2017 — начало дистрибуции инновационного продукта от «Бритиш Американ Тобакко» — системы нагревания табака " },
+      { text: "glo", match: true },
+      { text: "™." }
+    ]
+  },
+  {
+    category: "Направления бизнеса",
+    title: "BFT (ex-ITMS)",
+    href: "https://sns.ru/business-lines/BFT/",
+    snippet: [
+      { text: "…альтернативную инновационную продукцию — системы нагревания табака " },
+      { text: "glo", match: true },
+      { text: ". BFT принадлежит фабрика в Санкт-Петербурге…" }
+    ]
+  },
+  {
+    category: "О компании",
+    title: "С момента основания",
+    href: "about.html#statistics",
+    snippet: [
+      { text: "25,9 млрд+ стиков для " },
+      { text: "glo", match: true },
+      { text: "™ и 10 млн+ устройств " },
+      { text: "glo", match: true, mobileOnly: true },
+      { text: "™ продано с 1992 года." }
+    ]
+  }
+] %}
+
+<section class="search-results container" aria-labelledby="search-results-title">
+  <h2 class="search-results__title" id="search-results-title">Найдено 14 результатов по запросу «{{ searchQuery }}»</h2>
+  <ul class="search-results__list" role="list">
+    {% for result in results %}
+      <li>{{ searchResult(result) }}</li>
+    {% endfor %}
+  </ul>
+</section>

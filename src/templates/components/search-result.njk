@@ -1,0 +1,15 @@
+{% macro searchResult(result) %}
+  <a class="search-result" href="{{ result.href }}">
+    <span class="search-result__category">{{ result.category }}</span>
+    <h3 class="search-result__title">{{ result.title }}</h3>
+    <p class="search-result__snippet">
+      {%- for part in result.snippet -%}
+        {%- if part.match -%}
+          <mark{% if part.mobileOnly %} data-mobile-only{% endif %}>{{ part.text }}</mark>
+        {%- else -%}
+          {{ part.text }}
+        {%- endif -%}
+      {%- endfor -%}
+    </p>
+  </a>
+{% endmacro %}

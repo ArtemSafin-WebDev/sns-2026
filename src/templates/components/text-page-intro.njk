@@ -1,0 +1,10 @@
+{% from "components/ui.njk" import breadcrumbs with context %}
+
+{% macro textPageIntro(title, options = {}) %}
+  <header class="text-page-intro container{% if options.variant %} text-page-intro--{{ options.variant }}{% endif %}">
+    <div class="text-page-intro__panel">
+      {{ breadcrumbs(options.current or title, options.parents or []) }}
+      <h1 class="text-page-intro__title">{{ title }}</h1>
+    </div>
+  </header>
+{% endmacro %}

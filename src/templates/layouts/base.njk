@@ -20,6 +20,11 @@
 {% set isNews = pagePath == newsUrl %}
 {% set newsDetailUrl = "news-detail.html" %}
 {% set privacyPolicyUrl = "privacy-policy.html" %}
+{% set searchUrl = "search.html" %}
+{% set searchResultsUrl = "search-results.html" %}
+{% set isSearch = pagePath == searchUrl %}
+{% set isSearchResults = pagePath == searchResultsUrl %}
+{% set isSearchEmpty = pagePath == "search-empty.html" %}
 {% set isNotFound = pagePath == "404.html" %}
 {% set contactsUrl = "contacts.html" %}
 {% set isContacts = pagePath == contactsUrl %}
@@ -27,7 +32,7 @@
 {% set vacancyUrl = "vacancies.html" %}
 {% set isVacancies = pagePath == vacancyUrl %}
 {% set isVacancyDetail = pagePath == "vacancy-detail.html" %}
-{% set isInner = isClient or isAbout or isSponsorship or isBusiness or isGfd or isTeam or isVacancies or isVacancyDetail or isBenefits or isNews or isContacts or pagePath == newsDetailUrl or isTextPage %}
+{% set isInner = isClient or isAbout or isSponsorship or isBusiness or isGfd or isTeam or isVacancies or isVacancyDetail or isBenefits or isNews or isContacts or isSearch or isSearchResults or isSearchEmpty or pagePath == newsDetailUrl or isTextPage %}
 {% from "components/ui.njk" import icon, pill, actions, breadcrumbs, logo, vk, socialLink, socialLinks with context %}
 <!doctype html>
 <html lang="ru">

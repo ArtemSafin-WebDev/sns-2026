@@ -28,6 +28,23 @@
     .breadcrumbs { gap: .6rem; }
     &__title { margin: 3.1rem 0 0; font-size: 2.4rem; line-height: 2.4rem; }
   }
+
+  &--search {
+    margin-bottom: 5rem;
+
+    .breadcrumbs {
+      --breadcrumbs-link: var(--muted);
+      --breadcrumbs-current: var(--ink);
+      gap: .8rem;
+    }
+
+    .text-page-intro__title { margin-top: 11.5rem; }
+
+    @include mobile {
+      margin-bottom: 3rem;
+      .text-page-intro__title { margin-top: 5.5rem; }
+    }
+  }
 }
 
 .text-page-content {

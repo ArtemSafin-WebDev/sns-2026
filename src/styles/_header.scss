@@ -281,20 +281,3 @@
     .site-nav__summary { color: var(--secondary); }
   }
 }
-
-html:has(.search[open]) { overflow: hidden; }
-
-.search {
-  width: min(52rem, 92%);
-  padding: 2rem;
-  border: none;
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink);
-  &::backdrop { background: #201d24aa; }
-  &__form { display: flex; align-items: center; gap: 1rem; }
-  &__input { flex: 1; min-width: 0; padding: 1rem; font-size: 1.6rem; }
-  &__results { display: grid; max-height: 55svh; overflow-y: auto; }
-  &__results a { padding: 1rem; }
-  &__results a:hover { color: var(--green); }
-}

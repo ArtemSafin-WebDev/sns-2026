@@ -3,10 +3,6 @@ export function initHeader(header: HTMLElement) {
   const menu = header.querySelector<HTMLElement>('#menu')!;
   const groups = header.querySelectorAll('details');
   const background = document.querySelectorAll<HTMLElement>('main, footer');
-  const dialog = document.querySelector<HTMLDialogElement>('#search')!;
-  const input = dialog.querySelector('input')!;
-  const results = dialog.querySelector('.search__results')!;
-  const links = header.querySelectorAll<HTMLAnchorElement>('.site-nav a, .site-header__contacts a');
 
   if (header.classList.contains('site-header--inner')) {
     const updateScrolledState = () => header.classList.toggle('site-header--scrolled', window.scrollY > 0);
@@ -48,8 +44,7 @@ export function initHeader(header: HTMLElement) {
         toggle.focus({ preventScroll: true });
       }
       closeMenu();
-      dialog.close();
-    } else if (!target.closest('details, .site-header--open') && !dialog.open) {
+    } else if (!target.closest('details, .site-header--open')) {
       closeMenu();
     }
   });
@@ -62,19 +57,4 @@ export function initHeader(header: HTMLElement) {
   new ResizeObserver(() => {
     if (!toggle.offsetWidth) closeMenu();
   }).observe(toggle);
-
-  function filter() {
-    results.replaceChildren();
-    const query = input.value.toLowerCase().trim();
-    links.forEach(link => {
-      if (link.textContent?.toLowerCase().includes(query)) results.append(link.cloneNode(true));
-    });
-    if (!results.childElementCount) results.textContent = 'Разделы не найдены';
-  }
-  input.addEventListener('input', filter);
-  header.querySelector('[aria-controls="search"]')!.addEventListener('click', () => {
-    input.value = '';
-    filter();
-    dialog.showModal();
-  });
 }

@@ -19,9 +19,9 @@
       <a class="round-link" href="{{ branchesUrl }}" aria-label="Филиалы">
         {{ icon("pin", "round-link__default") }}{{ icon("pin-dark", "round-link__inverse") }}
       </a>
-      <button class="round-link" type="button" aria-label="Поиск" aria-controls="search" aria-haspopup="dialog">
+      <a class="round-link" href="{{ searchUrl }}" aria-label="Поиск"{% if isSearch %} aria-current="page"{% endif %}>
         {{ icon("search", "round-link__default") }}{{ icon("search-dark", "round-link__inverse") }}
-      </button>
+      </a>
       <details class="language">
         <summary class="round-link" aria-label="Выбрать язык">ru</summary>
         <a class="round-link" href="https://en.sns.ru/" lang="en">en</a>
@@ -33,10 +33,3 @@
     </div>
   </div>
 </header>
-<dialog class="search" id="search" aria-label="Поиск по разделам" data-lenis-prevent>
-  <form method="dialog" class="search__form">
-    <input class="search__input" type="search" placeholder="Поиск по разделам" aria-label="Поиск по разделам" autofocus>
-    <button class="round-link" aria-label="Закрыть поиск">×</button>
-  </form>
-  <div class="search__results" aria-live="polite"></div>
-</dialog>

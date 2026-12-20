@@ -1,0 +1,7 @@
+{% extends "layouts/search.njk" %}
+{% set searchPageTitle = "Ничего не найдено" %}
+{% set searchQuery = "абвгд" %}
+
+{% block search_results %}
+  {% include "search/empty.njk" %}
+{% endblock %}

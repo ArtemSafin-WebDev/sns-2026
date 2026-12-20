@@ -1,0 +1,9 @@
+{% extends "layouts/base.njk" %}
+{% set title = (searchPageTitle or "Поиск по сайту") + " — Группа компаний «СНС»" %}
+
+{% block content %}
+  {% from "components/text-page-intro.njk" import textPageIntro with context %}
+  {{ textPageIntro("Поиск по сайту", { current: "Поиск", variant: "search" }) }}
+  {% include "search/form.njk" %}
+  {% block search_results %}{% endblock %}
+{% endblock %}

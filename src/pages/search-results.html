@@ -1,0 +1,7 @@
+{% extends "layouts/search.njk" %}
+{% set searchPageTitle = "Результаты поиска" %}
+{% set searchQuery = "glo" %}
+
+{% block search_results %}
+  {% include "search/results.njk" %}
+{% endblock %}

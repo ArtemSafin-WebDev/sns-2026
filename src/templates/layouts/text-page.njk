@@ -3,12 +3,8 @@
 {% set title = pageHeading + " — Группа компаний «СНС»" %}
 
 {% block content %}
-  <header class="text-page-intro container">
-    <div class="text-page-intro__panel">
-      {{ breadcrumbs(pageHeading, pageParents or []) }}
-      <h1 class="text-page-intro__title">{{ pageHeading }}</h1>
-    </div>
-  </header>
+  {% from "components/text-page-intro.njk" import textPageIntro with context %}
+  {{ textPageIntro(pageHeading, { parents: pageParents }) }}
 
   <div class="text-page-content container">
     <div class="text-page-content__body rich-text">

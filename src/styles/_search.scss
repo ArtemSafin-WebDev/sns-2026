@@ -1,0 +1,216 @@
+@use 'tokens' as *;
+
+.search-form {
+  display: grid;
+  gap: .8rem;
+  margin-bottom: 16rem;
+
+  &__label { color: var(--white); }
+
+  &__field {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+  }
+
+  &__input {
+    &::-webkit-search-cancel-button { display: none; }
+    &:focus-visible { outline-offset: -.1rem; }
+  }
+
+  .pill.search-form__submit { font-weight: 500; }
+
+  &__suggestions {
+    position: absolute;
+    z-index: 1;
+    inset: calc(100% + .8rem) 0 auto;
+    max-height: min(42rem, 55dvh);
+    padding-block: .8rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border-radius: 2rem;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  &__input:placeholder-shown ~ &__suggestions { display: none; }
+  &__input:not(:placeholder-shown):has(~ &__suggestions) { border-color: var(--green); }
+
+  &__suggestion {
+    display: block;
+    padding: 1.2rem 2rem;
+    font-size: 1.6rem;
+    line-height: 2rem;
+    overflow-wrap: anywhere;
+
+    mark { background: none; color: var(--green); }
+    &:hover, &:focus-visible { background: var(--white); }
+    &:focus-visible { outline-offset: -.2rem; }
+  }
+
+  @include mobile {
+    margin-bottom: 6rem;
+
+    &__field { grid-template-columns: minmax(0, 1fr); }
+
+    .pill.search-form__submit {
+      height: 5.4rem;
+      padding-left: 3rem;
+      letter-spacing: -.02em;
+
+      .pill__arrow { width: 5rem; height: 5rem; }
+    }
+
+    &__suggestion { font-size: 1.4rem; line-height: 1.8rem; }
+  }
+
+  &--results {
+    margin-bottom: 7rem;
+
+    @include mobile { margin-bottom: 4rem; }
+  }
+
+  &--empty { margin-bottom: 4rem; }
+}
+
+.search-results {
+  max-width: calc(76rem + 2 * var(--gutter));
+  margin-bottom: 9rem;
+
+  &__title {
+    margin-bottom: 3.4rem;
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 2.6rem;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+
+  &__list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @include mobile {
+    max-width: var(--container);
+    margin-bottom: 4rem;
+
+    &__title {
+      margin-bottom: 1rem;
+      color: var(--field-border);
+      font-size: 1.4rem;
+      font-weight: 400;
+      line-height: 1.8rem;
+      letter-spacing: -.04em;
+    }
+  }
+}
+
+.search-result {
+  display: grid;
+  justify-items: start;
+  padding: 2rem 3.6rem 2.4rem 2.4rem;
+  border-radius: 2.4rem;
+  background: var(--footer);
+  overflow-wrap: anywhere;
+
+  &__category {
+    margin-bottom: 1.7rem;
+    padding: 1.1rem 2rem;
+    border-radius: 10rem;
+    background: var(--muted);
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+    letter-spacing: -.02em;
+  }
+
+  &__title {
+    margin-bottom: .8rem;
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 2.8rem;
+    letter-spacing: 0;
+  }
+
+  &__snippet {
+    color: var(--surface);
+    font-size: 1.6rem;
+    line-height: 2rem;
+    letter-spacing: -.04em;
+
+    mark {
+      background: transparent;
+      color: #33b995;
+
+      @media (width > $mobile) {
+        &[data-mobile-only] { color: inherit; }
+      }
+    }
+  }
+
+  &:is(:hover, :focus-visible) &__title { text-decoration: underline; }
+  &:focus-visible { outline-color: var(--white); }
+
+  @include mobile {
+    padding: 1.6rem;
+    border-radius: 2rem;
+
+    &__category, &__title { margin-bottom: 1rem; }
+    &__title { font-size: 2rem; line-height: 2.4rem; letter-spacing: -.02em; }
+    &__snippet {
+      font-size: 1.4rem;
+      line-height: 1.8rem;
+
+      mark { color: var(--green); }
+    }
+  }
+}
+
+.search-empty {
+  max-width: calc(76rem + 2 * var(--gutter));
+  margin-bottom: 17rem;
+
+  &__title {
+    margin-bottom: 1.4rem;
+    font: 500 3.6rem/3.6rem var(--font-display);
+    letter-spacing: -.06em;
+    overflow-wrap: anywhere;
+  }
+
+  &__description {
+    margin-bottom: 2rem;
+    color: var(--surface);
+    font-size: 1.6rem;
+    line-height: 2rem;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+  }
+
+  .pill.search-empty__link {
+    height: 4.6rem;
+    padding-left: 2.2rem;
+    letter-spacing: -.02em;
+
+    .pill__arrow {
+      width: 4rem;
+      height: 4rem;
+      background: var(--green);
+    }
+  }
+
+  @include mobile {
+    max-width: var(--container);
+    margin-bottom: 4rem;
+    padding-inline: calc(var(--gutter) + 1rem);
+
+    &__title { margin-bottom: 1.2rem; font-size: 2.4rem; line-height: 2.4rem; }
+    &__description { margin-bottom: 1.2rem; font-size: 1.4rem; line-height: 1.8rem; }
+    &__links { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
+  }
+}
