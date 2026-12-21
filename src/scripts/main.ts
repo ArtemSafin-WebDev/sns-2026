@@ -64,6 +64,30 @@ const companyNav = document.querySelector<HTMLElement>('.company-nav');
 if (companyNav) initAbout(companyNav, reduced);
 if (story) initStory(story, header, reduced);
 
+const careerVideo = document.querySelector<HTMLVideoElement>('.career__team');
+if (careerVideo) {
+  const visibilityThreshold = .25;
+  let visible = false;
+
+  const updatePlayback = () => {
+    if (!visible || reduced.matches) {
+      careerVideo.pause();
+    } else if (!careerVideo.ended && careerVideo.paused && careerVideo.readyState >= careerVideo.HAVE_ENOUGH_DATA) {
+      void careerVideo.play().catch(() => {
+        // Если браузер блокирует автовоспроизведение, виден постер.
+      });
+    }
+  };
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= visibilityThreshold;
+    updatePlayback();
+  }, { threshold: visibilityThreshold });
+  observer.observe(careerVideo);
+  careerVideo.addEventListener('canplaythrough', updatePlayback);
+  reduced.addEventListener('change', updatePlayback);
+}
+
 const assortment = document.querySelector<HTMLElement>('.assortment');
 if (assortment) initAssortment(assortment, reduced);
 

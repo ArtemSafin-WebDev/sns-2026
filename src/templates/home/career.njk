@@ -1,7 +1,10 @@
 <section class="career container" id="career">
   <h2 class="display-title career__title">Ваша карьера <span class="display-title__line">в нашей <span>команде</span></span></h2>
   {{ pill("Вакансии", vacancyUrl, "green") }}
-  <img class="career__team" src="{{ sourceUrl('assets/images/career.webp') }}" loading="lazy" width="1366" height="722" alt="">
+  <video class="career__team"
+    src="{{ sourceUrl('assets/videos/career.mp4') }}"
+    poster="{{ sourceUrl('assets/images/career-poster.webp') }}"
+    width="1366" height="722" preload="auto" muted playsinline aria-hidden="true"></video>
 </section>
 
 {% include "components/growth.njk" %}

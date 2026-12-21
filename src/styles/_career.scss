@@ -38,9 +38,13 @@
     z-index: 1;
   }
   &__team {
+    display: block;
     width: calc(100% + var(--gutter) * 2);
     height: auto;
     margin: -2.3rem calc(-1 * var(--gutter)) 0;
+    mask-image: linear-gradient(to right, transparent, black 2% 98%, transparent),
+      linear-gradient(transparent, black 8% 95%, transparent);
+    mask-composite: intersect;
   }
 
   @include mobile {
@@ -49,7 +53,7 @@
     .display-title__line { padding-right: 20%; }
     .display-title__line span { margin-left: 15%; }
     .pill { margin-top: 3.1rem; }
-    &__team { margin-top: 1.8rem; margin-bottom: -6.4%; }
+    &__team { margin-top: 1.8rem; }
   }
 }
 
