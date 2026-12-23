@@ -8,11 +8,13 @@ export async function initVacancyMap(root: HTMLElement) {
   const status = root.querySelector<HTMLElement>('[data-map-status]')!;
   const zoom = root.querySelector<HTMLElement>('[data-map-zoom]')!;
   const popup = root.querySelector<HTMLElement>('.job-popup')!;
+  const pin = root.querySelector<HTMLTemplateElement>('[data-map-pin]')!.content.querySelector('button')!;
   const points = Array.from(root.querySelectorAll<HTMLTemplateElement>('[data-map-point]'), template => {
     const [lon, lat] = template.dataset.coordinates!.split(',').map(Number);
     return { coordinates: [lon, lat] as LngLat, count: Number(template.dataset.count), template };
   });
-  const { api, map } = await createMap(root, { center: [37.618, 55.752], zoom: 6.5 });
+  const center = root.dataset.mapCenter!.split(',').map(Number) as LngLat;
+  const { api, map } = await createMap(root, { center, zoom: Number(root.dataset.mapZoomLevel) });
   let active: HTMLButtonElement | undefined;
 
   function closePopup() {
@@ -75,9 +77,7 @@ export async function initVacancyMap(root: HTMLElement) {
     for (const { cities } of groups) {
       const point = cities[0];
       const count = cities.reduce((sum, city) => sum + city.count, 0);
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'job-pin';
+      const button = pin.cloneNode(true) as HTMLButtonElement;
       button.textContent = String(count);
       if (cities.length === 1) {
         button.setAttribute('aria-label', point.template.content.querySelector('h3')!.textContent!);
@@ -85,7 +85,8 @@ export async function initVacancyMap(root: HTMLElement) {
         button.setAttribute('aria-controls', popup.id);
         button.addEventListener('click', () => openPopup(button, point));
       } else {
-        button.setAttribute('aria-label', 'Приблизить группу городов. Вакансий: ' + count);
+        const label = root.dataset.mapClusterLabel?.replace('{count}', String(count));
+        if (label) button.setAttribute('aria-label', label);
         button.addEventListener('click', () => map.setLocation(mapLocation(cities)));
       }
       const marker = new api.YMapMarker({ coordinates: point.coordinates, hideOutsideViewport: true }, button);

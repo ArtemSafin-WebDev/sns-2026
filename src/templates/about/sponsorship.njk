@@ -20,7 +20,12 @@
     <div class="swiper-wrapper">
       {% for image, name, description, href in projects %}
         <a class="project-card swiper-slide" href="{{ href }}">
-          <div class="project-card__photo project-card__photo--{{ image }}"></div>
+          <div class="project-card__photo">
+            <img class="project-card__image project-card__image--desktop"
+              src="{{ sourceUrl('assets/images/about/' + image + '.webp') }}" alt="" loading="lazy">
+            <img class="project-card__image project-card__image--mobile"
+              src="{{ sourceUrl('assets/images/about/' + image + '-mobile.webp') }}" alt="" loading="lazy">
+          </div>
           <h3 class="project-card__name">{{ name }}</h3>
           <p class="project-card__description">{{ description }}</p>
           {{ icon("arrow-plain", "project-card__arrow") }}

@@ -1,4 +1,4 @@
-{% macro direction(name, title, description, href, poster) %}
+{% macro direction(name, title, description, href, poster, video) %}
   <a id="{{ name }}" class="direction direction--{{ name }}" href="{{ href }}">
     {% if name == "business" %}
       <div class="brands swiper" aria-hidden="true">
@@ -10,7 +10,9 @@
       </div>
     {% else %}
       <div class="direction__media" aria-hidden="true">
-        <video class="direction__video" poster="{{ sourceUrl('assets/images/' + poster + '.webp') }}" preload="none" muted playsinline loop></video>
+        <video class="direction__video" src="{{ sourceUrl('assets/videos/' + video) }}"
+          poster="{{ sourceUrl('assets/images/' + poster + '.webp') }}"
+          preload="none" muted playsinline loop data-video-in-view></video>
       </div>
     {% endif %}
     <h2 class="direction__title">{{ title }}</h2>
@@ -21,7 +23,7 @@
 
 <section class="directions container" aria-label="Группа компаний СНС">
   {{ direction("business", "Бизнес", "Дистрибуция товаров FMCG<br>Логистика<br>Управление недвижимостью", businessUrl) }}
-  {{ direction("geography", "География", "Более 100 филиалов <br>от Калининграда <br>до Камчатки", aboutUrl + "#geography", "map-static") }}
-  {{ direction("history", "История", "История успеха<br>длиной 34+ года", aboutUrl + "#history", "history") }}
-  {{ direction("sponsorship", "Спонсорство", "Поддержка культурного и духовного<br>возрождения России", sponsorshipUrl, "sponsor") }}
+  {{ direction("geography", "География", "Более 100 филиалов <br>от Калининграда <br>до Камчатки", aboutUrl + "#geography", "map-static", "geography.mp4") }}
+  {{ direction("history", "История", "История успеха<br>длиной 34+ года", aboutUrl + "#history", "history", "history.mp4") }}
+  {{ direction("sponsorship", "Спонсорство", "Поддержка культурного и духовного<br>возрождения России", sponsorshipUrl, "sponsor", "sponsorship.mp4") }}
 </section>

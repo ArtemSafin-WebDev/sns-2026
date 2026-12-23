@@ -1,7 +1,5 @@
 import type { LngLat, YMapLocationRequest } from '@yandex/ymaps3-types';
 
-const MAP_KEY = import.meta.env.VITE_YANDEX_MAPS_KEY || '83ad438c-b8e6-4cce-80e0-845e96b01225';
-
 export function mapLocation(points: { coordinates: LngLat }[], zoom = 14): YMapLocationRequest {
   const longitudes = points.map(({ coordinates }) => coordinates[0]);
   const latitudes = points.map(({ coordinates }) => coordinates[1]);
@@ -14,18 +12,16 @@ export function mapLocation(points: { coordinates: LngLat }[], zoom = 14): YMapL
   return { bounds: [[west, north], [east, south]] };
 }
 
-function loadMapApi(): Promise<typeof ymaps3> {
+function loadMapApi(url: string): Promise<typeof ymaps3> {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    const url = new URL('https://api-maps.yandex.ru/v3/');
-    url.search = new URLSearchParams({ apikey: MAP_KEY, lang: 'ru_RU' }).toString();
-    script.src = url.href;
+    script.src = url;
     script.referrerPolicy = 'strict-origin-when-cross-origin';
 
     const fail = () => {
       window.clearTimeout(timeout);
       script.remove();
-      reject(new Error('Не удалось загрузить Яндекс Карты'));
+      reject(new Error('Failed to load the map API'));
     };
     const timeout = window.setTimeout(fail, 10000);
 
@@ -48,7 +44,9 @@ function loadMapApi(): Promise<typeof ymaps3> {
 export async function createMap(root: HTMLElement, location: YMapLocationRequest) {
   const canvas = root.querySelector<HTMLElement>('[data-map-canvas]')!;
   const zoom = root.querySelector<HTMLElement>('[data-map-zoom]')!;
-  const api = await loadMapApi();
+  const url = root.dataset.mapApiUrl;
+  if (!url) throw new Error('Missing data-map-api-url');
+  const api = await loadMapApi(url);
   const { YMap, YMapDefaultSchemeLayer, YMapDefaultFeaturesLayer } = api;
   const map = new YMap(canvas, {
     location,

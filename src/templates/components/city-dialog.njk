@@ -16,7 +16,7 @@
     <input class="city-dialog__input" type="search" aria-label="Поиск города"
       placeholder="Начните вводить название" autocomplete="off">
   </label>
-  <p class="city-dialog__empty" role="status"></p>
+  <p class="city-dialog__empty" role="status" data-empty-message="Города не найдены"></p>
   <div class="city-dialog__scroll">
     <ul class="city-dialog__list">
       {% for city in citySelection.cities %}

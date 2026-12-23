@@ -43,7 +43,7 @@ export function initCitySelection(header: HTMLElement) {
       item.hidden = !matches;
       hasMatches ||= matches;
     }
-    empty.textContent = hasMatches ? '' : 'Города не найдены';
+    empty.textContent = hasMatches ? '' : empty.dataset.emptyMessage ?? '';
     viewport.scrollTop = 0;
     updateScrollFade();
   }

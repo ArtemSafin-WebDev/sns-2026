@@ -11,9 +11,11 @@
     <div class="branches__filter" data-branch-city>
       {{ radioSelect("branch-city", "branch-city", "Город", cities[0].name, cityOptions, selected=cities[0].id) }}
     </div>
-    <div class="branch-map" data-branch-map>
+    <div class="branch-map" data-branch-map data-map-api-url="{{ mapApiUrl }}">
       <div class="branch-map__canvas" role="region" aria-label="Расположение филиалов на карте" data-map-canvas data-lenis-prevent-touch></div>
-      <p class="branch-map__status" data-map-status>Открыть карту можно по адресу филиала</p>
+      <p class="branch-map__status" role="status" data-map-status
+        data-loading-message="Загружаем карту…"
+        data-error-message="Карта недоступна. Адреса филиалов можно открыть в Яндекс Картах.">Открыть карту можно по адресу филиала</p>
       {% include "components/map-zoom.njk" %}
       <template data-map-marker>
         <div class="branch-pin" role="img">

@@ -1,5 +1,6 @@
 {% macro newsGallery(photos, label) %}
-  <div class="news-gallery" role="group" aria-label="{{ label }}">
+  <div class="news-gallery" role="group" aria-label="{{ label }}"
+    data-slide-label="{% raw %}{{index}} из {{slidesLength}}{% endraw %}">
     <div class="news-gallery__slider swiper">
       <div class="swiper-wrapper">
         {% for photo in photos %}
@@ -10,5 +11,8 @@
       </div>
     </div>
     <div class="news-gallery__dots"></div>
+    <template data-gallery-dot>
+      <button type="button" aria-label="Фото {index}"></button>
+    </template>
   </div>
 {% endmacro %}

@@ -4,7 +4,8 @@
 {% block content %}
   {% from "components/page-intro.njk" import pageIntro with context %}
   {{ pageIntro("benefits", "Бенефиты", "Люди — ключевая ценность ГК «СНС»", {
-    parents: [["Команда и карьера", teamUrl]]
+    parents: [["Команда и карьера", teamUrl]],
+    image: { src: "benefits/office.webp", mobileSrc: "benefits/office-mobile.webp", alt: "", loading: "lazy" }
   }) }}
   {% include "benefits/sections.njk" %}
   {{ actions("actions--fixed") }}

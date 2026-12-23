@@ -3,7 +3,10 @@
 
 {% block content %}
   {% from "components/page-intro.njk" import pageIntro with context %}
-  {{ pageIntro("team", "Команда", "Работа в ГК «СНС» — твоя история успеха", { titleSuffix: "и карьера" }) }}
+  {{ pageIntro("team", "Команда", "Работа в ГК «СНС» — твоя история успеха", {
+    titleSuffix: "и карьера",
+    image: { src: "team/office.webp", mobileSrc: "team/office-mobile.webp", alt: "", loading: "lazy" }
+  }) }}
   {% include "components/growth.njk" %}
   {% include "team/vacancies.njk" %}
   {% include "team/signup.njk" %}

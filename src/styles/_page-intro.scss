@@ -38,7 +38,6 @@
     height: 34rem;
     overflow: hidden;
     border-radius: 2.4rem;
-    background: var(--page-intro-photo, none) center / cover no-repeat;
   }
 
   &__photo {
@@ -91,23 +90,17 @@
 
   &--team {
     --page-intro-space: 9rem;
-    --page-intro-photo: url('../assets/images/team/office.webp');
 
-    @include mobile {
-      --page-intro-space: 6.6rem;
-      --page-intro-photo: url('../assets/images/team/office-mobile.webp');
-    }
+    @include mobile { --page-intro-space: 6.6rem; }
   }
 
   &--benefits {
     --page-intro-space: 11rem;
     --page-intro-description-top: 2rem;
-    --page-intro-photo: url('../assets/images/benefits/office.webp');
 
     @include mobile {
       --page-intro-space: 5.4rem;
       --page-intro-description-top: 4.6rem;
-      --page-intro-photo: url('../assets/images/benefits/office-mobile.webp');
     }
   }
 }

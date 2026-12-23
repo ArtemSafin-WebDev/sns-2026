@@ -5,7 +5,9 @@
   {% set document = options.label %}
   {% set formats = types | join(options.separator or ", ") %}
   <div class="file-upload{% if document %} file-upload--document{% endif %}{% if options.framed %} file-upload--framed{% endif %}" data-field data-file-upload
-    {% if document and not options.framed %}data-file-drop{% endif %}>
+    {% if document and not options.framed %}data-file-drop
+      data-file-type-message="Прикрепите файл в формате {{ types | join(', ') }}."
+      data-file-count-message="Прикрепите один файл."{% endif %}>
     {% if document %}
       {{ icon("file", "file-upload__document file-upload__document--desktop") }}
       {{ icon("file-mobile", "file-upload__document file-upload__document--mobile") }}
@@ -40,7 +42,7 @@
       <template data-file-row>
         <li class="file-upload__file">
           <span class="file-upload__name" data-file-name></span>
-          <button class="file-upload__remove" type="button" aria-label="Удалить файл" data-file-remove>{{ icon("dialog-close") }}</button>
+          <button class="file-upload__remove" type="button" aria-label="Удалить файл {name}" data-file-remove>{{ icon("dialog-close") }}</button>
         </li>
       </template>
     {% else %}

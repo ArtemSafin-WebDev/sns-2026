@@ -55,30 +55,46 @@ const branches = document.querySelector<HTMLElement>('[data-branches]')!;
 const city = branches.querySelector<HTMLElement>('[data-branch-city]')!;
 const count = branches.querySelector<HTMLElement>('[data-branch-count]')!;
 const map = branches.querySelector<HTMLElement>('[data-branch-map]')!;
+const status = map.querySelector<HTMLElement>('[data-map-status]')!;
+const emptyMessage = status.textContent;
 const lists = new Map(Array.from(branches.querySelectorAll<HTMLElement>('[data-city-offices]'), list => [list.dataset.cityOffices!, list]));
+let selectedList: HTMLElement | undefined;
 let offices: Office[] = [];
 let renderMap: (() => void) | undefined;
+let loadingMap = false;
+
+function updateMap() {
+  if (!offices.length) status.textContent = emptyMessage;
+  if (renderMap) {
+    renderMap();
+    return;
+  }
+  if (loadingMap || !offices.length) return;
+
+  loadingMap = true;
+  status.textContent = status.dataset.loadingMessage ?? '';
+  void createBranchMap(map, () => offices).then(render => {
+    renderMap = render;
+  }).catch(() => {
+    status.hidden = false;
+    status.textContent = offices.length ? status.dataset.errorMessage ?? '' : emptyMessage;
+  }).finally(() => {
+    loadingMap = false;
+  });
+}
 
 function selectCity() {
   const selected = city.querySelector<HTMLInputElement>('input:checked');
   const currentList = selected && lists.get(selected.value);
-  if (!currentList) return;
+  if (!currentList || currentList === selectedList) return;
 
+  selectedList = currentList;
   for (const list of lists.values()) list.hidden = list !== currentList;
   count.textContent = currentList.dataset.count!;
   offices = readOffices(currentList);
-  renderMap?.();
+  updateMap();
 }
 
 city.addEventListener('change', selectCity);
 window.addEventListener('pageshow', selectCity);
 selectCity();
-
-const status = map.querySelector<HTMLElement>('[data-map-status]')!;
-status.textContent = 'Загружаем карту…';
-void createBranchMap(map, () => offices).then(render => {
-  renderMap = render;
-}).catch(() => {
-  status.hidden = false;
-  status.textContent = 'Карта недоступна. Адреса филиалов можно открыть в Яндекс Картах.';
-});

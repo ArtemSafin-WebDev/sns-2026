@@ -18,8 +18,9 @@ export function initFormFields() {
     update();
   }
 
+  const messages = document.querySelector<HTMLElement>('[data-form-messages]')?.dataset ?? {};
   for (const form of document.querySelectorAll<HTMLFormElement>('[data-validate-form]')) {
-    const validation = new FormValidation(form);
+    const validation = new FormValidation(form, messages);
     form.noValidate = true;
     form.addEventListener('submit', event => {
       if (!validation.validate()) event.preventDefault();
@@ -54,32 +55,35 @@ export function initFieldMasks(root: ParentNode) {
   }
 }
 
-function validationMessage(control: FieldControl) {
+function validationMessage(control: FieldControl, messages: DOMStringMap) {
   const isInput = control instanceof HTMLInputElement;
   const { validity } = control;
+  const required = control.dataset.requiredMessage ?? messages.required;
 
-  if (validity.valueMissing) {
-    if (control.dataset.requiredMessage) return control.dataset.requiredMessage;
-    if (isInput && control.type === 'radio') return 'Выберите один из вариантов.';
-    return 'Заполните это поле.';
+  if (validity.valueMissing || (control.required && !control.value.trim())) {
+    const message = isInput && control.type === 'radio'
+      ? control.dataset.requiredMessage ?? messages.requiredOption
+      : required;
+    return message ?? control.validationMessage;
   }
   if (isInput && control.type === 'file' && control.accept && control.files?.length) {
     if (Array.from(control.files).some(file => !matchesAccept(file, control.accept))) {
-      return 'Выберите файл одного из указанных форматов.';
+      return messages.fileFormat ?? control.validationMessage;
     }
   }
-  if (control.required && !control.value.trim()) return 'Заполните это поле.';
-  if (validity.typeMismatch && isInput && control.type === 'email') return 'Введите корректный электронный адрес.';
-  if (validity.patternMismatch && control.dataset.mask === 'ru-phone') return 'Введите российский номер телефона полностью.';
-  if (control.maxLength >= 0 && control.value.length > control.maxLength) return `Введите не более ${control.maxLength} символов.`;
+  if (validity.typeMismatch && isInput && control.type === 'email') return messages.email ?? control.validationMessage;
+  if (validity.patternMismatch && control.dataset.mask === 'ru-phone') return messages.phone ?? control.validationMessage;
+  if (control.maxLength >= 0 && control.value.length > control.maxLength) {
+    return messages.maxLength?.replace('{max}', String(control.maxLength)) ?? control.validationMessage;
+  }
   return control.validationMessage;
 }
 
-export class FormValidation {
+class FormValidation {
   private readonly fields: FormField[];
 
-  constructor(form: HTMLFormElement) {
-    this.fields = Array.from(form.querySelectorAll<HTMLElement>('[data-field]'), root => new FormField(root));
+  constructor(form: HTMLFormElement, messages: DOMStringMap) {
+    this.fields = Array.from(form.querySelectorAll<HTMLElement>('[data-field]'), root => new FormField(root, messages));
     form.addEventListener('reset', () => queueMicrotask(() => this.fields.forEach(field => field.reset())));
   }
 
@@ -99,7 +103,7 @@ class FormField {
   private readonly error: HTMLElement;
   private validationStarted = false;
 
-  constructor(root: HTMLElement) {
+  constructor(root: HTMLElement, private readonly messages: DOMStringMap) {
     this.control = root.querySelector<FieldControl>('[data-field-control]')!;
     this.error = root.querySelector<HTMLElement>('[data-field-error]')!;
     this.focusTarget = root.querySelector<HTMLElement>('[data-field-focus]') ?? this.control;
@@ -134,7 +138,7 @@ class FormField {
 
   private updateValidity() {
     this.control.setCustomValidity('');
-    const message = validationMessage(this.control);
+    const message = validationMessage(this.control, this.messages);
     this.control.setCustomValidity(message);
     return message;
   }

@@ -1,8 +1,14 @@
-<div class="job-map" data-job-map hidden>
+<div class="job-map" data-job-map data-map-api-url="{{ mapApiUrl }}"
+  data-map-center="37.618,55.752" data-map-zoom-level="6.5"
+  data-map-cluster-label="Приблизить группу городов. Вакансий: {count}" hidden>
   <div class="job-map__panel">
     <div class="job-map__canvas" role="region" aria-label="Вакансии на карте" data-map-canvas data-lenis-prevent-touch></div>
-    <p class="job-map__status" role="status" data-map-status>Загружаем карту…</p>
+    <p class="job-map__status" role="status" data-map-status
+      data-error-message="Карта недоступна. Вакансии можно посмотреть списком.">Загружаем карту…</p>
     {% include "components/map-zoom.njk" %}
+    <template data-map-pin>
+      <button class="job-pin" type="button"></button>
+    </template>
     {% for city, count, lon, lat, titles in cities %}
       <template data-map-point data-coordinates="{{ lon }},{{ lat }}" data-count="{{ count }}">
         <h3 class="job-popup__title" id="job-popup-title">{{ city }} · {{ count }} {% if count == 1 %}вакансия{% elif count < 5 %}вакансии{% else %}вакансий{% endif %}</h3>

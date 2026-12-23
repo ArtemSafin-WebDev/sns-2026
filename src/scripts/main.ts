@@ -14,10 +14,6 @@ import { initSlideCarousel } from './slide-carousel';
 import { ModalController } from './modal';
 import { initClientForm } from './client-form';
 import { initFormFields } from './form-fields';
-import geographyVideoUrl from '../assets/videos/geography.mp4';
-import geographyFullVideoUrl from '../assets/videos/geography-full.mp4';
-import historyVideoUrl from '../assets/videos/history.mp4';
-import sponsorshipVideoUrl from '../assets/videos/sponsorship.mp4';
 
 // Текстовые поля могут совпадать с :focus-visible даже после клика.
 document.addEventListener('pointerdown', () => {
@@ -112,25 +108,12 @@ if (fixedActions && footerActions) {
   }).observe(footerActions);
 }
 
-const sectionVideos = {
-  '.geography__map video': geographyFullVideoUrl,
-  '.direction--geography video': geographyVideoUrl,
-  '.direction--history video': historyVideoUrl,
-  '.direction--sponsorship video': sponsorshipVideoUrl,
-};
-for (const [selector, url] of Object.entries(sectionVideos)) {
-  const video = document.querySelector<HTMLVideoElement>(selector);
-  if (!video) continue;
-
+for (const video of document.querySelectorAll<HTMLVideoElement>('video[data-video-in-view]')) {
   let visible = false;
   const updatePlayback = () => {
-    if (reduced.matches && video.hasAttribute('src')) {
-      video.removeAttribute('src');
-      video.load();
-    } else if (reduced.matches || !visible) {
+    if (reduced.matches || !visible) {
       video.pause();
-    } else {
-      if (!video.hasAttribute('src')) video.src = url;
+    } else if (video.paused && !video.ended) {
       void video.play().catch(() => {
         // Если браузер блокирует автовоспроизведение, виден постер.
       });
@@ -140,7 +123,10 @@ for (const [selector, url] of Object.entries(sectionVideos)) {
     visible = entry.isIntersecting;
     updatePlayback();
   }).observe(video);
-  reduced.addEventListener('change', updatePlayback);
+  reduced.addEventListener('change', () => {
+    if (reduced.matches && video.readyState > video.HAVE_NOTHING) video.load();
+    updatePlayback();
+  });
 }
 
 async function initBrandSlider(brands: HTMLElement) {
@@ -180,14 +166,3 @@ if (brands) {
     void initBrandSlider(brands);
   }).observe(brands);
 }
-
-// До подключения сервиса подписки пользователь сам подтверждает отправку в почтовом клиенте.
-document.querySelectorAll<HTMLFormElement>('[data-vacancy-subscription]').forEach(form => {
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const email = form.querySelector('input')!.value;
-    const body = encodeURIComponent('Прошу подписать меня на рассылку вакансий по адресу ' + email);
-    form.querySelector('[role="status"]')!.textContent = 'Чтобы запросить подписку, отправьте письмо в почтовом приложении на feedback@sns.ru.';
-    window.location.href = 'mailto:feedback@sns.ru?subject=Вакансии&body=' + body;
-  });
-});

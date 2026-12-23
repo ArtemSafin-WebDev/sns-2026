@@ -1,14 +1,14 @@
 import { globSync } from 'node:fs';
 import { dirname, posix, relative, resolve } from 'node:path';
 import nunjucks from 'nunjucks';
-import { defineConfig, normalizePath, type Plugin } from 'vite';
+import { defineConfig, loadEnv, normalizePath, type Plugin } from 'vite';
 
 const projectDir = import.meta.dirname;
 const sourceDir = resolve(projectDir, 'src');
 const pagesDir = resolve(sourceDir, 'pages');
 const templateDir = resolve(sourceDir, 'templates');
 
-function renderTemplates(): Plugin {
+function renderTemplates(yandexMapsKey?: string): Plugin {
   const loader = new nunjucks.FileSystemLoader(templateDir, { noCache: true });
   const templates = new nunjucks.Environment(loader);
 
@@ -21,6 +21,7 @@ function renderTemplates(): Plugin {
 
         return templates.renderString(html, {
           pagePath,
+          yandexMapsKey,
           sourceUrl: (target: string) => {
             const file = resolve(sourceDir, target);
 
@@ -44,15 +45,15 @@ function renderTemplates(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   root: pagesDir,
   publicDir: resolve(projectDir, 'public'),
   base: './',
   appType: 'mpa',
-  plugins: [renderTemplates()],
+  plugins: [renderTemplates(loadEnv(mode, pagesDir, 'VITE_YANDEX_MAPS_KEY').VITE_YANDEX_MAPS_KEY)],
   input: globSync('*.html', { cwd: pagesDir }).sort().map((page) => resolve(pagesDir, page)),
   build: {
     outDir: resolve(projectDir, 'dist'),
     emptyOutDir: true,
   },
-});
+}));

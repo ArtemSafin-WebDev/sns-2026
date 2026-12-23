@@ -18,6 +18,8 @@ new ResizeObserver(placeFilters).observe(sidebar);
 const modes = document.querySelectorAll<HTMLButtonElement>('.job-view [data-view]');
 const list = document.querySelector<HTMLElement>('.job-catalog__listing')!;
 const map = document.querySelector<HTMLElement>('[data-job-map]')!;
+const status = map.querySelector<HTMLElement>('[data-map-status]')!;
+const loadingMessage = status.textContent;
 let initialized = false;
 
 for (const button of modes) {
@@ -27,9 +29,10 @@ for (const button of modes) {
     map.hidden = !list.hidden;
     if (!map.hidden && !initialized) {
       initialized = true;
+      status.textContent = loadingMessage;
       void initVacancyMap(map).catch(() => {
         initialized = false;
-        map.querySelector('[data-map-status]')!.textContent = 'Карта недоступна. Вакансии можно посмотреть списком.';
+        status.textContent = status.dataset.errorMessage ?? '';
       });
     }
   });

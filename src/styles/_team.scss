@@ -178,12 +178,6 @@
     }
   }
 
-  &__status {
-    grid-column: 1 / -1;
-
-    &:empty { position: absolute; }
-  }
-
   .pill { font-weight: 500; }
 
   @include mobile {

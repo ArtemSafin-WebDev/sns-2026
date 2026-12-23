@@ -260,14 +260,14 @@
 .project-card {
   &__photo {
     height: 25rem;
+    overflow: hidden;
     border-radius: 2.2rem;
-    background: center / cover no-repeat;
-    @each $name in gallery, monastery, polenovo, abramtsevo, yesenin {
-      &--#{$name} {
-        background-image: url('../assets/images/about/#{$name}.webp');
-        @include mobile { background-image: url('../assets/images/about/#{$name}-mobile.webp'); }
-      }
-    }
+  }
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    &--mobile { display: none; }
   }
   &__name { margin: 3rem 2rem auto; font: 600 2.4rem/2.8rem var(--font-body); letter-spacing: 0; }
   &__description { margin: 2rem 10rem 0 2rem; color: var(--surface); }
@@ -287,6 +287,8 @@
   @include mobile {
     &.swiper-slide { width: calc(100% - 5.8rem); padding: .8rem; min-height: 40rem; }
     &__photo { height: auto; aspect-ratio: 274 / 190; border-radius: 1.8rem; }
+    &__image--desktop { display: none; }
+    &__image--mobile { display: block; }
     &__name { margin: 1.6rem .8rem auto; font-size: 2rem; line-height: 2.4rem; letter-spacing: -.02em; }
     &__description { margin: 1.6rem 6.6rem .2rem .8rem; font-size: 1.2rem; line-height: 1.5rem; letter-spacing: -.02em; }
     &__arrow { right: 1.6rem; padding: .7rem; width: 3.2rem; height: 3.2rem; }

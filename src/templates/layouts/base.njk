@@ -32,6 +32,9 @@
 {% set vacancyUrl = "vacancies.html" %}
 {% set isVacancies = pagePath == vacancyUrl %}
 {% set isVacancyDetail = pagePath == "vacancy-detail.html" %}
+{% if isContacts or isVacancies %}
+  {% set mapApiUrl = "https://api-maps.yandex.ru/v3/?lang=ru_RU&apikey=" + ((yandexMapsKey or "83ad438c-b8e6-4cce-80e0-845e96b01225") | urlencode) %}
+{% endif %}
 {% set isInner = isClient or isAbout or isSponsorship or isBusiness or isGfd or isTeam or isVacancies or isVacancyDetail or isBenefits or isNews or isContacts or isSearch or isSearchResults or isSearchEmpty or pagePath == newsDetailUrl or isTextPage %}
 {% if citySelection is not defined %}
   {% from "components/city-selection-data.njk" import cityNames %}
@@ -58,6 +61,7 @@
   </head>
   <body id="top"{% if isVacancies %} class="vacancies-page"{% elif isVacancyDetail %} class="vacancy-detail-page"{% endif %}>
     {% include "components/sprite.njk" %}
+    {% include "components/form-messages.njk" %}
     {% include "partials/header.njk" %}
     <main>
       {% block content %}{% endblock %}

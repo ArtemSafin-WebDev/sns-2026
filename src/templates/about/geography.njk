@@ -5,7 +5,9 @@
   </div>
   <div class="geography__grid">
     <a class="geography__map" href="https://sns.ru/contacts/">
-      <video poster="{{ sourceUrl('assets/images/about/map.webp') }}" preload="none" muted playsinline loop aria-hidden="true"></video>
+      <video src="{{ sourceUrl('assets/videos/geography-full.mp4') }}"
+        poster="{{ sourceUrl('assets/images/about/map.webp') }}"
+        preload="none" muted playsinline loop aria-hidden="true" data-video-in-view></video>
       Карта филиалов
     </a>
     {% for number, label in [["8", "федеральных округов присутствия"], ["100+", "филиалов по всей России"]] %}

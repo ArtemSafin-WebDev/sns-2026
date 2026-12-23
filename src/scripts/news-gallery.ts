@@ -5,6 +5,7 @@ import 'swiper/css/a11y';
 export function initNewsGallery(gallery: HTMLElement, reducedMotion: MediaQueryList) {
   const viewport = gallery.querySelector<HTMLElement>('.news-gallery__slider')!;
   const dots = gallery.querySelector<HTMLElement>('.news-gallery__dots')!;
+  const dot = gallery.querySelector<HTMLTemplateElement>('[data-gallery-dot]')!.content.querySelector('button')!;
   const slider = new Swiper(viewport, {
     modules: [A11y, Pagination],
     slidesPerView: 'auto',
@@ -17,10 +18,15 @@ export function initNewsGallery(gallery: HTMLElement, reducedMotion: MediaQueryL
       bulletClass: 'news-gallery__dot',
       bulletActiveClass: 'news-gallery__dot--active',
       lockClass: 'news-gallery__dots--locked',
-      renderBullet: (index, className) =>
-        `<button class="${className}" type="button" aria-label="Фото ${index + 1}"></button>`,
+      renderBullet: (index, className) => {
+        const button = dot.cloneNode(true) as HTMLButtonElement;
+        button.classList.add(className);
+        const label = button.getAttribute('aria-label');
+        if (label) button.setAttribute('aria-label', label.replace('{index}', String(index + 1)));
+        return button.outerHTML;
+      },
     },
-    a11y: { slideLabelMessage: '{{index}} из {{slidesLength}}' },
+    a11y: { slideLabelMessage: gallery.dataset.slideLabel },
   });
 
   reducedMotion.addEventListener('change', () => {

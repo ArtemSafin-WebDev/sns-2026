@@ -28,7 +28,7 @@ export class FileUpload {
         showError();
         if (invalid) {
           input.value = '';
-          showError('Прикрепите файл в формате ' + input.accept.split(',').join(', ') + '.');
+          showError(root.dataset.fileTypeMessage);
           return;
         }
       }
@@ -59,7 +59,7 @@ export class FileUpload {
         const files = event.dataTransfer?.files;
         if (!files?.length || !selection.hidden) return;
         if (files.length > 1) {
-          showError('Прикрепите один файл.');
+          showError(root.dataset.fileCountMessage);
           return;
         }
         input.files = files;
@@ -95,7 +95,8 @@ function initMultipleFiles(input: HTMLInputElement, selection: HTMLElement, temp
       const row = template.content.cloneNode(true) as DocumentFragment;
       row.querySelector('[data-file-name]')!.textContent = file.name;
       const remove = row.querySelector<HTMLButtonElement>('[data-file-remove]')!;
-      remove.setAttribute('aria-label', `Удалить файл ${file.name}`);
+      const label = remove.getAttribute('aria-label');
+      if (label) remove.setAttribute('aria-label', label.replace('{name}', () => file.name));
       remove.addEventListener('click', () => {
         files.splice(index, 1);
         syncFiles();
