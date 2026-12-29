@@ -30,7 +30,7 @@
       <summary class="site-nav__summary">{{ group.title }}{{ icon("chevron") }}</summary>
       <ul class="site-nav__list">
         {% for label, href in group.items %}
-          <li><a href="{{ href }}"{% if href == pagePath %} aria-current="page"{% endif %}>{{ label }}</a></li>
+          <li><a href="{{ href }}"{% if href == pagePath or (isSponsorship and href == sponsorshipUrl) %} aria-current="page"{% endif %}>{{ label }}</a></li>
         {% endfor %}
       </ul>
     </details>

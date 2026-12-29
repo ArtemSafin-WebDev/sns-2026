@@ -17,8 +17,115 @@ npm run preview
 ## Как перенести вёрстку в шаблон сайта
 
 1. Создайте шаблон в `/local/templates/sns/`. В `header.php` перенесите начало документа, SVG-спрайт и шапку, в `footer.php` — подвал и окно обратной связи. Вызовите `$APPLICATION->ShowHead()` внутри `<head>` и `$APPLICATION->ShowPanel()` после открытия `<body>`. На страницах подключайте `/bitrix/header.php` и `/bitrix/footer.php`, между ними выводите содержимое `<main>`. Сохраните классы `<body>` соответствующей страницы и `id="top"`. [Документация по шаблонам сайта](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=43&LESSON_ID=33878&LESSON_PATH=33872.33878)
-2. Скопируйте `dist/assets/` целиком в `assets/` шаблона. Замените `./assets/` в HTML на `<?= SITE_TEMPLATE_PATH ?>/assets/`, в том числе в `srcset`. Имена файлов берите из текущей сборки. Подключайте теги CSS и JS из `<head>` нужной страницы, сохраняя `type="module"` и ссылки `rel="modulepreload"`. У контактов и каталога вакансий есть собственные точки входа JS.
+2. Скопируйте `dist/assets/` целиком в `assets/` шаблона. Замените префиксы `./assets/` и `/assets/` в HTML на `<?= SITE_TEMPLATE_PATH ?>/assets/`, в том числе в `srcset`. Имена файлов берите из текущей сборки. Подключайте теги CSS и JS из `<head>` нужной страницы, сохраняя `type="module"` и ссылки `rel="modulepreload"`. У контактов и каталога вакансий есть собственные точки входа JS.
 3. Привяжите ссылки, `action` форм и пагинацию к фактическим маршрутам сайта. Например, `vacancies.html` можно перенести на `/vacancies/`. Сохраните ссылки на разделы внутри страниц, такие как `#branches` и `#application`. Содержимое `404.html` перенесите в страницу ошибки, которая отдаёт HTTP 404.
+
+## Спонсорство и благотворительность
+
+Возьмите разметку раздела из `dist/sponsorship-and-charity/index.html`. В статической сборке адреса задаются в [projects.njk](src/templates/sponsorship/projects.njk), а Vite готовит HTML для прямого открытия каждого проекта. Для просмотра сборки под вложенным путём передайте префикс, например `npm run build -- --base=/demo/`. В Битриксе один PHP-файл обслуживает весь раздел и выводит ссылки из данных проектов.
+
+### Настройте ЧПУ
+
+1. Создайте публичный файл `/sponsorship-and-charity/index.php`. Он будет открываться по адресу `/sponsorship-and-charity/` и выводить общий шаблон со всеми табами.
+2. Направьте адреса вида `/sponsorship-and-charity/yesenin/` в тот же файл внутренним правилом маршрутизации. Путь проекта при этом остаётся в адресной строке браузера.
+
+Если на сайте используется `urlrewrite.php`, добавьте запись в существующий массив `$arUrlRewrite` в корне сайта. Разместите её перед общим правилом, если оно тоже захватывает этот раздел. [Обработка адресов в Битриксе](https://dev.1c-bitrix.ru/api_help/main/general/urlrewrite.php)
+
+```php
+$arUrlRewrite[] = [
+    'CONDITION' => '#^/sponsorship-and-charity/[a-z0-9-]+/?(?:\?|$)#',
+    'RULE' => '',
+    'ID' => '',
+    'PATH' => '/sponsorship-and-charity/index.php',
+    'SORT' => 100,
+];
+```
+
+Если на сайте уже включён роутинг D7, зарегистрируйте маршрут в действующем конфигураторе из `/local/routes/`. [Роутинг Bitrix Framework](https://docs.1c-bitrix.ru/pages/framework/routing.html)
+
+```php
+$routes
+    ->get(
+        '/sponsorship-and-charity/{slug}/',
+        new \Bitrix\Main\Routing\Controllers\PublicPageController('/sponsorship-and-charity/index.php')
+    )
+    ->where('slug', '[a-z0-9-]+');
+```
+
+### Подготовьте данные и выберите активный проект
+
+Храните один список проектов. Если проекты заведены в инфоблоке, используйте символьный код `CODE` как ключ, `NAME` как название и `ID` как основу для уникальных идентификаторов в разметке. В примере ниже те же данные заданы массивом. Если у элементов уже настроен `DETAIL_PAGE_URL`, используйте его путь с завершающим слешем в таблице `$projectUrls` и в ссылках на карточки.
+
+Поместите выбор активного проекта в начало `/sponsorship-and-charity/index.php`, до подключения шапки и вывода HTML. Для базового адреса открывается Третьяковская галерея. Для адреса с проектом PHP сверяет путь со списком публичных ссылок. В примере тело ответа 404 сокращено. При интеграции подставьте вывод страницы ошибки сайта с тем же HTTP-статусом. [Страница 404 в Битриксе](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=35&LESSON_ID=3577&LESSON_PATH=3906.4493.4505.3577)
+
+```php
+$sectionUrl = '/sponsorship-and-charity/';
+$projects = [
+    'gallery' => ['tretyakov-gallery', 'Государственная Третьяковская галерея'],
+    'monastery' => ['savvino-storozhevsky-monastery', 'Саввино-Сторожевский монастырь'],
+    'polenovo' => ['polenovo-museum', 'Музей-заповедник В. Д. Поленова'],
+    'abramtsevo' => ['abramtsevo-museum', 'Музей-заповедник «Абрамцево»'],
+    'yesenin' => ['yesenin-museum', 'Музей-заповедник С. А. Есенина'],
+];
+
+$projectUrls = [];
+foreach (array_keys($projects) as $slug) {
+    $projectUrls[$slug] = $sectionUrl . rawurlencode($slug) . '/';
+}
+
+$requestPath = (string) parse_url($_SERVER['REQUEST_URI'] ?? $sectionUrl, PHP_URL_PATH);
+$path = rtrim($requestPath, '/') . '/';
+$activeSlug = ($path === $sectionUrl || $requestPath === $sectionUrl . 'index.php')
+    ? 'gallery'
+    : array_search($path, $projectUrls, true);
+
+if ($activeSlug === false) {
+    http_response_code(404);
+    echo 'Проект не найден';
+    exit;
+}
+```
+
+### Выведите табы и панели
+
+Оставьте обёртку `.charity-details#charity-details` и список `.charity-nav__list[role="tablist"]` из готовой вёрстки. В списке выведите ссылки для всех проектов. Следом внутри `.charity-details` выведите все панели с их содержимым из готового HTML или данных инфоблока. Ниже показаны атрибуты, которые связывают ссылки и панели.
+
+```php
+<!-- Внутри .charity-nav__list -->
+<?php foreach ($projects as $slug => [$id, $name]): ?>
+    <?php $active = $slug === $activeSlug; ?>
+    <a class="charity-nav__tab" role="tab"
+       href="<?= htmlspecialchars($projectUrls[$slug], ENT_QUOTES, 'UTF-8') ?>"
+       id="charity-tab-<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>"
+       aria-controls="charity-panel-<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>"
+       aria-selected="<?= $active ? 'true' : 'false' ?>"<?= $active ? '' : ' tabindex="-1"' ?>>
+        <span class="charity-nav__name"><?= htmlspecialchars($name, ENT_QUOTES, 'UTF-8') ?></span>
+    </a>
+<?php endforeach; ?>
+
+<!-- После .charity-nav, внутри .charity-details -->
+<?php foreach ($projects as $slug => [$id]): ?>
+    <?php $active = $slug === $activeSlug; ?>
+    <div class="charity-details__content" role="tabpanel"
+         id="charity-panel-<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>"
+         aria-labelledby="charity-tab-<?= htmlspecialchars($id, ENT_QUOTES, 'UTF-8') ?>"
+         tabindex="0"<?= $active ? '' : ' hidden' ?>>
+        <!-- Здесь галерея, описание и хронология текущего проекта -->
+    </div>
+<?php endforeach; ?>
+```
+
+Сохраните внутри ссылок миниатюры и подписи годов, а внутри панелей разметку галерей и слайдеров. Скрипт находит панель по `aria-controls` и при клике записывает `href` ссылки в адресную строку через `history.pushState()`. Список табов остаётся на странице, а при переходах «Назад» и «Вперёд» скрипт выбирает панель по текущему пути. [Скрипт табов](src/scripts/sponsorship.ts)
+
+Для меню и кнопки «Подробнее» выведите `$sectionUrl`, а для карточек на странице «О компании» используйте тот же путь, что и у таба, с добавлением `#charity-details`. Если кешируете HTML компонента, включите `$activeSlug` в ключ кеша. Ссылки и пути к ассетам формируйте от корня сайта с учётом его префикса, чтобы они одинаково разрешались с базового адреса и с адресов проектов.
+
+### Проверьте после интеграции
+
+- `/sponsorship-and-charity/` открывает Третьяковскую галерею.
+- `/sponsorship-and-charity/yesenin/` и тот же адрес с параметрами, например `?city=1`, открывают таб Есенина сразу и после перезагрузки.
+- Клик по табу меняет адрес без перезагрузки. «Назад» и «Вперёд» восстанавливают выбранный проект.
+- Карточка в «О компании» открывает соответствующий таб и прокручивает до блока.
+- `/sponsorship-and-charity/unknown-project/` возвращает HTTP 404.
 
 ## Как вывести видео и сообщения из Битрикса
 

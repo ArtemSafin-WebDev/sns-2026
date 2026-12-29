@@ -1,15 +1,4 @@
-{% set projects = [
-  ["gallery", "Государственная Третьяковская галерея",
-    "Адресная поддержка проектов, направленных на сохранение культурного наследия страны.", sponsorshipUrl],
-  ["monastery", "Саввино-Сторожевский монастырь",
-    "Участие в восстановлении древнейшей православной святыни, ведущей свою историю с 1398 года.", monasteryUrl + "#charity-details"],
-  ["polenovo", "Музей-заповедник В. Д. Поленова",
-    "Поддержка Государственного мемориального историко-художественного и природного музея-заповедника В. Д. Поленова.", polenovoUrl + "#charity-details"],
-  ["abramtsevo", "Музей-заповедник «Абрамцево»",
-    "Поддержка музея-заповедника «Абрамцево» — объекта исторического и культурного наследия федерального значения.", abramtsevoUrl + "#charity-details"],
-  ["yesenin", "Музей-заповедник С. А. Есенина",
-    "Поддержка музея-заповедника С. А. Есенина — места, где бережно хранят память о великом русском поэте.", yeseninUrl + "#charity-details"]
-] %}
+{% from "sponsorship/projects.njk" import projects, projectUrl %}
 <section class="sponsorship container" id="sponsorship">
   <div class="company-heading">
     <h2>Спонсорство и благотворительность</h2>
@@ -18,16 +7,16 @@
   {{ pill("Подробнее", sponsorshipUrl, "outline") }}
   <div class="sponsorship__slider swiper">
     <div class="swiper-wrapper">
-      {% for image, name, description, href in projects %}
-        <a class="project-card swiper-slide" href="{{ href }}">
+      {% for project in projects %}
+        <a class="project-card swiper-slide" href="{{ projectUrl(project) }}#charity-details">
           <div class="project-card__photo">
             <img class="project-card__image project-card__image--desktop"
-              src="{{ sourceUrl('assets/images/about/' + image + '.webp') }}" alt="" loading="lazy">
+              src="{{ sourceUrl('assets/images/about/' + project.image + '.webp') }}" alt="" loading="lazy">
             <img class="project-card__image project-card__image--mobile"
-              src="{{ sourceUrl('assets/images/about/' + image + '-mobile.webp') }}" alt="" loading="lazy">
+              src="{{ sourceUrl('assets/images/about/' + project.image + '-mobile.webp') }}" alt="" loading="lazy">
           </div>
-          <h3 class="project-card__name">{{ name }}</h3>
-          <p class="project-card__description">{{ description }}</p>
+          <h3 class="project-card__name">{{ project.organization.name }}</h3>
+          <p class="project-card__description">{{ project.summary }}</p>
           {{ icon("arrow-plain", "project-card__arrow") }}
         </a>
       {% endfor %}

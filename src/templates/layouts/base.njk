@@ -1,12 +1,8 @@
 {% set homeUrl = "" if pagePath == "index.html" else "index.html" %}
 {% set isAbout = pagePath == "about.html" %}
 {% set aboutUrl = "" if isAbout else "about.html" %}
-{% set sponsorshipUrl = "sponsorship-and-charity.html" %}
-{% set monasteryUrl = "sponsorship-monastery.html" %}
-{% set polenovoUrl = "sponsorship-polenovo.html" %}
-{% set abramtsevoUrl = "sponsorship-abramtsevo.html" %}
-{% set yeseninUrl = "sponsorship-yesenin.html" %}
-{% set isSponsorship = pagePath in [sponsorshipUrl, monasteryUrl, polenovoUrl, abramtsevoUrl, yeseninUrl] %}
+{% from "sponsorship/projects.njk" import sponsorshipUrl %}
+{% set isSponsorship = pagePath == "sponsorship-and-charity.html" %}
 {% set businessUrl = "business-lines.html" %}
 {% set isBusiness = pagePath == businessUrl %}
 {% set gfdUrl = "gfd.html" %}
@@ -40,7 +36,7 @@
   {% from "components/city-selection-data.njk" import cityNames %}
   {% set cityLinks = [] %}
   {% for name in cityNames %}
-    {% set _ = cityLinks.push({ name: name, href: pagePath + "?city=" + (name | urlencode) }) %}
+    {% set _ = cityLinks.push({ name: name, href: ("" if isSponsorship else pagePath) + "?city=" + (name | urlencode) }) %}
   {% endfor %}
   {% set citySelection = {
     current: "Москва",

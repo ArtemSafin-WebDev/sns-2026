@@ -8,6 +8,7 @@ import 'swiper/css/effect-fade';
 import { initStory } from './story';
 import { initAbout } from './about';
 import { initAssortment } from './assortment';
+import { initSponsorship } from './sponsorship';
 import { initHeader } from './header';
 import { initNewsGallery } from './news-gallery';
 import { initSlideCarousel } from './slide-carousel';
@@ -93,12 +94,8 @@ document.querySelectorAll<HTMLElement>('.benefits-gallery').forEach(gallery => {
   const controls = gallery.querySelector<HTMLElement>('.slider-nav')!;
   initSlideCarousel(element, controls, reduced);
 });
-document.querySelectorAll<HTMLElement>('.charity-carousel').forEach(carousel => {
-  const element = carousel.querySelector<HTMLElement>('.charity-carousel__slider')!;
-  const controls = carousel.querySelector<HTMLElement>('.slider-nav')!;
-  const slidesPerView = carousel.classList.contains('charity-carousel--paintings') ? 'auto' : 1;
-  initSlideCarousel(element, controls, reduced, slidesPerView);
-});
+const sponsorship = document.querySelector<HTMLElement>('.charity-details');
+if (sponsorship) initSponsorship(sponsorship, reduced);
 
 const fixedActions = document.querySelector<HTMLElement>('.actions--fixed');
 const footerActions = document.querySelector<HTMLElement>('.footer__actions');

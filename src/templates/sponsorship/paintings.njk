@@ -9,20 +9,22 @@
   ["igor", "В. М. Васнецов", "«После побоища Игоря Святославовича с половцами» · 2015–2016"]
 ] %}
 
-<section class="charity-carousel charity-carousel--paintings" aria-labelledby="charity-paintings-title">
-  <h3 class="charity-carousel__title" id="charity-paintings-title">Отреставрированные картины</h3>
-  <div class="charity-carousel__slider swiper">
-    <div class="swiper-wrapper">
-      {% for photo, artist, caption in paintings %}
-        <figure class="painting-card swiper-slide">
-          <img class="painting-card__photo" src="{{ sourceUrl('assets/images/sponsorship/' + photo + '.webp') }}" width="430" height="520" alt="" loading="lazy">
-          <figcaption class="painting-card__caption">
-            <span class="painting-card__artist">{{ artist }}</span>
-            {{ caption }}
-          </figcaption>
-        </figure>
-      {% endfor %}
+{% macro charityPaintings() %}
+  <section class="charity-carousel charity-carousel--paintings" aria-labelledby="charity-paintings-title">
+    <h3 class="charity-carousel__title" id="charity-paintings-title">Отреставрированные картины</h3>
+    <div class="charity-carousel__slider swiper">
+      <div class="swiper-wrapper">
+        {% for photo, artist, caption in paintings %}
+          <figure class="painting-card swiper-slide">
+            <img class="painting-card__photo" src="{{ sourceUrl('assets/images/sponsorship/' + photo + '.webp') }}" width="430" height="520" alt="" loading="lazy">
+            <figcaption class="painting-card__caption">
+              <span class="painting-card__artist">{{ artist }}</span>
+              {{ caption }}
+            </figcaption>
+          </figure>
+        {% endfor %}
+      </div>
     </div>
-  </div>
-  {{ sliderNav(false, true) }}
-</section>
+    {{ sliderNav(false, true) }}
+  </section>
+{% endmacro %}

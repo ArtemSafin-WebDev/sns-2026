@@ -17,6 +17,7 @@
     "@types/nunjucks": "^3.2.7",
     "@yandex/ymaps3-types": "^1.0.22716660",
     "nunjucks": "^3.2.4",
+    "parse5": "^8.1.1",
     "sass-embedded": "^1.109.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.4"

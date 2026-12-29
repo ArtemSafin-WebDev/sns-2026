@@ -1,0 +1,21 @@
+{% from "sponsorship/tretyakov-gallery.njk" import organization as gallery %}
+{% from "sponsorship/monastery.njk" import organization as monastery %}
+{% from "sponsorship/polenovo.njk" import organization as polenovo %}
+{% from "sponsorship/abramtsevo.njk" import organization as abramtsevo %}
+{% from "sponsorship/yesenin.njk" import organization as yesenin %}
+
+{% set sponsorshipUrl = "sponsorship-and-charity/" %}
+{% set projects = [
+  { slug: "gallery", image: "gallery", year: 2011, organization: gallery,
+    summary: "Адресная поддержка проектов, направленных на сохранение культурного наследия страны." },
+  { slug: "monastery", image: "monastery", year: 2008, organization: monastery,
+    summary: "Участие в восстановлении древнейшей православной святыни, ведущей свою историю с 1398 года." },
+  { slug: "polenovo", image: "polenovo", year: 2023, organization: polenovo,
+    summary: "Поддержка Государственного мемориального историко-художественного и природного музея-заповедника В. Д. Поленова." },
+  { slug: "abramtsevo", image: "abramtsevo", year: 2020, organization: abramtsevo,
+    summary: "Поддержка музея-заповедника «Абрамцево» — объекта исторического и культурного наследия федерального значения." },
+  { slug: "yesenin", image: "yesenin", year: 2021, organization: yesenin,
+    summary: "Поддержка музея-заповедника С. А. Есенина — места, где бережно хранят память о великом русском поэте." }
+] %}
+
+{% macro projectUrl(project) %}{{ sponsorshipUrl }}{{ project.slug }}/{% endmacro %}

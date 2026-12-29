@@ -1,10 +1,18 @@
-<div class="charity-details{% if organization.compact %} charity-details--compact{% endif %} container" id="charity-details">
+{% from "sponsorship/projects.njk" import projects, projectUrl %}
+{% from "sponsorship/gallery.njk" import charityGallery with context %}
+{% from "sponsorship/timeline.njk" import charityTimeline %}
+{% from "sponsorship/paintings.njk" import charityPaintings with context %}
+<div class="charity-details container" id="charity-details">
   {% include "sponsorship/organizations.njk" %}
-  <div class="charity-details__content">
-    {% include "sponsorship/gallery.njk" %}
-    {% include "sponsorship/timeline.njk" %}
-    {% if organization.paintings %}
-      {% include "sponsorship/paintings.njk" %}
-    {% endif %}
-  </div>
+  {% for project in projects %}
+    {% set active = loop.first %}
+    {% set organization = project.organization %}
+    <div class="charity-details__content" id="charity-panel-{{ organization.id }}" role="tabpanel" aria-labelledby="charity-tab-{{ organization.id }}" tabindex="0"{% if not active %} hidden{% endif %}>
+      {{ charityGallery(organization, active) }}
+      {{ charityTimeline(organization) }}
+      {% if organization.paintings %}
+        {{ charityPaintings() }}
+      {% endif %}
+    </div>
+  {% endfor %}
 </div>

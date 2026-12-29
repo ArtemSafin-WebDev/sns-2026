@@ -31,8 +31,6 @@
     gap: 1.6rem;
     margin-bottom: 4rem;
     overflow-x: clip;
-
-    &--compact .charity-nav { min-height: 4.4rem; }
   }
 }
 
@@ -43,19 +41,23 @@
   }
 
   &__list { display: grid; gap: .8rem; }
-  &__link {
+  &__tab {
     display: flex;
     align-items: center;
     gap: 1.4rem;
     padding: 1rem;
     border-radius: 2rem;
     background: var(--footer);
+    text-align: start;
     transition: background var(--ease), color var(--ease);
 
-    &:is(:hover, [aria-current]) {
+    &[aria-selected='true'] {
       background: var(--white);
       color: var(--ink);
       .charity-nav__year { color: var(--footer); }
+    }
+    @media (hover: hover) {
+      &:hover:not([aria-selected='true']) { background: color-mix(in srgb, var(--footer), var(--ink) 30%); }
     }
   }
   &__photo {
@@ -82,9 +84,9 @@
     scroll-padding-inline: var(--gutter);
 
     &__list { display: flex; width: max-content; gap: .6rem; padding-inline: var(--gutter); }
-    &__link {
-      display: block;
+    &__tab {
       width: max-content;
+      min-height: 4.4rem;
       padding: 1rem 1.4rem;
       border-radius: 10rem;
       font: 500 1.2rem/1.5rem var(--font-body);
@@ -95,7 +97,7 @@
     &__photo { display: none; }
     &__label { display: inline; }
     &__name, &__year { color: inherit; font: inherit; letter-spacing: inherit; }
-    &__link:is(:hover, [aria-current]) &__year { color: inherit; }
+    &__tab[aria-selected='true'] &__year { color: inherit; }
     &__year::before { content: '· '; }
   }
 }
